@@ -260,10 +260,11 @@ def gui(self, Gtk, vboxstack_hybrid, hybrid, fn):
         "go back to the original launcher."
     ).format(color=_ORANGE))
     # Tested 2026-11-27 (msi 580xx, riker nvidia-open): prime-run moves GLX and Vulkan, but EGL on X11 stays on Mesa.
+    # 2026-11-29 (msi 580xx, KiroTux Hyprland, Wayland): EGL moves too, Firefox ran on the GTX 1050 Ti.
     overrides_limits = _label(Gtk, _(
         "With the NVIDIA driver this works for games and other apps that use GLX or Vulkan. On X11, browsers,\n"
-        "OBS and other apps that draw with EGL stay on the power-saving card. An app started from a keybinding\n"
-        "skips the copy: only the app menu and launchers use it."
+        "OBS and other apps that draw with EGL stay on the power-saving card; in a Wayland session they move\n"
+        "along too. An app started from a keybinding skips the copy: only the app menu and launchers use it."
     ))
 
     self.hybrid_apps = hybrid.list_system_apps()

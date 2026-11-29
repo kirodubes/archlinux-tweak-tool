@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:01+0100\n"
+"POT-Creation-Date: 2026-11-29 11:09+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -206,7 +206,7 @@ msgstr "Indítás/Telepítés"
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
 #: usr/share/archlinux-tweak-tool/autostart.py:161
 #: usr/share/archlinux-tweak-tool/backup_gui.py:38
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:69
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:70
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:119
 #: usr/share/archlinux-tweak-tool/office_gui.py:34
 #: usr/share/archlinux-tweak-tool/packages_gui.py:253
@@ -1240,20 +1240,20 @@ msgstr ""
 "válaszd a btrfs-t a telepítőben.</small>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:64
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:107
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:108
 #, python-brace-format
 msgid "<b>{pkg}</b> <small>— {blurb}</small> — {state}"
 msgstr "<b>{pkg}</b> <small>: {blurb}</small>: {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:108
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:109
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 #: usr/share/archlinux-tweak-tool/pkg_history_gui.py:47
 msgid "installed"
 msgstr "telepítve"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:108
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:109
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:613
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 msgid "not installed"
@@ -1368,7 +1368,7 @@ msgid "<b>Snapshot tools (not on the ISO)</b>"
 msgstr "<b>Pillanatkép-eszközök (nincsenek az ISO-n)</b>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:176
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:209
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:230
 #: usr/share/archlinux-tweak-tool/services_gui.py:240
 #: usr/share/archlinux-tweak-tool/services_gui.py:420
 msgid "<b>Status</b>"
@@ -2651,7 +2651,7 @@ msgid "Desktop - Wayland"
 msgstr "Asztali környezet - Wayland"
 
 #: usr/share/archlinux-tweak-tool/gui.py:480
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:166
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:187
 msgid "Hybrid graphics"
 msgstr "Hibrid grafika"
 
@@ -2735,46 +2735,46 @@ msgstr "Egy oldal sem egyezik ezzel: '{text}'"
 msgid "Search (Enter)"
 msgstr "Keresés (Enter)"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:190
+#: usr/share/archlinux-tweak-tool/hybrid.py:198
 #, python-brace-format
 msgid "{path} already exists (your own copy) — ATT leaves it alone"
 msgstr "{path} már létezik (a saját példányod) — az ATT nem nyúl hozzá"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:202
+#: usr/share/archlinux-tweak-tool/hybrid.py:210
 #: usr/share/archlinux-tweak-tool/themes.py:305
 #: usr/share/archlinux-tweak-tool/themes.py:507
 #, python-brace-format
 msgid "Could not write {path}"
 msgstr "A(z) {path} nem írható"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:205
+#: usr/share/archlinux-tweak-tool/hybrid.py:213
 #, python-brace-format
 msgid "Wrote {path}"
 msgstr "Kiírva: {path}"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:238
+#: usr/share/archlinux-tweak-tool/hybrid.py:246
 #, python-brace-format
 msgid "Opening terminal to install {packages}..."
 msgstr "Terminál megnyitása a {packages} telepítéséhez..."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:267
+#: usr/share/archlinux-tweak-tool/hybrid.py:275
 msgid "switcheroo-control is running"
 msgstr "A switcheroo-control fut"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:270
+#: usr/share/archlinux-tweak-tool/hybrid.py:278
 msgid "Could not start switcheroo-control — see the log"
 msgstr "Nem sikerült elindítani a switcheroo-controlt: nézd meg a naplót"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:293
+#: usr/share/archlinux-tweak-tool/hybrid.py:301
 #, python-brace-format
 msgid "Removed {path}"
 msgstr "Eltávolítva: {path}"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:294
+#: usr/share/archlinux-tweak-tool/hybrid.py:302
 msgid "Nothing removed"
 msgstr "Nem távolítottunk el semmit"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:304
+#: usr/share/archlinux-tweak-tool/hybrid.py:312
 #, python-brace-format
 msgid ""
 "This deletes the launcher copy ATT wrote in\n"
@@ -2801,47 +2801,47 @@ msgstr[1] ""
 "Ezek az alkalmazások ezután ismét az alapértelmezett GPU-n indulnak, és újra "
 "követik a csomagfrissítéseket. Az általad készített indítókat nem érinti."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:312
+#: usr/share/archlinux-tweak-tool/hybrid.py:320
 msgid "Remove all GPU overrides?"
 msgstr "Minden GPU-felülírás eltávolítása?"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:318
+#: usr/share/archlinux-tweak-tool/hybrid.py:326
 #, python-brace-format
 msgid "Removed {count} override"
 msgid_plural "Removed {count} overrides"
 msgstr[0] "Eltávolított felülírások száma: {count}"
 msgstr[1] "Eltávolított felülírások száma: {count}"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:15
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:16
 msgid "provides prime-run for the NVIDIA driver"
 msgstr "prime-run-t biztosít az NVIDIA illesztőprogramhoz"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:16
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:17
 msgid "GPU list and the desktop menu entry"
 msgstr "GPU-lista és az asztali környezet menübejegyzése"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:47
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:48
 msgid "other"
 msgstr "egyéb"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:49
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:50
 msgid "discrete — renders every app already"
 msgstr "dedikált — már minden alkalmazást ez renderel"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:49
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:52
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:50
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:53
 msgid "secondary"
 msgstr "másodlagos"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:51
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:52
 msgid "discrete — offload target"
 msgstr "dedikált — terhelésátirányítási cél"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:52
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:53
 msgid "drives the display"
 msgstr "a kijelzőt kezeli"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:53
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:54
 #, python-brace-format
 msgid ""
 "<b>{card}</b>  {vendor} · driver <b>{driver}</b> · {role}\n"
@@ -2850,45 +2850,45 @@ msgstr ""
 "<b>{card}</b>  {vendor} · illesztőprogram <b>{driver}</b> · {role}\n"
 "<small>{name}</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:54
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:55
 msgid "none"
 msgstr "nincs"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:63
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:64
 msgid "<i>No overrides yet.</i>"
 msgstr "<i>Még nincsenek felülírások.</i>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:66
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:67
 #, python-brace-format
 msgid "<b>{name}</b>  <small>{path}</small>"
 msgstr "<b>{name}</b>  <small>{path}</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:90
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:91
 #, python-brace-format
 msgid "Hybrid graphics detected — {count} GPU"
 msgid_plural "Hybrid graphics detected — {count} GPUs"
 msgstr[0] "Hibrid grafika észlelve — {count} GPU"
 msgstr[1] "Hibrid grafika észlelve — {count} GPU"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:94
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:95
 msgid "--dev: page forced on with fewer than two GPUs"
 msgstr ""
 "--dev: az oldal kényszerített engedélyezése kevesebb mint két GPU esetén"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:110
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:111
 #, python-brace-format
 msgid "switcheroo-control service: {state}"
 msgstr "switcheroo-control szolgáltatás: {state}"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:111
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:112
 msgid "not running"
 msgstr "nem fut"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:111
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:112
 msgid "running"
 msgstr "fut"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:122
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:123
 #, python-brace-format
 msgid ""
 "From a terminal or a launcher:   <tt><b>{prefix} &lt;app&gt;</b></tt>\n"
@@ -2899,7 +2899,7 @@ msgstr ""
 "Steam → játék → Tulajdonságok → Indítási beállítások:   <tt><b>{prefix} "
 "%command%</b></tt>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:129
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:130
 #, python-brace-format
 msgid ""
 "<span foreground='{color}'>X already runs on the NVIDIA card here, so every "
@@ -2909,13 +2909,13 @@ msgstr ""
 "alkalmazás azt használja: az oldal parancsai és felülírásai semmit sem "
 "változtatnak.</span>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:132
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:133
 msgid ""
 "<small>prime-run comes with <b>nvidia-prime</b> — install it below.</small>"
 msgstr ""
 "<small>A prime-run az <b>nvidia-prime</b> része — telepítsd alább.</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:136
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:137
 msgid ""
 "<small>The discrete GPU does not use the proprietary NVIDIA driver, so "
 "Mesa's <b>DRI_PRIME=1</b> is used instead of prime-run.</small>"
@@ -2923,7 +2923,7 @@ msgstr ""
 "<small>A dedikált GPU nem a saját NVIDIA illesztőprogramját használja, ezért "
 "a prime-run helyett a Mesa <b>DRI_PRIME=1</b> beállítását használja.</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:148
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:169
 #, python-brace-format
 msgid ""
 "Not available — this machine has {count} graphics card; hybrid graphics "
@@ -2938,11 +2938,11 @@ msgstr[1] ""
 "Nem érhető el — ezen a gépen {count} grafikus kártya van; a hibrid "
 "grafikához kettő kell"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:173
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:194
 msgid "BETA"
 msgstr "BÉTA"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:185
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:206
 msgid ""
 "This machine has <b>two graphics cards</b>, and the desktop already runs on "
 "the faster NVIDIA card:\n"
@@ -2954,7 +2954,7 @@ msgstr ""
 "minden alkalmazás azt használja. A másik kártya csak a hozzá csatlakoztatott "
 "kijelzőkön jelenít meg képet."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:190
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:211
 msgid ""
 "This machine has <b>two graphics cards</b>: a power-saving one that drives "
 "the screen and a\n"
@@ -2966,7 +2966,7 @@ msgstr ""
 " gyorsabb, dedikált kártyával. Az alkalmazások az energiatakarékos kártyán "
 "indulnak, hacsak nem kéred a dedikáltat."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:195
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:216
 msgid ""
 "On laptops with two graphics cards (e.g. Intel + NVIDIA) this page runs "
 "chosen apps on the\n"
@@ -2978,7 +2978,7 @@ msgstr ""
 "gyorsabb, dedikált kártyán futtatja. Ehhez <b>két grafikus kártya</b> kell — "
 "lásd lent az <b>Állapot</b> részt."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:199
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:220
 msgid ""
 "\n"
 "\n"
@@ -2990,7 +2990,7 @@ msgstr ""
 "Az asztali környezet menüjében (jobb kattintás) az <b>Indítás dedikált "
 "grafikus kártyával</b> lehetőség is elérhető."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:201
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:222
 msgid ""
 "\n"
 "\n"
@@ -3002,7 +3002,7 @@ msgstr ""
 "Az asztali környezet menüjében nincs <b>Indítás dedikált grafikus kártyával</"
 "b> lehetőség — használd az alábbi parancsokat vagy felülírásokat."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:205
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:226
 #, python-brace-format
 msgid ""
 "<span foreground='{color}'><b>Beta:</b> tested on two machines so far, both "
@@ -3013,11 +3013,11 @@ msgstr ""
 "mindkettő Intel + NVIDIA. Más hardveren, főleg AMD-n, az eredmény eltérhet.</"
 "span>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:217
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:238
 msgid "Install missing packages"
 msgstr "Hiányzó csomagok telepítése"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:219
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:240
 msgid ""
 "Install nvidia-prime and switcheroo-control in a terminal, then enable "
 "switcheroo-control"
@@ -3025,23 +3025,25 @@ msgstr ""
 "Telepítsd az nvidia-prime és a switcheroo-control csomagokat terminálból, "
 "majd engedélyezd a switcheroo-control szolgáltatást"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:224
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:245
 msgid "Start the service"
 msgstr "Szolgáltatás indítása"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:225
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:246
 msgid "Enable switcheroo-control and start it now (systemctl enable --now)"
-msgstr "A switcheroo-control engedélyezése és azonnali indítása (systemctl enable --now)"
+msgstr ""
+"A switcheroo-control engedélyezése és azonnali indítása (systemctl enable --"
+"now)"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:230
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:251
 msgid "<b>Run an app on the discrete GPU</b>"
 msgstr "<b>Alkalmazás futtatása a dedikált GPU-n</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:235
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:256
 msgid "<b>Always run an app on the discrete GPU</b>"
 msgstr "<b>Alkalmazás futtatása mindig a dedikált GPU-n</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:237
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:258
 #, python-brace-format
 msgid ""
 "ATT copies the app's launcher to <b>~/.local/share/applications</b> with the "
@@ -3055,29 +3057,28 @@ msgstr ""
 "csomagfrissítéseit</span> — töröld, ha vissza szeretnél térni az eredeti "
 "indítóhoz."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:243
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:265
 msgid ""
 "With the NVIDIA driver this works for games and other apps that use GLX or "
 "Vulkan. On X11, browsers,\n"
-"OBS and other apps that draw with EGL stay on the power-saving card. An app "
-"started from a keybinding\n"
-"skips the copy: only the app menu and launchers use it."
+"OBS and other apps that draw with EGL stay on the power-saving card; in a "
+"Wayland session they move\n"
+"along too. An app started from a keybinding skips the copy: only the app "
+"menu and launchers use it."
 msgstr ""
-"Az NVIDIA-illesztővel ez a GLX-et vagy Vulkant használó játékoknál és más "
-"alkalmazásoknál működik. X11 alatt a böngészők,\n"
-"az OBS és a többi EGL-lel rajzoló alkalmazás az energiatakarékos kártyán "
-"marad. A billentyűparanccsal indított alkalmazás\n"
-"kihagyja a másolatot: csak az alkalmazásmenü és az indítók használják."
+"Az NVIDIA-illesztővel ez a GLX-et vagy Vulkant használó játékoknál és más alkalmazásoknál működik. X11 alatt a böngészők,\n"
+"az OBS és a többi EGL-lel rajzoló alkalmazás az energiatakarékos kártyán marad; Wayland-munkamenetben viszont ezek is\n"
+"áttérnek. A billentyűparanccsal indított alkalmazás kihagyja a másolatot: csak az alkalmazásmenü és az indítók használják."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:256
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
 msgstr "Mindig a dedikált GPU használata"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:262
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:291
 msgid "<b>Current overrides</b>"
 msgstr "<b>Aktuális felülírások</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:265
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:294
 msgid "Remove all overrides"
 msgstr "Minden felülírás eltávolítása"
 

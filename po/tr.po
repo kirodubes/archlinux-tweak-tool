@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 22:01+0100\n"
+"POT-Creation-Date: 2026-11-29 11:09+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -205,7 +205,7 @@ msgstr "Başlat/Yükle"
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
 #: usr/share/archlinux-tweak-tool/autostart.py:161
 #: usr/share/archlinux-tweak-tool/backup_gui.py:38
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:69
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:70
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:119
 #: usr/share/archlinux-tweak-tool/office_gui.py:34
 #: usr/share/archlinux-tweak-tool/packages_gui.py:253
@@ -1235,20 +1235,20 @@ msgstr ""
 "için kurulumda btrfs'i seçin.</small>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:64
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:107
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:108
 #, python-brace-format
 msgid "<b>{pkg}</b> <small>— {blurb}</small> — {state}"
 msgstr "<b>{pkg}</b> <small>: {blurb}</small>: {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:108
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:109
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 #: usr/share/archlinux-tweak-tool/pkg_history_gui.py:47
 msgid "installed"
 msgstr "yüklü"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:108
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:109
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:613
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 msgid "not installed"
@@ -1364,7 +1364,7 @@ msgid "<b>Snapshot tools (not on the ISO)</b>"
 msgstr "<b>Anlık görüntü araçları (ISO'da yok)</b>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:176
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:209
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:230
 #: usr/share/archlinux-tweak-tool/services_gui.py:240
 #: usr/share/archlinux-tweak-tool/services_gui.py:420
 msgid "<b>Status</b>"
@@ -2641,7 +2641,7 @@ msgid "Desktop - Wayland"
 msgstr "Masaüstü - Wayland"
 
 #: usr/share/archlinux-tweak-tool/gui.py:480
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:166
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:187
 msgid "Hybrid graphics"
 msgstr "Hibrit grafikler"
 
@@ -2725,46 +2725,46 @@ msgstr "'{text}' ile eşleşen sayfa yok"
 msgid "Search (Enter)"
 msgstr "Ara (Enter)"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:190
+#: usr/share/archlinux-tweak-tool/hybrid.py:198
 #, python-brace-format
 msgid "{path} already exists (your own copy) — ATT leaves it alone"
 msgstr "{path} zaten var (kendi kopyanız) — ATT dokunmaz"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:202
+#: usr/share/archlinux-tweak-tool/hybrid.py:210
 #: usr/share/archlinux-tweak-tool/themes.py:305
 #: usr/share/archlinux-tweak-tool/themes.py:507
 #, python-brace-format
 msgid "Could not write {path}"
 msgstr "{path} yazılamadı"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:205
+#: usr/share/archlinux-tweak-tool/hybrid.py:213
 #, python-brace-format
 msgid "Wrote {path}"
 msgstr "{path} yazıldı"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:238
+#: usr/share/archlinux-tweak-tool/hybrid.py:246
 #, python-brace-format
 msgid "Opening terminal to install {packages}..."
 msgstr "{packages} paketlerini yüklemek için terminal açılıyor..."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:267
+#: usr/share/archlinux-tweak-tool/hybrid.py:275
 msgid "switcheroo-control is running"
 msgstr "switcheroo-control çalışıyor"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:270
+#: usr/share/archlinux-tweak-tool/hybrid.py:278
 msgid "Could not start switcheroo-control — see the log"
 msgstr "switcheroo-control başlatılamadı: günlüğe bakın"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:293
+#: usr/share/archlinux-tweak-tool/hybrid.py:301
 #, python-brace-format
 msgid "Removed {path}"
 msgstr "{path} kaldırıldı"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:294
+#: usr/share/archlinux-tweak-tool/hybrid.py:302
 msgid "Nothing removed"
 msgstr "Hiçbir şey kaldırılmadı"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:304
+#: usr/share/archlinux-tweak-tool/hybrid.py:312
 #, python-brace-format
 msgid ""
 "This deletes the launcher copy ATT wrote in\n"
@@ -2791,47 +2791,47 @@ msgstr[1] ""
 "Bu uygulamalar yeniden varsayılan GPU'da başlar ve paket güncellemelerini "
 "alır. Kendi oluşturduğunuz başlatıcılar etkilenmez."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:312
+#: usr/share/archlinux-tweak-tool/hybrid.py:320
 msgid "Remove all GPU overrides?"
 msgstr "Tüm GPU yönlendirmeleri kaldırılsın mı?"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:318
+#: usr/share/archlinux-tweak-tool/hybrid.py:326
 #, python-brace-format
 msgid "Removed {count} override"
 msgid_plural "Removed {count} overrides"
 msgstr[0] "{count} yönlendirme kaldırıldı"
 msgstr[1] "{count} yönlendirme kaldırıldı"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:15
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:16
 msgid "provides prime-run for the NVIDIA driver"
 msgstr "NVIDIA sürücüsü için prime-run sağlar"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:16
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:17
 msgid "GPU list and the desktop menu entry"
 msgstr "GPU listesi ve masaüstü menü öğesi"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:47
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:48
 msgid "other"
 msgstr "diğer"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:49
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:50
 msgid "discrete — renders every app already"
 msgstr "ayrık — her uygulamayı zaten bu işliyor"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:49
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:52
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:50
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:53
 msgid "secondary"
 msgstr "ikincil"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:51
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:52
 msgid "discrete — offload target"
 msgstr "ayrık — yük aktarım hedefi"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:52
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:53
 msgid "drives the display"
 msgstr "ekrana görüntü verir"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:53
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:54
 #, python-brace-format
 msgid ""
 "<b>{card}</b>  {vendor} · driver <b>{driver}</b> · {role}\n"
@@ -2840,44 +2840,44 @@ msgstr ""
 "<b>{card}</b>  {vendor} · sürücü <b>{driver}</b> · {role}\n"
 "<small>{name}</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:54
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:55
 msgid "none"
 msgstr "yok"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:63
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:64
 msgid "<i>No overrides yet.</i>"
 msgstr "<i>Henüz yönlendirme yok.</i>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:66
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:67
 #, python-brace-format
 msgid "<b>{name}</b>  <small>{path}</small>"
 msgstr "<b>{name}</b>  <small>{path}</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:90
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:91
 #, python-brace-format
 msgid "Hybrid graphics detected — {count} GPU"
 msgid_plural "Hybrid graphics detected — {count} GPUs"
 msgstr[0] "Hibrit grafik algılandı — {count} GPU"
 msgstr[1] "Hibrit grafik algılandı — {count} GPU"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:94
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:95
 msgid "--dev: page forced on with fewer than two GPUs"
 msgstr "--dev: iki GPU'dan az olsa da sayfa zorla gösterildi"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:110
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:111
 #, python-brace-format
 msgid "switcheroo-control service: {state}"
 msgstr "switcheroo-control hizmeti: {state}"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:111
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:112
 msgid "not running"
 msgstr "çalışmıyor"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:111
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:112
 msgid "running"
 msgstr "çalışıyor"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:122
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:123
 #, python-brace-format
 msgid ""
 "From a terminal or a launcher:   <tt><b>{prefix} &lt;app&gt;</b></tt>\n"
@@ -2888,7 +2888,7 @@ msgstr ""
 "Steam → oyun → Özellikler → Başlatma Seçenekleri:   <tt><b>{prefix} "
 "%command%</b></tt>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:129
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:130
 #, python-brace-format
 msgid ""
 "<span foreground='{color}'>X already runs on the NVIDIA card here, so every "
@@ -2898,13 +2898,13 @@ msgstr ""
 "yüzden her uygulama onu kullanıyor: bu sayfadaki komutlar ve geçersiz "
 "kılmalar hiçbir şeyi değiştirmez.</span>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:132
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:133
 msgid ""
 "<small>prime-run comes with <b>nvidia-prime</b> — install it below.</small>"
 msgstr ""
 "<small>prime-run, <b>nvidia-prime</b> ile gelir — aşağıdan yükleyin.</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:136
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:137
 msgid ""
 "<small>The discrete GPU does not use the proprietary NVIDIA driver, so "
 "Mesa's <b>DRI_PRIME=1</b> is used instead of prime-run.</small>"
@@ -2912,7 +2912,7 @@ msgstr ""
 "<small>Ayrık GPU, NVIDIA'nın tescilli sürücüsünü kullanmıyor; bu nedenle "
 "prime-run yerine Mesa'nın <b>DRI_PRIME=1</b> değişkeni kullanılır.</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:148
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:169
 #, python-brace-format
 msgid ""
 "Not available — this machine has {count} graphics card; hybrid graphics "
@@ -2927,11 +2927,11 @@ msgstr[1] ""
 "Kullanılamıyor — bu makinede {count} grafik kartı var; hibrit grafik için "
 "iki kart gerekir"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:173
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:194
 msgid "BETA"
 msgstr "BETA"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:185
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:206
 msgid ""
 "This machine has <b>two graphics cards</b>, and the desktop already runs on "
 "the faster NVIDIA card:\n"
@@ -2943,7 +2943,7 @@ msgstr ""
 "her uygulama onu kullanıyor. Diğer kart yalnızca ona bağlı ekranlarda "
 "görüntü gösteriyor."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:190
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:211
 msgid ""
 "This machine has <b>two graphics cards</b>: a power-saving one that drives "
 "the screen and a\n"
@@ -2955,7 +2955,7 @@ msgstr ""
 " daha hızlı, ayrık bir kart. Ayrık kartı seçmediğiniz sürece uygulamalar güç "
 "tasarruflu kartta başlar."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:195
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:216
 msgid ""
 "On laptops with two graphics cards (e.g. Intel + NVIDIA) this page runs "
 "chosen apps on the\n"
@@ -2967,7 +2967,7 @@ msgstr ""
 " daha hızlı, ayrık kartta çalıştırır. Bu sayfa için <b>iki grafik kartı</b> "
 "gerekir — aşağıdaki <b>Durum</b> bölümüne bakın."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:199
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:220
 msgid ""
 "\n"
 "\n"
@@ -2979,7 +2979,7 @@ msgstr ""
 "Masaüstü ortamınız uygulama menüsünde (sağ tık) <b>Ayrık Grafiklerle Başlat</"
 "b> seçeneğini de sunuyor."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:201
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:222
 msgid ""
 "\n"
 "\n"
@@ -2991,7 +2991,7 @@ msgstr ""
 "Masaüstü ortamınızda <b>Ayrık Grafiklerle Başlat</b> menü seçeneği yok — "
 "aşağıdaki komutları veya yönlendirmeleri kullanın."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:205
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:226
 #, python-brace-format
 msgid ""
 "<span foreground='{color}'><b>Beta:</b> tested on two machines so far, both "
@@ -3002,11 +3002,11 @@ msgstr ""
 "edildi, ikisi de Intel + NVIDIA. Başka donanımlarda, özellikle AMD'de, sonuç "
 "farklı olabilir.</span>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:217
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:238
 msgid "Install missing packages"
 msgstr "Eksik paketleri yükleyin"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:219
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:240
 msgid ""
 "Install nvidia-prime and switcheroo-control in a terminal, then enable "
 "switcheroo-control"
@@ -3014,23 +3014,24 @@ msgstr ""
 "Bir terminalde nvidia-prime ve switcheroo-control paketlerini yükleyin, "
 "ardından switcheroo-control'ü etkinleştirin"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:224
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:245
 msgid "Start the service"
 msgstr "Hizmeti başlat"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:225
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:246
 msgid "Enable switcheroo-control and start it now (systemctl enable --now)"
-msgstr "switcheroo-control'ü etkinleştirir ve şimdi başlatır (systemctl enable --now)"
+msgstr ""
+"switcheroo-control'ü etkinleştirir ve şimdi başlatır (systemctl enable --now)"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:230
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:251
 msgid "<b>Run an app on the discrete GPU</b>"
 msgstr "<b>Bir uygulamayı ayrık GPU'da çalıştırın</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:235
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:256
 msgid "<b>Always run an app on the discrete GPU</b>"
 msgstr "<b>Bir uygulamayı her zaman ayrık GPU'da çalıştırın</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:237
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:258
 #, python-brace-format
 msgid ""
 "ATT copies the app's launcher to <b>~/.local/share/applications</b> with the "
@@ -3043,29 +3044,28 @@ msgstr ""
 "<span foreground='{color}'>Kopya, uygulama paketinin güncellemelerini almaz</"
 "span> — özgün başlatıcıya dönmek için kopyayı kaldırın."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:243
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:265
 msgid ""
 "With the NVIDIA driver this works for games and other apps that use GLX or "
 "Vulkan. On X11, browsers,\n"
-"OBS and other apps that draw with EGL stay on the power-saving card. An app "
-"started from a keybinding\n"
-"skips the copy: only the app menu and launchers use it."
+"OBS and other apps that draw with EGL stay on the power-saving card; in a "
+"Wayland session they move\n"
+"along too. An app started from a keybinding skips the copy: only the app "
+"menu and launchers use it."
 msgstr ""
-"NVIDIA sürücüsüyle bu, GLX veya Vulkan kullanan oyunlarda ve diğer "
-"uygulamalarda çalışır. X11'de tarayıcılar,\n"
-"OBS ve EGL ile çizim yapan diğer uygulamalar güç tasarruflu kartta kalır. "
-"Bir klavye kısayoluyla başlatılan uygulama\n"
-"kopyayı atlar: kopyayı yalnızca uygulama menüsü ve başlatıcılar kullanır."
+"NVIDIA sürücüsüyle bu, GLX veya Vulkan kullanan oyunlarda ve diğer uygulamalarda çalışır. X11'de tarayıcılar,\n"
+"OBS ve EGL ile çizim yapan diğer uygulamalar güç tasarruflu kartta kalır; bir Wayland oturumunda onlar da\n"
+"geçer. Bir klavye kısayoluyla başlatılan uygulama kopyayı atlar: kopyayı yalnızca uygulama menüsü ve başlatıcılar kullanır."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:256
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
 msgstr "Her zaman ayrık GPU'yu kullanın"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:262
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:291
 msgid "<b>Current overrides</b>"
 msgstr "<b>Geçerli GPU yönlendirmeleri</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:265
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:294
 msgid "Remove all overrides"
 msgstr "Tüm yönlendirmeleri kaldırın"
 

@@ -6,12 +6,19 @@
 - **Fastfetch: the Kiro default config no longer shows the local IP address.** The `localip` ("network") module is
   out of `data/fastfetch/config.jsonc`, matching kiro-dot-files, so a reset to the Kiro config keeps the LAN address
   off screenshots. The module stays available as an option on the Fastfetch page.
+- **Hybrid graphics: the override note now covers Wayland.** It said only that EGL apps (browsers, OBS) stay on the
+  power-saving card on X11; tested on the msi (KiroTux Hyprland DMS, Wayland, nvidia-580xx + prime) they DO move to
+  NVIDIA in a Wayland session, so the note says so (all 13 languages).
 
 ### Technical Details
 - Removed the 5-line `localip` block; the rest of the file is byte-identical with kiro-dot-files' copy.
+- Wayland test: `eglinfo -B -p wayland` = Mesa Intel UHD 630 by default, NVIDIA GTX 1050 Ti with `prime-run`; Firefox
+  via `prime-run` in `nvidia-smi` (79 MiB, `libEGL_nvidia` loaded). The new msgid is translated in every catalog
+  (2102 translated, 0 fuzzy); the rest of the `.po` diff is source line-number comments from `make-mo.sh`.
 
 ### Files Modified
-- `usr/share/archlinux-tweak-tool/data/fastfetch/config.jsonc`, `CHANGELOG.md`
+- `usr/share/archlinux-tweak-tool/data/fastfetch/config.jsonc`, `usr/share/archlinux-tweak-tool/hybrid_gui.py`,
+  `po/*.po`, `po/archlinux-tweak-tool.pot`, `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`, `CHANGELOG.md`
 
 ## 2026.11.28
 
