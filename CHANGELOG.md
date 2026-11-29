@@ -1,5 +1,18 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.11.29
+
+### What Changed
+- **Fastfetch: the Kiro default config no longer shows the local IP address.** The `localip` ("network") module is
+  out of `data/fastfetch/config.jsonc`, matching kiro-dot-files, so a reset to the Kiro config keeps the LAN address
+  off screenshots. The module stays available as an option on the Fastfetch page.
+
+### Technical Details
+- Removed the 5-line `localip` block; the rest of the file is byte-identical with kiro-dot-files' copy.
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/data/fastfetch/config.jsonc`, `CHANGELOG.md`
+
 ## 2026.11.28
 
 ### Hybrid graphics page: app search also matches the program name
