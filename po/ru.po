@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:09+0100\n"
+"POT-Creation-Date: 2026-11-30 06:41+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -3070,9 +3070,12 @@ msgid ""
 "along too. An app started from a keybinding skips the copy: only the app "
 "menu and launchers use it."
 msgstr ""
-"С драйвером NVIDIA это работает для игр и других приложений, использующих GLX или Vulkan. В X11 браузеры,\n"
-"OBS и другие приложения, которые рисуют через EGL, остаются на энергосберегающей видеокарте; в сеансе Wayland они тоже\n"
-"переходят. Приложение, запущенное сочетанием клавиш, обходит копию: её используют только меню приложений и ярлыки запуска."
+"С драйвером NVIDIA это работает для игр и других приложений, использующих "
+"GLX или Vulkan. В X11 браузеры,\n"
+"OBS и другие приложения, которые рисуют через EGL, остаются на "
+"энергосберегающей видеокарте; в сеансе Wayland они тоже\n"
+"переходят. Приложение, запущенное сочетанием клавиш, обходит копию: её "
+"используют только меню приложений и ярлыки запуска."
 
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
@@ -11013,17 +11016,17 @@ msgstr ""
 "<i>Совет: подключите {path} в автозапуске вашего оконного менеджера, чтобы "
 "восстанавливать обои при входе</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:152
+#: usr/share/archlinux-tweak-tool/wayland.py:145
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "Открывается терминал для: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:211
+#: usr/share/archlinux-tweak-tool/wayland.py:204
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "Нельзя удалить {name}: сначала выйдите из него"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:217
+#: usr/share/archlinux-tweak-tool/wayland.py:210
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "Открывается терминал для удаления: {names}"
@@ -11046,11 +11049,12 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:40
 msgid ""
-"<span foreground=\"#888888\">DankMaterialShell editions use Quickshell; "
-"Noctalia and Noctura use a conflicting Quickshell fork (noctalia-qs).</span>"
+"<span foreground=\"#888888\">DankMaterialShell and Impasto editions use "
+"Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-"
+"qs).</span>"
 msgstr ""
-"<span foreground=\"#888888\">Редакции DankMaterialShell используют "
-"Quickshell; Noctalia и Noctura используют конфликтующий форк Quickshell "
+"<span foreground=\"#888888\">Редакции DankMaterialShell и Impasto используют "
+"Quickshell; редакции Noctalia используют конфликтующий форк Quickshell "
 "(noctalia-qs).</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:48

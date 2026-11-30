@@ -27,11 +27,10 @@ from att_i18n import _
 #   link     upstream project page (wiki/github/codeberg). For shell-variant editions this
 #            points at the distinguishing shell (Noctalia/DMS), not the shared compositor,
 #            since the base compositor already has its own row and link.
-#   shell    optional Quickshell-family tag ("dms" / "noctalia" / "noctura"). Two selected
+#   shell    optional Quickshell-family tag ("dms" / "noctalia"). Two selected
 #            editions whose shell tags differ CANNOT coexist — DMS editions pull the modern
 #            upstream Quickshell while Noctalia editions pull noctalia-qs (a pinned fork that
-#            Provides+Conflicts quickshell), and Noctura ships its own ~/.config/noctalia so it
-#            Conflicts kiro-noctalia. Editions without a shell tag conflict with nothing.
+#            Provides+Conflicts quickshell). Editions without a shell tag conflict with nothing.
 #            selection_conflicts() reads this to warn before the pacman install fails.
 #
 # Status detection is package-based (fn.check_package_installed(pkgname)) so a row flips to
@@ -41,12 +40,13 @@ WAYLAND_WMS = [
     {"key": "kiro-hyprland-noctalia", "pkgname": "kiro-hyprland-noctalia", "label": "Hyprland Noctalia", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-noctalia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-noctalia"], "shell": "noctalia",
      "link": "https://github.com/noctalia-dev/noctalia"},
-    {"key": "kiro-hyprland-noctura", "pkgname": "kiro-hyprland-noctura", "label": "Hyprland Noctura", "backend": "aquamarine", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-hyprland-noctura", "/etc/skel/.config/noctalia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-noctura"], "shell": "noctura",
-     "link": "https://github.com/noctalia-dev/noctalia"},
     {"key": "kiro-hyprland-dms", "pkgname": "kiro-hyprland-dms", "label": "Hyprland Dank Material Shell", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-dms"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-dms"], "shell": "dms",
      "link": "https://github.com/AvengeMedia/DankMaterialShell"},
+    # impasto runs on upstream quickshell like DMS, so it shares the "dms" tag: coexists with DMS, clashes with Noctalia.
+    {"key": "kiro-hyprland-impasto", "pkgname": "kiro-hyprland-impasto", "label": "Hyprland Impasto", "backend": "aquamarine", "repo": "nemesis_repo",
+     "skel": ["/etc/skel/.config/kiro-hyprland-impasto", "/etc/skel/.local/share/impasto", "/etc/skel/.local/share/wallpapers"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-impasto"], "shell": "dms",
+     "link": "https://github.com/andreumassanet/impasto"},
     {"key": "kiro-niri-noctalia", "pkgname": "kiro-niri-noctalia", "label": "Niri Noctalia", "backend": "smithay", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-niri-noctalia"], "ready": True, "proc": "niri", "remove": ["kiro-niri-noctalia"], "shell": "noctalia",
      "link": "https://github.com/noctalia-dev/noctalia"},
@@ -96,7 +96,6 @@ def selection_needs_nemesis(keys):
 SHELL_NAMES = {
     "dms": "Dank Material Shell (Quickshell)",
     "noctalia": "Noctalia",
-    "noctura": "Noctura",
 }
 
 
@@ -104,9 +103,9 @@ def selection_conflicts(keys):
     """Return (label_a, label_b) pairs in the selection that cannot be installed together.
 
     Two editions clash when both carry a "shell" tag and the tags differ: DMS pulls the
-    modern upstream Quickshell, while Noctalia/Noctura pull noctalia-qs (a fork that
-    Provides+Conflicts quickshell), and Noctura additionally Conflicts kiro-noctalia — so
-    pacman refuses any cross-family pair. Same-tag picks (two DMS, two Noctalia) coexist.
+    modern upstream Quickshell, while Noctalia pulls noctalia-qs (a fork that
+    Provides+Conflicts quickshell) — so pacman refuses any cross-family pair.
+    Same-tag picks (two DMS, two Noctalia) coexist.
     """
     tagged = [wm for k in keys if (wm := get_wm(k)) and wm.get("shell")]
     return [(a["label"], b["label"])

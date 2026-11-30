@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:09+0100\n"
+"POT-Creation-Date: 2026-11-30 06:41+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -3067,9 +3067,12 @@ msgid ""
 "along too. An app started from a keybinding skips the copy: only the app "
 "menu and launchers use it."
 msgstr ""
-"Met de NVIDIA-driver werkt dit voor games en andere apps die GLX of Vulkan gebruiken. Op X11 blijven browsers,\n"
-"OBS en andere apps die met EGL tekenen op de energiezuinige kaart; in een Wayland-sessie gaan ze\n"
-"ook mee. Een app die je met een sneltoets start, slaat de kopie over: alleen het app-menu en starters gebruiken ze."
+"Met de NVIDIA-driver werkt dit voor games en andere apps die GLX of Vulkan "
+"gebruiken. Op X11 blijven browsers,\n"
+"OBS en andere apps die met EGL tekenen op de energiezuinige kaart; in een "
+"Wayland-sessie gaan ze\n"
+"ook mee. Een app die je met een sneltoets start, slaat de kopie over: alleen "
+"het app-menu en starters gebruiken ze."
 
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
@@ -10974,17 +10977,17 @@ msgstr ""
 "<i>Tip: voeg `source {path}` toe aan de autostart van je WM om de "
 "achtergrond bij het aanmelden te herstellen</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:152
+#: usr/share/archlinux-tweak-tool/wayland.py:145
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "Terminal wordt geopend voor: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:211
+#: usr/share/archlinux-tweak-tool/wayland.py:204
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "{name} kan niet worden verwijderd. Meld je er eerst van af"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:217
+#: usr/share/archlinux-tweak-tool/wayland.py:210
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "Terminal wordt geopend om te verwijderen: {names}"
@@ -11007,12 +11010,13 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:40
 msgid ""
-"<span foreground=\"#888888\">DankMaterialShell editions use Quickshell; "
-"Noctalia and Noctura use a conflicting Quickshell fork (noctalia-qs).</span>"
-msgstr ""
-"<span foreground=\"#888888\">DankMaterialShell-edities gebruiken Quickshell. "
-"Noctalia en Noctura gebruiken een conflicterende Quickshell-fork (noctalia-"
+"<span foreground=\"#888888\">DankMaterialShell and Impasto editions use "
+"Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-"
 "qs).</span>"
+msgstr ""
+"<span foreground=\"#888888\">DankMaterialShell- en Impasto-edities gebruiken "
+"Quickshell. Noctalia-edities gebruiken een conflicterende Quickshell-fork "
+"(noctalia-qs).</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:48
 msgid "Select at least one window manager"

@@ -37,7 +37,7 @@ def _update_button(self, wayland, desktopr, fn):
             + "\n"
             + f'<span foreground="#FFA500">{pairs}</span>\n'
             + _(
-                '<span foreground="#888888">DankMaterialShell editions use Quickshell; Noctalia and Noctura use a '
+                '<span foreground="#888888">DankMaterialShell and Impasto editions use Quickshell; Noctalia editions use a '
                 "conflicting Quickshell fork (noctalia-qs).</span>"
             )
         )

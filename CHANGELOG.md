@@ -4,15 +4,30 @@
 
 ### What Changed
 - **Desktop - Wayland: Hyprland (aquamarine) and Ohmyniri (smithay) are no longer offered.** The two plain editions
-  are gone from the page; the Hyprland Noctalia/Noctura/DMS and Niri Noctalia/DMS editions stay. The `kiro-hyprland`
+  are gone from the page; the Hyprland Noctalia/DMS and Niri Noctalia/DMS editions stay. The `kiro-hyprland`
   and `kiro-ohmyniri` packages stay in nemesis_repo, so existing installs are not affected.
+- **Desktop - Wayland: Hyprland Noctura is no longer offered.** `kiro-hyprland-noctura` stays in nemesis_repo.
+- **Desktop - Wayland: new Hyprland Impasto row** (`kiro-hyprland-impasto`, the impasto Quickshell shell). It can be
+  picked together with the DMS editions; next to a Noctalia edition the page warns that they can't be installed
+  together. The shell-conflict note now reads "DankMaterialShell and Impasto editions use Quickshell; Noctalia
+  editions use a conflicting Quickshell fork (noctalia-qs)." (all 13 languages).
 
 ### Technical Details
 - Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.
   `search_index.json` keeps "aquamarine"/"smithay" because the remaining editions still show those backends.
+- Noctura: dict removed, `"noctura"` dropped from `SHELL_NAMES`, and the field comment and `selection_conflicts()`
+  docstring no longer mention it.
+- Impasto gets `"shell": "dms"`: it depends on upstream `quickshell`, the package `noctalia-qs` Provides+Conflicts,
+  so the existing tag check gives the right clash without a new tag. Its skel list seeds
+  `~/.config/kiro-hyprland-impasto`, `~/.local/share/impasto` (profile + palette board) and
+  `~/.local/share/wallpapers`; `_seed_and_refresh` already maps any `/etc/skel` path into `$HOME`.
+- `.po` entries rewritten in place (msgid + msgstr), then `po/make-mo.sh`: 2102 translated, 0 fuzzy in every catalog.
+  `search_index.json` regenerated (+impasto, −noctura, −ohmyniri).
 
 ### Files Modified
-- `usr/share/archlinux-tweak-tool/wayland.py`, `CHANGELOG.md`
+- `usr/share/archlinux-tweak-tool/wayland.py`, `usr/share/archlinux-tweak-tool/wayland_gui.py`,
+  `usr/share/archlinux-tweak-tool/search_index.json`, `po/*.po`, `po/archlinux-tweak-tool.pot`,
+  `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`, `CHANGELOG.md`
 
 ## 2026.11.29
 

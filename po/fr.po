@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:09+0100\n"
+"POT-Creation-Date: 2026-11-30 06:41+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -3075,9 +3075,12 @@ msgid ""
 "along too. An app started from a keybinding skips the copy: only the app "
 "menu and launchers use it."
 msgstr ""
-"Avec le pilote NVIDIA, cela fonctionne pour les jeux et les autres applications qui utilisent GLX ou Vulkan. Sous X11, les navigateurs,\n"
-"OBS et les autres applications qui dessinent avec EGL restent sur la carte économe en énergie ; dans une session Wayland, elles\n"
-"suivent aussi. Une application lancée par un raccourci clavier ignore la copie : seuls le menu des applications et les lanceurs l’utilisent."
+"Avec le pilote NVIDIA, cela fonctionne pour les jeux et les autres "
+"applications qui utilisent GLX ou Vulkan. Sous X11, les navigateurs,\n"
+"OBS et les autres applications qui dessinent avec EGL restent sur la carte "
+"économe en énergie ; dans une session Wayland, elles\n"
+"suivent aussi. Une application lancée par un raccourci clavier ignore la "
+"copie : seuls le menu des applications et les lanceurs l’utilisent."
 
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
@@ -11055,17 +11058,17 @@ msgstr ""
 "<i>Astuce : exécutez source {path} dans le démarrage automatique de votre "
 "gestionnaire de fenêtres pour restaurer le fond d’écran à la connexion</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:152
+#: usr/share/archlinux-tweak-tool/wayland.py:145
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "Ouverture du terminal pour : {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:211
+#: usr/share/archlinux-tweak-tool/wayland.py:204
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "Impossible de retirer {name} : déconnectez-vous-en d’abord"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:217
+#: usr/share/archlinux-tweak-tool/wayland.py:210
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "Ouverture du terminal pour retirer : {names}"
@@ -11088,12 +11091,13 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:40
 msgid ""
-"<span foreground=\"#888888\">DankMaterialShell editions use Quickshell; "
-"Noctalia and Noctura use a conflicting Quickshell fork (noctalia-qs).</span>"
+"<span foreground=\"#888888\">DankMaterialShell and Impasto editions use "
+"Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-"
+"qs).</span>"
 msgstr ""
-"<span foreground=\"#888888\">Les éditions DankMaterialShell utilisent "
-"Quickshell ; Noctalia et Noctura utilisent un fork incompatible de "
-"Quickshell (noctalia-qs).</span>"
+"<span foreground=\"#888888\">Les éditions DankMaterialShell et Impasto "
+"utilisent Quickshell ; les éditions Noctalia utilisent un fork incompatible "
+"de Quickshell (noctalia-qs).</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:48
 msgid "Select at least one window manager"

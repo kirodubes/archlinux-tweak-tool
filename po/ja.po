@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:09+0100\n"
+"POT-Creation-Date: 2026-11-30 06:41+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -3047,9 +3047,12 @@ msgid ""
 "along too. An app started from a keybinding skips the copy: only the app "
 "menu and launchers use it."
 msgstr ""
-"NVIDIA ドライバーでは、GLX または Vulkan を使うゲームやその他のアプリで機能します。X11 では、ブラウザーや\n"
-"OBS など EGL で描画するアプリは省電力カードのままですが、Wayland セッションではこれらも\n"
-"切り替わります。キーボードショートカットで起動したアプリはコピーを使いません。コピーを使うのはアプリメニューとランチャーだけです。"
+"NVIDIA ドライバーでは、GLX または Vulkan を使うゲームやその他のアプリで機能し"
+"ます。X11 では、ブラウザーや\n"
+"OBS など EGL で描画するアプリは省電力カードのままですが、Wayland セッションで"
+"はこれらも\n"
+"切り替わります。キーボードショートカットで起動したアプリはコピーを使いませ"
+"ん。コピーを使うのはアプリメニューとランチャーだけです。"
 
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
@@ -10954,17 +10957,17 @@ msgstr ""
 "<i>ヒント: ログイン時に壁紙を復元するには、WM の自動起動で {path} を source "
 "してください</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:152
+#: usr/share/archlinux-tweak-tool/wayland.py:145
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "ターミナルを開いています: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:211
+#: usr/share/archlinux-tweak-tool/wayland.py:204
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "{name} は削除できません: 先にログアウトしてください"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:217
+#: usr/share/archlinux-tweak-tool/wayland.py:210
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "削除するためにターミナルを開いています: {names}"
@@ -10987,12 +10990,13 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:40
 msgid ""
-"<span foreground=\"#888888\">DankMaterialShell editions use Quickshell; "
-"Noctalia and Noctura use a conflicting Quickshell fork (noctalia-qs).</span>"
+"<span foreground=\"#888888\">DankMaterialShell and Impasto editions use "
+"Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-"
+"qs).</span>"
 msgstr ""
-"<span foreground=\"#888888\">DankMaterialShell エディションは Quickshell を使"
-"用します。Noctalia と Noctura は、競合する Quickshell フォーク（noctalia-qs）"
-"を使用します。</span>"
+"<span foreground=\"#888888\">DankMaterialShell と Impasto のエディションは "
+"Quickshell を使用します。Noctalia エディションは、競合する Quickshell フォー"
+"ク（noctalia-qs）を使用します。</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:48
 msgid "Select at least one window manager"

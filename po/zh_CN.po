@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:09+0100\n"
+"POT-Creation-Date: 2026-11-30 06:41+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -2936,9 +2936,11 @@ msgid ""
 "along too. An app started from a keybinding skips the copy: only the app "
 "menu and launchers use it."
 msgstr ""
-"使用 NVIDIA 驱动时，这适用于使用 GLX 或 Vulkan 的游戏和其他应用。在 X11 上，浏览器、\n"
+"使用 NVIDIA 驱动时，这适用于使用 GLX 或 Vulkan 的游戏和其他应用。在 X11 上，"
+"浏览器、\n"
 "OBS 以及其他使用 EGL 绘图的应用仍会使用省电显卡；在 Wayland 会话中它们也会\n"
-"切换过去。通过快捷键启动的应用不会使用这份副本：只有应用菜单和启动器会使用它。"
+"切换过去。通过快捷键启动的应用不会使用这份副本：只有应用菜单和启动器会使用"
+"它。"
 
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:285
 msgid "Always use discrete GPU"
@@ -10653,17 +10655,17 @@ msgid ""
 msgstr ""
 "<i>提示：在你的窗口管理器自启动中 source {path}，即可在登录时恢复壁纸</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:152
+#: usr/share/archlinux-tweak-tool/wayland.py:145
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "正在打开终端：{names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:211
+#: usr/share/archlinux-tweak-tool/wayland.py:204
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "无法移除 {name}：请先退出该会话"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:217
+#: usr/share/archlinux-tweak-tool/wayland.py:210
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "正在打开终端以移除：{names}"
@@ -10686,11 +10688,12 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:40
 msgid ""
-"<span foreground=\"#888888\">DankMaterialShell editions use Quickshell; "
-"Noctalia and Noctura use a conflicting Quickshell fork (noctalia-qs).</span>"
+"<span foreground=\"#888888\">DankMaterialShell and Impasto editions use "
+"Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-"
+"qs).</span>"
 msgstr ""
-"<span foreground=\"#888888\">DankMaterialShell 版本使用 Quickshell；Noctalia "
-"和 Noctura 使用冲突的 Quickshell 分支 (noctalia-qs)。</span>"
+"<span foreground=\"#888888\">DankMaterialShell 和 Impasto 版本使用 "
+"Quickshell；Noctalia 版本使用冲突的 Quickshell 分支 (noctalia-qs)。</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:48
 msgid "Select at least one window manager"
