@@ -16,6 +16,9 @@
 - **Desktop - Wayland: rows ordered by Ko-fi ISO sales.** Hyprland DMS, Niri DMS, Hyprland Noctalia, Niri Noctalia,
   Hyprland Caelestia, Hyprland Impasto, then Wayfire (the last KiroTux ISO), then Mango, River, Labwc, Dwl, Sway
   and Scroll as before.
+- **Desktop - Wayland: a note under the list points to the KiroTux ISOs.** "The first seven editions also come as
+  KiroTux ISOs, ready to install, with KiroTux Premium and its updates for donors." A link button next to it opens
+  kiroproject.be/kirotux.html (all 13 languages).
 
 ### Technical Details
 - Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.
@@ -29,6 +32,9 @@
 - Caelestia also gets `"shell": "dms"` (`caelestia-shell` depends on upstream `quickshell`); skel seeds
   `~/.config/kiro-hyprland-caelestia` and `~/.config/caelestia`, link points at caelestia-dots/shell.
 - The page builds its rows in `WAYLAND_WMS` order, so the reorder is just the list; a comment above it records why.
+- KiroTux note: `hbox_kirotux` (dim label + `_build_link_button`) appended right after the rows; `KIROTUX_URL`
+  constant in `wayland_gui.py`; `_link_kind()` labels a kiroproject.be link "kirotux". The link goes to the overview
+  page rather than a Ko-fi item because each edition has its own shop product; kirotux.html links them all.
 - `.po` entries rewritten in place (msgid + msgstr), then `po/make-mo.sh`: 2102 translated, 0 fuzzy in every catalog.
   `search_index.json` regenerated (+impasto, +caelestia, −noctura, −ohmyniri).
 

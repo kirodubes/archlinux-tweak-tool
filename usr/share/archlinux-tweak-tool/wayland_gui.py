@@ -6,6 +6,8 @@ import functools
 from att_i18n import _
 import functions as fn
 
+KIROTUX_URL = "https://kiroproject.be/kirotux.html"
+
 
 def _status_markup(wm, wayland):
     if wayland.is_installed(wm):
@@ -108,6 +110,8 @@ def _link_kind(url):
         return "wiki"
     if "codeberg.org" in url:
         return "codeberg"
+    if "kiroproject.be" in url:
+        return "kirotux"
     return "github"
 
 
@@ -211,6 +215,22 @@ def gui(self, Gtk, vboxstack_wayland, wayland, desktopr, fn, base_dir):
     for wm in wayland.WAYLAND_WMS:
         vbox_rows.append(_build_row(self, Gtk, wayland, desktopr, wm))
 
+    hbox_kirotux = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+    hbox_kirotux.set_margin_start(20)
+    hbox_kirotux.set_margin_end(20)
+    hbox_kirotux.set_margin_top(10)
+    lbl_kirotux = Gtk.Label(xalign=0)
+    lbl_kirotux.set_wrap(True)
+    lbl_kirotux.set_hexpand(True)
+    lbl_kirotux.set_markup(
+        _(
+            '<span foreground="#888888">The first seven editions also come as KiroTux ISOs, ready to install, '
+            "with KiroTux Premium and its updates for donors.</span>"
+        )
+    )
+    hbox_kirotux.append(lbl_kirotux)
+    hbox_kirotux.append(_build_link_button(self, Gtk, KIROTUX_URL))
+
     self.wayland_repo_warning = Gtk.Label(xalign=0)
     self.wayland_repo_warning.set_margin_start(20)
     self.wayland_repo_warning.set_margin_top(10)
@@ -258,6 +278,7 @@ def gui(self, Gtk, vboxstack_wayland, wayland, desktopr, fn, base_dir):
     vboxstack_wayland.append(intro)
     vboxstack_wayland.append(hbox_section)
     vboxstack_wayland.append(vbox_rows)
+    vboxstack_wayland.append(hbox_kirotux)
     vboxstack_wayland.append(self.wayland_repo_warning)
     vboxstack_wayland.append(self.wayland_conflict_warning)
     vboxstack_wayland.append(buttonbox)

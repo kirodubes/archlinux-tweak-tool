@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:44+0100\n"
+"POT-Creation-Date: 2026-11-30 06:50+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -2649,7 +2649,7 @@ msgid "Arc themes"
 msgstr "Teme Arc"
 
 #: usr/share/archlinux-tweak-tool/gui.py:474
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:156
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:160
 msgid "Desktop - Wayland"
 msgstr "Desktop - Wayland"
 
@@ -10195,7 +10195,7 @@ msgid "Import cancelled"
 msgstr "Import anulat"
 
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:371
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:240
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:260
 msgid "Remove selected"
 msgstr "Elimină selecția"
 
@@ -11030,30 +11030,30 @@ msgstr ""
 "<i>Sfat: încarcă {path} (source) în pornirea automată a managerului tău de "
 "ferestre pentru a restaura fundalul la autentificare</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:148
+#: usr/share/archlinux-tweak-tool/wayland.py:151
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "Se deschide terminalul pentru: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:207
+#: usr/share/archlinux-tweak-tool/wayland.py:210
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "Nu se poate elimina {name}: deconectează-te mai întâi din el"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:213
+#: usr/share/archlinux-tweak-tool/wayland.py:216
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "Se deschide terminalul pentru a elimina: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:12
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:14
 msgid "<span foreground=\"#FFA500\"><b>Installed</b></span>"
 msgstr "<span foreground=\"#FFA500\"><b>Instalat</b></span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:13
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:15
 msgid "<span foreground=\"#888888\">Not installed</span>"
 msgstr "<span foreground=\"#888888\">Neinstalat</span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:35
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:37
 msgid ""
 "<span foreground=\"#FFA500\"><b>These picks can’t be installed together — "
 "choose one shell family:</b></span>"
@@ -11061,7 +11061,7 @@ msgstr ""
 "<span foreground=\"#FFA500\"><b>Aceste alegeri nu pot fi instalate împreună: "
 "alege o singură familie de shell-uri:</b></span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:40
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:42
 msgid ""
 "<span foreground=\"#888888\">DankMaterialShell, Impasto and Caelestia "
 "editions use Quickshell; Noctalia editions use a conflicting Quickshell fork "
@@ -11071,11 +11071,11 @@ msgstr ""
 "Caelestia folosesc Quickshell; edițiile Noctalia folosesc un fork Quickshell "
 "în conflict (noctalia-qs).</span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:48
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:50
 msgid "Select at least one window manager"
 msgstr "Selectează cel puțin un manager de ferestre"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:52
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:54
 msgid ""
 "Enable an extra repo (nemesis_repo, chaotic-aur or cachyos) in the Pacman "
 "tab to install these Kiro Wayland editions"
@@ -11083,7 +11083,7 @@ msgstr ""
 "Activează un depozit suplimentar (nemesis_repo, chaotic-aur sau cachyos) în "
 "fila Pacman pentru a instala aceste ediții Kiro Wayland"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:56
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:58
 msgid ""
 "Selected editions conflict — they use incompatible Quickshell builds; "
 "deselect one family"
@@ -11091,11 +11091,11 @@ msgstr ""
 "Edițiile selectate sunt incompatibile: folosesc versiuni Quickshell "
 "diferite; debifează una dintre familii"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:63
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:65
 msgid "Select an installed window manager to remove"
 msgstr "Selectează un manager de ferestre instalat pentru a-l elimina"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:172
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:176
 msgid ""
 "<span size=\"x-large\" weight=\"bold\">Install them all — they live side by "
 "side</span>"
@@ -11103,7 +11103,7 @@ msgstr ""
 "<span size=\"x-large\" weight=\"bold\">Instalează-le pe toate: coexistă una "
 "lângă alta</span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:182
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:186
 msgid ""
 "Try a Wayland window manager alongside your current desktop — pick one at "
 "the login screen afterwards. Your current session stays the default. Every "
@@ -11118,19 +11118,26 @@ msgstr ""
 "celelalte și cu desktopul tău X11 existent, deci nimic din ce rulezi deja nu "
 "este înlocuit."
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:191
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:195
 msgid "<b>Available Wayland window managers</b>"
 msgstr "<b>Manageri de ferestre Wayland disponibili</b>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:197
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:201
 msgid "Select all"
 msgstr "Selectează tot"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:203
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:207
 msgid "Deselect all"
 msgstr "Deselectează tot"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:220
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:227
+msgid ""
+"<span foreground=\"#888888\">The first seven editions also come as KiroTux "
+"ISOs, ready to install, with KiroTux Premium and its updates for donors.</"
+"span>"
+msgstr "<span foreground=\"#888888\">Primele șapte ediții există și ca ISO-uri KiroTux, gata de instalat, cu KiroTux Premium și actualizările lui pentru donatori.</span>"
+
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:240
 msgid ""
 "<span foreground=\"#FFA500\"><b>These Kiro Wayland editions need an extra "
 "repo (nemesis_repo, chaotic-aur or cachyos) — enable one in the Pacman tab "
@@ -11140,11 +11147,11 @@ msgstr ""
 "depozit suplimentar (nemesis_repo, chaotic-aur sau cachyos): activează unul "
 "mai întâi în fila Pacman.</b></span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:236
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:256
 msgid "Install selected"
 msgstr "Instalează selecția"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:250
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:270
 msgid ""
 "Configs the install overwrites are backed up to ~/.config-att first.\n"
 "Uninstalling a WM later leaves its ~/.config subfolder intact — remove it "
