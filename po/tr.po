@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:41+0100\n"
+"POT-Creation-Date: 2026-11-30 06:44+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -10971,17 +10971,17 @@ msgstr ""
 "dosyasını pencere yöneticinizin otomatik başlatmasında kaynak olarak "
 "kullanın</i>"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:145
+#: usr/share/archlinux-tweak-tool/wayland.py:148
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr "Terminal açılıyor: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:204
+#: usr/share/archlinux-tweak-tool/wayland.py:207
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "{name} kaldırılamaz: önce ondan çıkış yapın"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:210
+#: usr/share/archlinux-tweak-tool/wayland.py:213
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr "Kaldırmak için terminal açılıyor: {names}"
@@ -11004,13 +11004,13 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:40
 msgid ""
-"<span foreground=\"#888888\">DankMaterialShell and Impasto editions use "
-"Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-"
-"qs).</span>"
+"<span foreground=\"#888888\">DankMaterialShell, Impasto and Caelestia "
+"editions use Quickshell; Noctalia editions use a conflicting Quickshell fork "
+"(noctalia-qs).</span>"
 msgstr ""
-"<span foreground=\"#888888\">DankMaterialShell ve Impasto sürümleri "
-"Quickshell kullanır; Noctalia sürümleri ise çakışan bir Quickshell çatalı "
-"(noctalia-qs) kullanır.</span>"
+"<span foreground=\"#888888\">DankMaterialShell, Impasto ve Caelestia "
+"sürümleri Quickshell kullanır; Noctalia sürümleri ise çakışan bir Quickshell "
+"çatalı (noctalia-qs) kullanır.</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:48
 msgid "Select at least one window manager"

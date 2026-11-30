@@ -43,10 +43,13 @@ WAYLAND_WMS = [
     {"key": "kiro-hyprland-dms", "pkgname": "kiro-hyprland-dms", "label": "Hyprland Dank Material Shell", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-dms"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-dms"], "shell": "dms",
      "link": "https://github.com/AvengeMedia/DankMaterialShell"},
-    # impasto runs on upstream quickshell like DMS, so it shares the "dms" tag: coexists with DMS, clashes with Noctalia.
+    # impasto and caelestia run on upstream quickshell like DMS, so they share the "dms" tag: coexist with DMS, clash with Noctalia.
     {"key": "kiro-hyprland-impasto", "pkgname": "kiro-hyprland-impasto", "label": "Hyprland Impasto", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-impasto", "/etc/skel/.local/share/impasto", "/etc/skel/.local/share/wallpapers"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-impasto"], "shell": "dms",
      "link": "https://github.com/andreumassanet/impasto"},
+    {"key": "kiro-hyprland-caelestia", "pkgname": "kiro-hyprland-caelestia", "label": "Hyprland Caelestia", "backend": "aquamarine", "repo": "nemesis_repo",
+     "skel": ["/etc/skel/.config/kiro-hyprland-caelestia", "/etc/skel/.config/caelestia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-caelestia"], "shell": "dms",
+     "link": "https://github.com/caelestia-dots/shell"},
     {"key": "kiro-niri-noctalia", "pkgname": "kiro-niri-noctalia", "label": "Niri Noctalia", "backend": "smithay", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-niri-noctalia"], "ready": True, "proc": "niri", "remove": ["kiro-niri-noctalia"], "shell": "noctalia",
      "link": "https://github.com/noctalia-dev/noctalia"},

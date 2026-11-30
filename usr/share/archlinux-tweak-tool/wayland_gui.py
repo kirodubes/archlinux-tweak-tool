@@ -37,8 +37,8 @@ def _update_button(self, wayland, desktopr, fn):
             + "\n"
             + f'<span foreground="#FFA500">{pairs}</span>\n'
             + _(
-                '<span foreground="#888888">DankMaterialShell and Impasto editions use Quickshell; Noctalia editions use a '
-                "conflicting Quickshell fork (noctalia-qs).</span>"
+                '<span foreground="#888888">DankMaterialShell, Impasto and Caelestia editions use Quickshell; '
+                "Noctalia editions use a conflicting Quickshell fork (noctalia-qs).</span>"
             )
         )
     self.wayland_conflict_warning.set_visible(bool(conflicts))

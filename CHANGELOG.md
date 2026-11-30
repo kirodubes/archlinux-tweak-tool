@@ -9,8 +9,10 @@
 - **Desktop - Wayland: Hyprland Noctura is no longer offered.** `kiro-hyprland-noctura` stays in nemesis_repo.
 - **Desktop - Wayland: new Hyprland Impasto row** (`kiro-hyprland-impasto`, the impasto Quickshell shell). It can be
   picked together with the DMS editions; next to a Noctalia edition the page warns that they can't be installed
-  together. The shell-conflict note now reads "DankMaterialShell and Impasto editions use Quickshell; Noctalia
-  editions use a conflicting Quickshell fork (noctalia-qs)." (all 13 languages).
+  together.
+- **Desktop - Wayland: new Hyprland Caelestia row** (`kiro-hyprland-caelestia`, the Caelestia Quickshell shell), same
+  pairing rules as Impasto. The shell-conflict note now reads "DankMaterialShell, Impasto and Caelestia editions use
+  Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-qs)." (all 13 languages).
 
 ### Technical Details
 - Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.
@@ -21,8 +23,10 @@
   so the existing tag check gives the right clash without a new tag. Its skel list seeds
   `~/.config/kiro-hyprland-impasto`, `~/.local/share/impasto` (profile + palette board) and
   `~/.local/share/wallpapers`; `_seed_and_refresh` already maps any `/etc/skel` path into `$HOME`.
+- Caelestia also gets `"shell": "dms"` (`caelestia-shell` depends on upstream `quickshell`); skel seeds
+  `~/.config/kiro-hyprland-caelestia` and `~/.config/caelestia`, link points at caelestia-dots/shell.
 - `.po` entries rewritten in place (msgid + msgstr), then `po/make-mo.sh`: 2102 translated, 0 fuzzy in every catalog.
-  `search_index.json` regenerated (+impasto, −noctura, −ohmyniri).
+  `search_index.json` regenerated (+impasto, +caelestia, −noctura, −ohmyniri).
 
 ### Files Modified
 - `usr/share/archlinux-tweak-tool/wayland.py`, `usr/share/archlinux-tweak-tool/wayland_gui.py`,
