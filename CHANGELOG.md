@@ -13,6 +13,8 @@
 - **Desktop - Wayland: new Hyprland Caelestia row** (`kiro-hyprland-caelestia`, the Caelestia Quickshell shell), same
   pairing rules as Impasto. The shell-conflict note now reads "DankMaterialShell, Impasto and Caelestia editions use
   Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-qs)." (all 13 languages).
+- **Desktop - Wayland: rows ordered by Ko-fi ISO sales.** Hyprland DMS, Niri DMS, Hyprland Noctalia, Niri Noctalia,
+  Hyprland Caelestia, Hyprland Impasto, then Mango, River, Wayfire, Labwc, Dwl, Sway and Scroll as before.
 
 ### Technical Details
 - Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.
@@ -25,6 +27,7 @@
   `~/.local/share/wallpapers`; `_seed_and_refresh` already maps any `/etc/skel` path into `$HOME`.
 - Caelestia also gets `"shell": "dms"` (`caelestia-shell` depends on upstream `quickshell`); skel seeds
   `~/.config/kiro-hyprland-caelestia` and `~/.config/caelestia`, link points at caelestia-dots/shell.
+- The page builds its rows in `WAYLAND_WMS` order, so the reorder is just the list; a comment above it records why.
 - `.po` entries rewritten in place (msgid + msgstr), then `po/make-mo.sh`: 2102 translated, 0 fuzzy in every catalog.
   `search_index.json` regenerated (+impasto, +caelestia, −noctura, −ohmyniri).
 
