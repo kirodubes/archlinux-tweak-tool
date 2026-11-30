@@ -163,6 +163,7 @@ kiro-hyprland
 kiro-hyprland-caelestia
 kiro-hyprland-dms
 kiro-hyprland-impasto
+kiro-hyprland-impasto-nemesis
 kiro-hyprland-noctalia
 kiro-hyprland-noctura
 kiro-i3
