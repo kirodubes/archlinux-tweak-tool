@@ -224,8 +224,8 @@ def gui(self, Gtk, vboxstack_wayland, wayland, desktopr, fn, base_dir):
     lbl_kirotux.set_hexpand(True)
     lbl_kirotux.set_markup(
         _(
-            '<span foreground="#888888">The first seven editions also come as KiroTux ISOs, ready to install, '
-            "with KiroTux Premium and its updates for donors.</span>"
+            '<span foreground="#888888">The first seven editions also come as lean KiroTux ISOs: fewer apps than '
+            "Kiro, curated for Wayland, ready to install, with KiroTux Premium and its updates for donors.</span>"
         )
     )
     hbox_kirotux.append(lbl_kirotux)

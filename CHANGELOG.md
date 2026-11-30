@@ -17,8 +17,9 @@
   Hyprland Caelestia, Hyprland Impasto, then Wayfire (the last KiroTux ISO), then Mango, River, Labwc, Dwl, Sway
   and Scroll as before.
 - **Desktop - Wayland: a note under the list points to the KiroTux ISOs.** "The first seven editions also come as
-  KiroTux ISOs, ready to install, with KiroTux Premium and its updates for donors." A link button next to it opens
-  kiroproject.be/kirotux.html (all 13 languages).
+  lean KiroTux ISOs: fewer apps than Kiro, curated for Wayland, ready to install, with KiroTux Premium and its updates
+  for donors." (the "leaner set of applications than Kiro, curated just for Wayland" line from kirotux.html). A link
+  button next to it opens kiroproject.be/kirotux.html (all 13 languages).
 
 ### Technical Details
 - Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.

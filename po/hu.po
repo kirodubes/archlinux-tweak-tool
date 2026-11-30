@@ -11119,11 +11119,8 @@ msgid "Deselect all"
 msgstr "Kijelölés megszüntetése"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:227
-msgid ""
-"<span foreground=\"#888888\">The first seven editions also come as KiroTux "
-"ISOs, ready to install, with KiroTux Premium and its updates for donors.</"
-"span>"
-msgstr "<span foreground=\"#888888\">Az első hét kiadás KiroTux ISO-ként is elérhető, telepítésre készen, a támogatóknak a KiroTux Premiummal és annak frissítéseivel együtt.</span>"
+msgid "<span foreground=\"#888888\">The first seven editions also come as lean KiroTux ISOs: fewer apps than Kiro, curated for Wayland, ready to install, with KiroTux Premium and its updates for donors.</span>"
+msgstr "<span foreground=\"#888888\">Az első hét kiadás karcsú KiroTux ISO-ként is elérhető: kevesebb alkalmazás, mint a Kiróban, Waylandre válogatva, telepítésre készen, a támogatóknak a KiroTux Premiummal és annak frissítéseivel együtt.</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:240
 msgid ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:50+0100\n"
+"POT-Creation-Date: 2026-11-30 06:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -10287,9 +10287,9 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:227
 msgid ""
-"<span foreground=\"#888888\">The first seven editions also come as KiroTux "
-"ISOs, ready to install, with KiroTux Premium and its updates for donors.</"
-"span>"
+"<span foreground=\"#888888\">The first seven editions also come as lean "
+"KiroTux ISOs: fewer apps than Kiro, curated for Wayland, ready to install, "
+"with KiroTux Premium and its updates for donors.</span>"
 msgstr ""
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:240
