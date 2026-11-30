@@ -38,9 +38,6 @@ from att_i18n import _
 # "not installed" after `pacman -R kiro-<wm>` even when a base edition's upstream session
 # .desktop (owned by the compositor package) remains on disk.
 WAYLAND_WMS = [
-    {"key": "hyprland", "pkgname": "kiro-hyprland", "label": "Hyprland", "backend": "aquamarine", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-hyprland", "/etc/skel/.config/waybar"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland"],
-     "link": "https://wiki.hyprland.org/"},
     {"key": "kiro-hyprland-noctalia", "pkgname": "kiro-hyprland-noctalia", "label": "Hyprland Noctalia", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-noctalia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-noctalia"], "shell": "noctalia",
      "link": "https://github.com/noctalia-dev/noctalia"},
@@ -50,9 +47,6 @@ WAYLAND_WMS = [
     {"key": "kiro-hyprland-dms", "pkgname": "kiro-hyprland-dms", "label": "Hyprland Dank Material Shell", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-dms"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-dms"], "shell": "dms",
      "link": "https://github.com/AvengeMedia/DankMaterialShell"},
-    {"key": "kiro-ohmyniri", "pkgname": "kiro-ohmyniri", "label": "Ohmyniri", "backend": "smithay", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/gtklock", "/etc/skel/.config/kiro-ohmyniri", "/etc/skel/.config/waybar"], "ready": True, "proc": "niri", "remove": ["kiro-ohmyniri"],
-     "link": "https://github.com/YaLTeR/niri"},
     {"key": "kiro-niri-noctalia", "pkgname": "kiro-niri-noctalia", "label": "Niri Noctalia", "backend": "smithay", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-niri-noctalia"], "ready": True, "proc": "niri", "remove": ["kiro-niri-noctalia"], "shell": "noctalia",
      "link": "https://github.com/noctalia-dev/noctalia"},

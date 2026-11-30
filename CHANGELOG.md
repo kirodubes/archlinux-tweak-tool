@@ -1,5 +1,19 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.11.30
+
+### What Changed
+- **Desktop - Wayland: Hyprland (aquamarine) and Ohmyniri (smithay) are no longer offered.** The two plain editions
+  are gone from the page; the Hyprland Noctalia/Noctura/DMS and Niri Noctalia/DMS editions stay. The `kiro-hyprland`
+  and `kiro-ohmyniri` packages stay in nemesis_repo, so existing installs are not affected.
+
+### Technical Details
+- Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.
+  `search_index.json` keeps "aquamarine"/"smithay" because the remaining editions still show those backends.
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/wayland.py`, `CHANGELOG.md`
+
 ## 2026.11.29
 
 ### What Changed
