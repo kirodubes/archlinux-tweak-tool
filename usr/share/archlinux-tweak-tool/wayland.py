@@ -33,7 +33,8 @@ from att_i18n import _
 #            Provides+Conflicts quickshell). Editions without a shell tag conflict with nothing.
 #            selection_conflicts() reads this to warn before the pacman install fails.
 #
-# Order: the first six follow Ko-fi ISO sales (best seller first); the page lists rows in this order.
+# Order: the KiroTux ISO editions first, by Ko-fi ISO sales (best seller first), then Wayfire (the last KiroTux ISO),
+# then the rest; the page lists rows in this order.
 #
 # Status detection is package-based (fn.check_package_installed(pkgname)) so a row flips to
 # "not installed" after `pacman -R kiro-<wm>` even when a base edition's upstream session
@@ -58,15 +59,15 @@ WAYLAND_WMS = [
     {"key": "kiro-hyprland-impasto", "pkgname": "kiro-hyprland-impasto", "label": "Hyprland Impasto", "backend": "aquamarine", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/kiro-hyprland-impasto", "/etc/skel/.local/share/impasto", "/etc/skel/.local/share/wallpapers"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-impasto"], "shell": "dms",
      "link": "https://github.com/andreumassanet/impasto"},
+    {"key": "wayfire", "pkgname": "kiro-wayfire", "label": "Wayfire", "backend": "wlroots 0.19", "repo": "nemesis_repo",
+     "skel": ["/etc/skel/.config/fuzzel", "/etc/skel/.config/nwg-drawer", "/etc/skel/.config/waybar", "/etc/skel/.config/wayfire", "/etc/skel/.config/wayfire.ini"],
+     "ready": True, "proc": "wayfire", "remove": ["kiro-wayfire"], "link": "https://github.com/WayfireWM/wayfire"},
     {"key": "kiro-mango", "pkgname": "kiro-mango", "label": "Mango", "backend": "wlroots 0.20", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/mango", "/etc/skel/.config/waybar"], "ready": True, "proc": "mango", "remove": ["kiro-mango"],
      "link": "https://github.com/DreamMaoMao/mango"},
     {"key": "river", "pkgname": "kiro-river", "label": "River", "backend": "wlroots 0.20", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/river", "/etc/skel/.config/waybar"], "ready": True, "proc": "river", "remove": ["kiro-river"],
      "link": "https://codeberg.org/river/river"},
-    {"key": "wayfire", "pkgname": "kiro-wayfire", "label": "Wayfire", "backend": "wlroots 0.19", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/fuzzel", "/etc/skel/.config/nwg-drawer", "/etc/skel/.config/waybar", "/etc/skel/.config/wayfire", "/etc/skel/.config/wayfire.ini"],
-     "ready": True, "proc": "wayfire", "remove": ["kiro-wayfire"], "link": "https://github.com/WayfireWM/wayfire"},
     {"key": "labwc", "pkgname": "kiro-labwc", "label": "Labwc", "backend": "wlroots 0.20", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/labwc", "/etc/skel/.config/waybar"], "ready": True, "proc": "labwc", "remove": ["kiro-labwc"],
      "link": "https://github.com/labwc/labwc"},

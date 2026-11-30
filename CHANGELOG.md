@@ -14,7 +14,8 @@
   pairing rules as Impasto. The shell-conflict note now reads "DankMaterialShell, Impasto and Caelestia editions use
   Quickshell; Noctalia editions use a conflicting Quickshell fork (noctalia-qs)." (all 13 languages).
 - **Desktop - Wayland: rows ordered by Ko-fi ISO sales.** Hyprland DMS, Niri DMS, Hyprland Noctalia, Niri Noctalia,
-  Hyprland Caelestia, Hyprland Impasto, then Mango, River, Wayfire, Labwc, Dwl, Sway and Scroll as before.
+  Hyprland Caelestia, Hyprland Impasto, then Wayfire (the last KiroTux ISO), then Mango, River, Labwc, Dwl, Sway
+  and Scroll as before.
 
 ### Technical Details
 - Removed the `hyprland` and `kiro-ohmyniri` dicts from `WAYLAND_WMS`; nothing else in ATT referenced those keys.
