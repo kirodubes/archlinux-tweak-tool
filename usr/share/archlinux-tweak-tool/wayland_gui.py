@@ -167,7 +167,7 @@ def gui(self, Gtk, vboxstack_wayland, wayland, desktopr, fn, base_dir):
     headline.set_margin_top(10)
     headline.set_wrap(True)
     headline.set_markup(
-        _('<span size="x-large" weight="bold">Install them all — they live side by side</span>')
+        _('<span size="x-large" weight="bold">Install as many as you like</span>')
     )
 
     intro = Gtk.Label(xalign=0)
@@ -179,8 +179,9 @@ def gui(self, Gtk, vboxstack_wayland, wayland, desktopr, fn, base_dir):
         _(
             "Try a Wayland window manager alongside your current desktop — pick one at the login screen afterwards. "
             "Your current session stays the default. Every edition here ships a curated Kiro config. "
-            "You can install as many as you like in one go: each coexists with the others and with your "
-            "existing X11 desktop, so nothing you already run is replaced."
+            "You can install as many as you like in one go: they coexist with each other and with your "
+            "existing X11 desktop, so nothing you already run is replaced. A few pairs can't be installed "
+            "together: the page warns you before you install."
         )
     )
 
@@ -271,10 +272,11 @@ def gui(self, Gtk, vboxstack_wayland, wayland, desktopr, fn, base_dir):
     vboxstack_wayland.append(headline)
     vboxstack_wayland.append(intro)
     vboxstack_wayland.append(hbox_section)
-    vboxstack_wayland.append(vbox_rows)
-    vboxstack_wayland.append(hbox_kirotux)
+    # the warnings sit above the list: below it they were off-screen at the default window size
     vboxstack_wayland.append(self.wayland_repo_warning)
     vboxstack_wayland.append(self.wayland_conflict_warning)
+    vboxstack_wayland.append(vbox_rows)
+    vboxstack_wayland.append(hbox_kirotux)
     vboxstack_wayland.append(buttonbox)
     vboxstack_wayland.append(lbl_backup_note)
 

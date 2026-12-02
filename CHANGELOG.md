@@ -9,6 +9,10 @@
   shows the pair with the packages that clash and greys out Install. The old "choose one shell family" block is gone:
   noctalia 5 comes from `extra` without the noctalia-qs fork, and riker runs the DMS, Impasto, Caelestia and Noctalia
   editions side by side.
+- **The warnings now sit above the list, and the heading no longer promises that everything coexists.** Below the
+  list the conflict warning was off-screen at the default window size, so Install just looked greyed out. The heading
+  reads "Install as many as you like" and the intro adds that a few pairs can't be installed together and that the
+  page warns first.
 
 ### Technical Details
 - `wayland.py`: the per-edition `shell` tag, `SHELL_NAMES` and the tag comparison are replaced by one `CONFLICTS`
@@ -20,6 +24,12 @@
 - Checked with a harness that runs the real `selection_conflicts()` and `_update_button()`: sway+mango (also with
   wayfire) = 1 conflict, DMS+Noctalia+Impasto = none; rendered headless in English and Dutch, Install greyed out
   only for the conflict.
+- `wayland_gui.py`: the repo and conflict warnings are appended right after the "Available Wayland window managers"
+  heading. Heading + intro rewritten; both re-translated in all 13 catalogs (intro: the existing translation plus one
+  sentence; Turkish keeps its formal register).
+- Seen live on picard (standard Kiro XFCE, ATT 26.12-01 installed, then the working copy run from `/tmp`): the real ATT
+  window as root, Desktop - Wayland, Sway + Mango ticked = warning above the list, Install greyed out; DMS + Noctalia
+  + Impasto + Caelestia = no warning. 8/8 checks in English and Dutch for both versions.
 
 ### Files Modified
 - `usr/share/archlinux-tweak-tool/wayland.py`, `usr/share/archlinux-tweak-tool/wayland_gui.py`

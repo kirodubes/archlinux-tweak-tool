@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:19+0100\n"
+"POT-Creation-Date: 2026-12-02 17:30+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -9842,7 +9842,7 @@ msgid "Import cancelled"
 msgstr "导入已取消"
 
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:371
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:254
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:255
 msgid "Remove selected"
 msgstr "移除所选"
 
@@ -10682,7 +10682,9 @@ msgstr "<span foreground=\"#888888\">未安装</span>"
 msgid ""
 "<span foreground=\"#FFA500\"><b>These picks can’t be installed together — "
 "keep one of each pair:</b></span>"
-msgstr "<span foreground=\"#FFA500\"><b>这些选项无法同时安装：每对只保留一个：</b></span>"
+msgstr ""
+"<span foreground=\"#FFA500\"><b>这些选项无法同时安装：每对只保留一个：</b></"
+"span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:44
 msgid "Select at least one window manager"
@@ -10708,36 +10710,32 @@ msgstr "请选择一个已安装的窗口管理器以移除"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:170
 msgid ""
-"<span size=\"x-large\" weight=\"bold\">Install them all — they live side by "
-"side</span>"
-msgstr "<span size=\"x-large\" weight=\"bold\">全部安装，它们可以并存</span>"
+"<span size=\"x-large\" weight=\"bold\">Install as many as you like</span>"
+msgstr "<span size=\"x-large\" weight=\"bold\">想装多少就装多少</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:180
 msgid ""
 "Try a Wayland window manager alongside your current desktop — pick one at "
 "the login screen afterwards. Your current session stays the default. Every "
 "edition here ships a curated Kiro config. You can install as many as you "
-"like in one go: each coexists with the others and with your existing X11 "
-"desktop, so nothing you already run is replaced."
-msgstr ""
-"在当前桌面之外试用 Wayland 窗口管理器，之后在登录界面中选择即可。你当前的会话"
-"仍是默认会话。这里的每个版本都带有精心准备的 Kiro 配置。你可以一次安装任意多"
-"个：它们彼此共存，也与你现有的 X11 桌面共存，因此你正在运行的任何内容都不会被"
-"替换。"
+"like in one go: they coexist with each other and with your existing X11 "
+"desktop, so nothing you already run is replaced. A few pairs can't be "
+"installed together: the page warns you before you install."
+msgstr "在当前桌面之外试用 Wayland 窗口管理器，之后在登录界面中选择即可。你当前的会话仍是默认会话。这里的每个版本都带有精心准备的 Kiro 配置。你可以一次安装任意多个：它们彼此共存，也与你现有的 X11 桌面共存，因此你正在运行的任何内容都不会被替换。少数组合无法同时安装：安装前本页会提醒你。"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:189
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:190
 msgid "<b>Available Wayland window managers</b>"
 msgstr "<b>可用的 Wayland 窗口管理器</b>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:195
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:196
 msgid "Select all"
 msgstr "全选"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:201
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:202
 msgid "Deselect all"
 msgstr "全不选"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:221
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:222
 msgid ""
 "<span foreground=\"#888888\">The first seven editions also come as lean "
 "KiroTux ISOs: fewer apps than Kiro, curated for Wayland, ready to install, "
@@ -10747,7 +10745,7 @@ msgstr ""
 "更少，专为 Wayland 精选，可直接安装，捐赠者可获得 KiroTux Premium 及其更新。"
 "</span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:234
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:235
 msgid ""
 "<span foreground=\"#FFA500\"><b>These Kiro Wayland editions need an extra "
 "repo (nemesis_repo, chaotic-aur or cachyos) — enable one in the Pacman tab "
@@ -10757,11 +10755,11 @@ msgstr ""
 "（nemesis_repo、chaotic-aur 或 cachyos）：请先在 Pacman 标签页中启用其中一"
 "个。</b></span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:250
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:251
 msgid "Install selected"
 msgstr "安装所选"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:264
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:265
 msgid ""
 "Configs the install overwrites are backed up to ~/.config-att first.\n"
 "Uninstalling a WM later leaves its ~/.config subfolder intact — remove it "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:19+0100\n"
+"POT-Creation-Date: 2026-12-02 17:30+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -10218,7 +10218,7 @@ msgid "Import cancelled"
 msgstr "Importation annulée"
 
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:371
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:254
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:255
 msgid "Remove selected"
 msgstr "Retirer la sélection"
 
@@ -11085,7 +11085,9 @@ msgstr "<span foreground=\"#888888\">Non installé</span>"
 msgid ""
 "<span foreground=\"#FFA500\"><b>These picks can’t be installed together — "
 "keep one of each pair:</b></span>"
-msgstr "<span foreground=\"#FFA500\"><b>Ces choix ne peuvent pas être installés ensemble : gardez-en un par paire :</b></span>"
+msgstr ""
+"<span foreground=\"#FFA500\"><b>Ces choix ne peuvent pas être installés "
+"ensemble : gardez-en un par paire :</b></span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:44
 msgid "Select at least one window manager"
@@ -11103,7 +11105,9 @@ msgstr ""
 msgid ""
 "Selected editions conflict — their packages can’t be installed together; "
 "keep one of each pair"
-msgstr "Les éditions sélectionnées sont en conflit : leurs paquets ne peuvent pas être installés ensemble ; gardez-en une par paire"
+msgstr ""
+"Les éditions sélectionnées sont en conflit : leurs paquets ne peuvent pas "
+"être installés ensemble ; gardez-en une par paire"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:59
 msgid "Select an installed window manager to remove"
@@ -11111,40 +11115,32 @@ msgstr "Sélectionnez un gestionnaire de fenêtres installé à retirer"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:170
 msgid ""
-"<span size=\"x-large\" weight=\"bold\">Install them all — they live side by "
-"side</span>"
-msgstr ""
-"<span size=\"x-large\" weight=\"bold\">Installez-les toutes : elles "
-"cohabitent</span>"
+"<span size=\"x-large\" weight=\"bold\">Install as many as you like</span>"
+msgstr "<span size=\"x-large\" weight=\"bold\">Installez-en autant que vous voulez</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:180
 msgid ""
 "Try a Wayland window manager alongside your current desktop — pick one at "
 "the login screen afterwards. Your current session stays the default. Every "
 "edition here ships a curated Kiro config. You can install as many as you "
-"like in one go: each coexists with the others and with your existing X11 "
-"desktop, so nothing you already run is replaced."
-msgstr ""
-"Essayez un gestionnaire de fenêtres Wayland à côté de votre bureau actuel, "
-"puis choisissez-en un à l’écran de connexion. Votre session actuelle reste "
-"celle par défaut. Chaque édition ici est livrée avec une configuration Kiro "
-"soignée. Vous pouvez en installer autant que vous voulez en une seule fois : "
-"chacune cohabite avec les autres et avec votre bureau X11 existant, donc "
-"rien de ce que vous utilisez déjà n’est remplacé."
+"like in one go: they coexist with each other and with your existing X11 "
+"desktop, so nothing you already run is replaced. A few pairs can't be "
+"installed together: the page warns you before you install."
+msgstr "Essayez un gestionnaire de fenêtres Wayland à côté de votre bureau actuel, puis choisissez-en un à l’écran de connexion. Votre session actuelle reste celle par défaut. Chaque édition ici est livrée avec une configuration Kiro soignée. Vous pouvez en installer autant que vous voulez en une seule fois : chacune cohabite avec les autres et avec votre bureau X11 existant, donc rien de ce que vous utilisez déjà n’est remplacé. Quelques paires ne peuvent pas être installées ensemble : la page vous prévient avant l’installation."
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:189
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:190
 msgid "<b>Available Wayland window managers</b>"
 msgstr "<b>Gestionnaires de fenêtres Wayland disponibles</b>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:195
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:196
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:201
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:202
 msgid "Deselect all"
 msgstr "Tout désélectionner"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:221
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:222
 msgid ""
 "<span foreground=\"#888888\">The first seven editions also come as lean "
 "KiroTux ISOs: fewer apps than Kiro, curated for Wayland, ready to install, "
@@ -11155,7 +11151,7 @@ msgstr ""
 "prêtes à installer, avec KiroTux Premium et ses mises à jour pour les "
 "donateurs.</span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:234
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:235
 msgid ""
 "<span foreground=\"#FFA500\"><b>These Kiro Wayland editions need an extra "
 "repo (nemesis_repo, chaotic-aur or cachyos) — enable one in the Pacman tab "
@@ -11165,11 +11161,11 @@ msgstr ""
 "dépôt supplémentaire (nemesis_repo, chaotic-aur ou cachyos) : activez-en un "
 "d’abord dans l’onglet Pacman.</b></span>"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:250
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:251
 msgid "Install selected"
 msgstr "Installer la sélection"
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:264
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:265
 msgid ""
 "Configs the install overwrites are backed up to ~/.config-att first.\n"
 "Uninstalling a WM later leaves its ~/.config subfolder intact — remove it "
