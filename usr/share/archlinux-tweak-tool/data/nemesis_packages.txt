@@ -185,6 +185,7 @@ kiro-neo-candy-qogir
 kiro-neo-candy-tela
 kiro-news
 kiro-niri-dms
+kiro-niri-dms-nemesis
 kiro-niri-noctalia
 kiro-noctalia
 kiro-ohmychadwm-hook
