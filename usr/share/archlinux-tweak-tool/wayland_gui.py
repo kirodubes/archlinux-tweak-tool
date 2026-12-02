@@ -31,17 +31,11 @@ def _update_button(self, wayland, desktopr, fn):
 
     conflicts = wayland.selection_conflicts(selected)
     if conflicts:
-        pairs = "\n".join(f"  • {a}  ✕  {b}" for a, b in conflicts)
+        pairs = "\n".join(f"  • {a}  ✕  {b}  ({packages})" for a, b, packages in conflicts)
         self.wayland_conflict_warning.set_markup(
-            _(
-                '<span foreground="#FFA500"><b>These picks can’t be installed together — choose one shell family:</b></span>'
-            )
+            _('<span foreground="#FFA500"><b>These picks can’t be installed together — keep one of each pair:</b></span>')
             + "\n"
-            + f'<span foreground="#FFA500">{pairs}</span>\n'
-            + _(
-                '<span foreground="#888888">DankMaterialShell, Impasto and Caelestia editions use Quickshell; '
-                "Noctalia editions use a conflicting Quickshell fork (noctalia-qs).</span>"
-            )
+            + f'<span foreground="#FFA500">{pairs}</span>'
         )
     self.wayland_conflict_warning.set_visible(bool(conflicts))
 
@@ -55,7 +49,7 @@ def _update_button(self, wayland, desktopr, fn):
         )
     elif conflicts:
         self.wayland_install_btn.set_sensitive(False)
-        self.wayland_install_btn.set_tooltip_text(_("Selected editions conflict — they use incompatible Quickshell builds; deselect one family"))
+        self.wayland_install_btn.set_tooltip_text(_("Selected editions conflict — their packages can’t be installed together; keep one of each pair"))
     else:
         self.wayland_install_btn.set_sensitive(True)
         self.wayland_install_btn.set_tooltip_text("")

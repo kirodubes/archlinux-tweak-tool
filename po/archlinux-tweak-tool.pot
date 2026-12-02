@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:59+0100\n"
+"POT-Creation-Date: 2026-12-02 17:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2438,7 +2438,7 @@ msgid "Arc themes"
 msgstr ""
 
 #: usr/share/archlinux-tweak-tool/gui.py:474
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:160
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:154
 msgid "Desktop - Wayland"
 msgstr ""
 
@@ -9413,7 +9413,7 @@ msgid "Import cancelled"
 msgstr ""
 
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:371
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:260
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:254
 msgid "Remove selected"
 msgstr ""
 
@@ -10202,17 +10202,17 @@ msgid ""
 "<i>Tip: source {path} in your WM autostart to restore wallpaper on login</i>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland.py:151
+#: usr/share/archlinux-tweak-tool/wayland.py:141
 #, python-brace-format
 msgid "Opening terminal for: {names}"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland.py:210
+#: usr/share/archlinux-tweak-tool/wayland.py:200
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland.py:216
+#: usr/share/archlinux-tweak-tool/wayland.py:206
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
 msgstr ""
@@ -10225,46 +10225,39 @@ msgstr ""
 msgid "<span foreground=\"#888888\">Not installed</span>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:37
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:36
 msgid ""
 "<span foreground=\"#FFA500\"><b>These picks can’t be installed together — "
-"choose one shell family:</b></span>"
+"keep one of each pair:</b></span>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:42
-msgid ""
-"<span foreground=\"#888888\">DankMaterialShell, Impasto and Caelestia "
-"editions use Quickshell; Noctalia editions use a conflicting Quickshell fork "
-"(noctalia-qs).</span>"
-msgstr ""
-
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:50
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:44
 msgid "Select at least one window manager"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:54
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:48
 msgid ""
 "Enable an extra repo (nemesis_repo, chaotic-aur or cachyos) in the Pacman "
 "tab to install these Kiro Wayland editions"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:58
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:52
 msgid ""
-"Selected editions conflict — they use incompatible Quickshell builds; "
-"deselect one family"
+"Selected editions conflict — their packages can’t be installed together; "
+"keep one of each pair"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:65
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:59
 msgid "Select an installed window manager to remove"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:176
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:170
 msgid ""
 "<span size=\"x-large\" weight=\"bold\">Install them all — they live side by "
 "side</span>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:186
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:180
 msgid ""
 "Try a Wayland window manager alongside your current desktop — pick one at "
 "the login screen afterwards. Your current session stays the default. Every "
@@ -10273,37 +10266,37 @@ msgid ""
 "desktop, so nothing you already run is replaced."
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:195
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:189
 msgid "<b>Available Wayland window managers</b>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:201
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:195
 msgid "Select all"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:207
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:201
 msgid "Deselect all"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:227
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:221
 msgid ""
 "<span foreground=\"#888888\">The first seven editions also come as lean "
 "KiroTux ISOs: fewer apps than Kiro, curated for Wayland, ready to install, "
 "with KiroTux Premium and its updates for donors.</span>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:240
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:234
 msgid ""
 "<span foreground=\"#FFA500\"><b>These Kiro Wayland editions need an extra "
 "repo (nemesis_repo, chaotic-aur or cachyos) — enable one in the Pacman tab "
 "first.</b></span>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:256
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:250
 msgid "Install selected"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/wayland_gui.py:270
+#: usr/share/archlinux-tweak-tool/wayland_gui.py:264
 msgid ""
 "Configs the install overwrites are backed up to ~/.config-att first.\n"
 "Uninstalling a WM later leaves its ~/.config subfolder intact — remove it "

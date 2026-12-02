@@ -27,11 +27,6 @@ from att_i18n import _
 #   link     upstream project page (wiki/github/codeberg). For shell-variant editions this
 #            points at the distinguishing shell (Noctalia/DMS), not the shared compositor,
 #            since the base compositor already has its own row and link.
-#   shell    optional Quickshell-family tag ("dms" / "noctalia"). Two selected
-#            editions whose shell tags differ CANNOT coexist — DMS editions pull the modern
-#            upstream Quickshell while Noctalia editions pull noctalia-qs (a pinned fork that
-#            Provides+Conflicts quickshell). Editions without a shell tag conflict with nothing.
-#            selection_conflicts() reads this to warn before the pacman install fails.
 #
 # Order: the KiroTux ISO editions first, by Ko-fi ISO sales (best seller first), then Wayfire (the last KiroTux ISO),
 # then the rest; the page lists rows in this order.
@@ -41,23 +36,22 @@ from att_i18n import _
 # .desktop (owned by the compositor package) remains on disk.
 WAYLAND_WMS = [
     {"key": "kiro-hyprland-dms", "pkgname": "kiro-hyprland-dms", "label": "Hyprland Dank Material Shell", "backend": "aquamarine", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-hyprland-dms"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-dms"], "shell": "dms",
+     "skel": ["/etc/skel/.config/kiro-hyprland-dms"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-dms"],
      "link": "https://github.com/AvengeMedia/DankMaterialShell"},
     {"key": "kiro-niri-dms", "pkgname": "kiro-niri-dms", "label": "Niri Dank Material Shell", "backend": "smithay", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-niri-dms"], "ready": True, "proc": "niri", "remove": ["kiro-niri-dms"], "shell": "dms",
+     "skel": ["/etc/skel/.config/kiro-niri-dms"], "ready": True, "proc": "niri", "remove": ["kiro-niri-dms"],
      "link": "https://github.com/AvengeMedia/DankMaterialShell"},
     {"key": "kiro-hyprland-noctalia", "pkgname": "kiro-hyprland-noctalia", "label": "Hyprland Noctalia", "backend": "aquamarine", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-hyprland-noctalia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-noctalia"], "shell": "noctalia",
+     "skel": ["/etc/skel/.config/kiro-hyprland-noctalia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-noctalia"],
      "link": "https://github.com/noctalia-dev/noctalia"},
     {"key": "kiro-niri-noctalia", "pkgname": "kiro-niri-noctalia", "label": "Niri Noctalia", "backend": "smithay", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-niri-noctalia"], "ready": True, "proc": "niri", "remove": ["kiro-niri-noctalia"], "shell": "noctalia",
+     "skel": ["/etc/skel/.config/kiro-niri-noctalia"], "ready": True, "proc": "niri", "remove": ["kiro-niri-noctalia"],
      "link": "https://github.com/noctalia-dev/noctalia"},
-    # impasto and caelestia run on upstream quickshell like DMS, so they share the "dms" tag: coexist with DMS, clash with Noctalia.
     {"key": "kiro-hyprland-caelestia", "pkgname": "kiro-hyprland-caelestia", "label": "Hyprland Caelestia", "backend": "aquamarine", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-hyprland-caelestia", "/etc/skel/.config/caelestia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-caelestia"], "shell": "dms",
+     "skel": ["/etc/skel/.config/kiro-hyprland-caelestia", "/etc/skel/.config/caelestia"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-caelestia"],
      "link": "https://github.com/caelestia-dots/shell"},
     {"key": "kiro-hyprland-impasto", "pkgname": "kiro-hyprland-impasto", "label": "Hyprland Impasto", "backend": "aquamarine", "repo": "nemesis_repo",
-     "skel": ["/etc/skel/.config/kiro-hyprland-impasto", "/etc/skel/.local/share/impasto", "/etc/skel/.local/share/wallpapers"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-impasto"], "shell": "dms",
+     "skel": ["/etc/skel/.config/kiro-hyprland-impasto", "/etc/skel/.local/share/impasto", "/etc/skel/.local/share/wallpapers"], "ready": True, "proc": "Hyprland", "remove": ["kiro-hyprland-impasto"],
      "link": "https://github.com/andreumassanet/impasto"},
     {"key": "wayfire", "pkgname": "kiro-wayfire", "label": "Wayfire", "backend": "wlroots 0.19", "repo": "nemesis_repo",
      "skel": ["/etc/skel/.config/fuzzel", "/etc/skel/.config/nwg-drawer", "/etc/skel/.config/waybar", "/etc/skel/.config/wayfire", "/etc/skel/.config/wayfire.ini"],
@@ -98,25 +92,21 @@ def selection_needs_nemesis(keys):
     return any((wm := get_wm(k)) and wm["repo"] == "nemesis_repo" for k in keys)
 
 
-# Human-readable names for the mutually-exclusive Quickshell shell families (the "shell" field).
-SHELL_NAMES = {
-    "dms": "Dank Material Shell (Quickshell)",
-    "noctalia": "Noctalia",
-}
+# Editions pacman refuses to install together: (key_a, key_b, the packages that clash). Checked before the install
+# so the page warns instead of letting pacman fail. The DMS and Noctalia editions coexist since noctalia 5 (extra) no
+# longer needs the noctalia-qs fork that conflicted with quickshell.
+CONFLICTS = [
+    ("sway", "kiro-mango", "swayfx ✕ scenefx"),
+]
 
 
 def selection_conflicts(keys):
-    """Return (label_a, label_b) pairs in the selection that cannot be installed together.
-
-    Two editions clash when both carry a "shell" tag and the tags differ: DMS pulls the
-    modern upstream Quickshell, while Noctalia pulls noctalia-qs (a fork that
-    Provides+Conflicts quickshell) — so pacman refuses any cross-family pair.
-    Same-tag picks (two DMS, two Noctalia) coexist.
-    """
-    tagged = [wm for k in keys if (wm := get_wm(k)) and wm.get("shell")]
-    return [(a["label"], b["label"])
-            for i, a in enumerate(tagged) for b in tagged[i + 1:]
-            if a["shell"] != b["shell"]]
+    """Return (label_a, label_b, packages) for every pair in the selection that cannot be installed together."""
+    found = []
+    for key_a, key_b, packages in CONFLICTS:
+        if key_a in keys and key_b in keys:
+            found.append((get_wm(key_a)["label"], get_wm(key_b)["label"], packages))
+    return found
 
 
 def _backup_overwritten_configs(skel_dirs):

@@ -1,5 +1,30 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.02
+
+### What Changed
+- **Desktop - Wayland: Sway and Mango can't be picked together any more; DMS and Noctalia can.** kiro-sway needs
+  swayfx (chaotic-aur), which declares a conflict with scenefx, and Mango needs scenefx: pacman refused the pair
+  ("swayfx-0.6.1-2 and scenefx-0.5-1 are in conflict", found in an install-all-Wayland test on riker). The page now
+  shows the pair with the packages that clash and greys out Install. The old "choose one shell family" block is gone:
+  noctalia 5 comes from `extra` without the noctalia-qs fork, and riker runs the DMS, Impasto, Caelestia and Noctalia
+  editions side by side.
+
+### Technical Details
+- `wayland.py`: the per-edition `shell` tag, `SHELL_NAMES` and the tag comparison are replaced by one `CONFLICTS`
+  list of `(key_a, key_b, packages)`; `selection_conflicts()` returns `(label_a, label_b, packages)` for each pair in
+  the selection. A future clash is one line in that list.
+- `wayland_gui.py`: the warning lists `Sway ✕ Mango (swayfx ✕ scenefx)` under a general heading; the Quickshell note
+  is dropped. Package names stay untranslated.
+- Two new strings (heading, Install tooltip) in all 13 catalogs, 2102/2102, `msgfmt -c` clean.
+- Checked with a harness that runs the real `selection_conflicts()` and `_update_button()`: sway+mango (also with
+  wayfire) = 1 conflict, DMS+Noctalia+Impasto = none; rendered headless in English and Dutch, Install greyed out
+  only for the conflict.
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/wayland.py`, `usr/share/archlinux-tweak-tool/wayland_gui.py`
+- `po/*.po`, `po/archlinux-tweak-tool.pot`, `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`
+
 ## 2026.11.30
 
 ### What Changed
