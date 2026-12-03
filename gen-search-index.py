@@ -113,6 +113,9 @@ def _literal(node):
     # Since the 2026-11-01 translation every label is _("…"); reading only bare literals lost 61% of the tokens.
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
+    # Installer rows read _("X <b>installed</b>") if exists else _("X"); both branches carry the name.
+    if isinstance(node, ast.IfExp):
+        return " ".join(filter(None, (_literal(node.body), _literal(node.orelse)))) or None
     if isinstance(node, ast.Call):
         func = node.func
         if isinstance(func, ast.Name) and func.id in ("_", "N_", "ngettext") and node.args:

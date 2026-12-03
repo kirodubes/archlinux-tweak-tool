@@ -1,5 +1,21 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.03
+
+### What Changed
+- **Search finds every app on the Software page.** Typing "shelly" found nothing: the search index skipped any label
+  written as `_("X <b>installed</b>") if exists else _("X")`, the form every installer row uses. Bazaar, Pamac and
+  Octopi were findable only through hand-written synonyms, which led to the System page. Shelly, Pamac, Octopi,
+  Bazaar, Discover, GNOME Software, pikaur, trizen, pacui and more now lead to Software; other pages gain terms too.
+
+### Technical Details
+- `gen-search-index.py` `_literal()` handles `ast.IfExp`: both branches are read and joined, so either text matches.
+- Regenerated index: 85 tokens added, none removed (about 130 conditional labels across the `*_gui.py` modules).
+
+### Files Modified
+- `gen-search-index.py`
+- `usr/share/archlinux-tweak-tool/search_index.json`
+
 ## 2026.12.02
 
 ### What Changed
