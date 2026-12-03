@@ -7,14 +7,18 @@
   written as `_("X <b>installed</b>") if exists else _("X")`, the form every installer row uses. Bazaar, Pamac and
   Octopi were findable only through hand-written synonyms, which led to the System page. Shelly, Pamac, Octopi,
   Bazaar, Discover, GNOME Software, pikaur, trizen, pacui and more now lead to Software; other pages gain terms too.
+- `kiro-hyprland-noctura` dropped from the nemesis package list: kiro-hyprland-noctura is retired (never an
+  official edition; packages and repos deleted).
 
 ### Technical Details
 - `gen-search-index.py` `_literal()` handles `ast.IfExp`: both branches are read and joined, so either text matches.
 - Regenerated index: 85 tokens added, none removed (about 130 conditional labels across the `*_gui.py` modules).
+- One line removed from `nemesis_packages.txt`; no code change.
 
 ### Files Modified
 - `gen-search-index.py`
 - `usr/share/archlinux-tweak-tool/search_index.json`
+- `usr/share/archlinux-tweak-tool/data/nemesis_packages.txt`
 
 ## 2026.12.02
 
