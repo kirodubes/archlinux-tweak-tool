@@ -5,6 +5,9 @@
 ### What Changed
 - `kiro-hyprland`, `kiro-hyprland-nemesis` and `kiro-ohmyniri` are retired from nemesis_repo (the page stopped
   offering them on 2026-11-30), so they leave the nemesis package list.
+- awesome, bspwm, i3 and leftwm also install `snixembed-kiro`. Their sessions now start volctl (Kiro's volctl-kiro)
+  instead of volumeicon, and volctl's icon only shows in these XEmbed trays through snixembed, as for chadwm, dusk,
+  ohmychadwm and qtile.
 
 ### Technical Details
 - `gen-nemesis-list.py` regenerated the list from nemesis_repo (504 packages): those 3 out, and 3 packages already in
@@ -12,6 +15,7 @@
 
 ### Files Modified
 - `usr/share/archlinux-tweak-tool/data/nemesis_packages.txt`
+- `usr/share/archlinux-tweak-tool/desktopr.py`
 
 ## 2026.12.03
 
