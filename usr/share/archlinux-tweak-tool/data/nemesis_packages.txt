@@ -162,6 +162,7 @@ kiro-dwl-nemesis
 kiro-fish-config
 kiro-gdrive
 kiro-ghostty
+kiro-gnome-keybindings
 kiro-grub-theme
 kiro-hlwm
 kiro-hlwm-nemesis

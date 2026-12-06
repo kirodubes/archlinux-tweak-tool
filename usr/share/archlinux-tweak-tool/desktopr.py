@@ -300,6 +300,7 @@ if fn.distr:
     gnome = [
         "gnome",
         "gnome-tweaks",
+        "kiro-gnome-keybindings",
         "ttf-hack",
     ]
     gnome_removal = [

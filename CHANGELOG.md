@@ -5,6 +5,8 @@
 ### What Changed
 - `kiro-hyprland`, `kiro-hyprland-nemesis` and `kiro-ohmyniri` are retired from nemesis_repo (the page stopped
   offering them on 2026-11-30), so they leave the nemesis package list.
+- GNOME also installs `kiro-gnome-keybindings`: the Kiro keys as GNOME custom shortcuts (none collides with
+  GNOME's own keys).
 - Cinnamon also installs `kiro-cinnamon-keybindings`: the Kiro keys as Cinnamon custom shortcuts where Cinnamon
   leaves the key free (X11 and Wayland).
 - MATE also installs `kiro-mate-keybindings`: the Kiro keys as MATE custom shortcuts where MATE leaves the key
