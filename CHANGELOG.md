@@ -8,6 +8,9 @@
 - awesome, bspwm, i3 and leftwm also install `snixembed-kiro`. Their sessions now start volctl (Kiro's volctl-kiro)
   instead of volumeicon, and volctl's icon only shows in these XEmbed trays through snixembed, as for chadwm, dusk,
   ohmychadwm and qtile.
+- The 8 X11 desktop lists (awesome, bspwm, chadwm, dusk, i3, leftwm, ohmychadwm, qtile) install `volctl-kiro`
+  instead of `volctl`. pacman takes an exact package name before a provider, so `volctl` got chaotic-aur's stock
+  1.0.1 (crashes when PipeWire suspends a device) until the next update swapped in volctl-kiro via `replaces`.
 
 ### Technical Details
 - `gen-nemesis-list.py` regenerated the list from nemesis_repo (504 packages): those 3 out, and 3 packages already in
