@@ -153,6 +153,7 @@ kiro-budgie-keybindings
 kiro-chadwm
 kiro-chadwm-nemesis
 kiro-cinnamon
+kiro-cinnamon-keybindings
 kiro-dot-files
 kiro-dusk
 kiro-dusk-nemesis

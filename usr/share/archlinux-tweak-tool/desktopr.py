@@ -166,6 +166,7 @@ if fn.distr:
         "gnome-terminal",
         "nemo-fileroller",
         "kiro-cinnamon",
+        "kiro-cinnamon-keybindings",
     ]
     chadwm = [
         "alacritty",
