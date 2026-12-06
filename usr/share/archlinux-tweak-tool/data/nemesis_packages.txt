@@ -165,14 +165,12 @@ kiro-hlwm
 kiro-hlwm-nemesis
 kiro-hwd
 kiro-hwd-nemesis
-kiro-hyprland
 kiro-hyprland-caelestia
 kiro-hyprland-caelestia-nemesis
 kiro-hyprland-dms
 kiro-hyprland-dms-nemesis
 kiro-hyprland-impasto
 kiro-hyprland-impasto-nemesis
-kiro-hyprland-nemesis
 kiro-hyprland-noctalia
 kiro-hyprland-noctalia-nemesis
 kiro-i3
@@ -203,7 +201,6 @@ kiro-niri-noctalia
 kiro-niri-noctalia-nemesis
 kiro-noctalia
 kiro-ohmychadwm-hook
-kiro-ohmyniri
 kiro-papirus-dark-tela
 kiro-papirus-dark-tela-grey
 kiro-plank
@@ -220,6 +217,7 @@ kiro-plasma-whitesur
 kiro-plasma-win11
 kiro-plasma-window-management
 kiro-polybar
+kiro-polybar-nemesis
 kiro-powermenu
 kiro-qtile
 kiro-qtile-nemesis
@@ -243,6 +241,7 @@ kiro-wayfire
 kiro-wayfire-nemesis
 kiro-wayland-dotfiles
 kiro-xfce
+kiro-xfce-nemesis
 kiro-zsh-config
 lastpass
 libpamac-aur
@@ -500,5 +499,6 @@ surfn-vimix-black-icons-git
 tinty-git
 vimix-cursors
 vimix-icon-theme-git
+volctl-kiro
 wlroots0.18
 wttr

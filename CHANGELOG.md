@@ -1,5 +1,18 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.06
+
+### What Changed
+- `kiro-hyprland`, `kiro-hyprland-nemesis` and `kiro-ohmyniri` are retired from nemesis_repo (the page stopped
+  offering them on 2026-11-30), so they leave the nemesis package list.
+
+### Technical Details
+- `gen-nemesis-list.py` regenerated the list from nemesis_repo (504 packages): those 3 out, and 3 packages already in
+  the repo but missing from the list in (`kiro-polybar-nemesis`, `kiro-xfce-nemesis`, `volctl-kiro`).
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/data/nemesis_packages.txt`
+
 ## 2026.12.03
 
 ### What Changed
