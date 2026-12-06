@@ -189,6 +189,7 @@ kiro-leftwm-nemesis
 kiro-mango
 kiro-mango-nemesis
 kiro-mate
+kiro-mate-keybindings
 kiro-mirrorlist
 kiro-neo-candy-arc
 kiro-neo-candy-arc-mint-grey

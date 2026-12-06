@@ -5,6 +5,8 @@
 ### What Changed
 - `kiro-hyprland`, `kiro-hyprland-nemesis` and `kiro-ohmyniri` are retired from nemesis_repo (the page stopped
   offering them on 2026-11-30), so they leave the nemesis package list.
+- MATE also installs `kiro-mate-keybindings`: the Kiro keys as MATE custom shortcuts where MATE leaves the key
+  free, with a login helper that makes them work on AZERTY keyboards.
 - Budgie also installs `kiro-budgie-keybindings`: the Kiro keys (terminal, file manager, browsers, tweak tools,
   wallpaper, lock, logout menu, key sheet) as Budgie custom shortcuts where Budgie leaves the key free.
 - awesome, bspwm, i3 and leftwm also install `snixembed-kiro`. Their sessions now start volctl (Kiro's volctl-kiro)

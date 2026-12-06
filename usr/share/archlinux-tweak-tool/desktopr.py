@@ -428,6 +428,7 @@ if fn.distr:
         "mate",
         "mate-extra",
         "kiro-mate",
+        "kiro-mate-keybindings",
     ]
     ohmychadwm = [
         "alacritty",
