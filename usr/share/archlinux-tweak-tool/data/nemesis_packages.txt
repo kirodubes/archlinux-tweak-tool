@@ -149,6 +149,7 @@ kiro-bootloader-grub
 kiro-bootloader-grub-nemesis
 kiro-bspwm
 kiro-bspwm-nemesis
+kiro-budgie-keybindings
 kiro-chadwm
 kiro-chadwm-nemesis
 kiro-cinnamon

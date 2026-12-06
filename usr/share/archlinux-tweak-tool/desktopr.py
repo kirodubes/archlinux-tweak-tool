@@ -155,6 +155,7 @@ if fn.distr:
         "budgie-extras",
         "dconf-editor",
         "guake",
+        "kiro-budgie-keybindings",
         "ttf-hack",
     ]
     cinnamon = [
