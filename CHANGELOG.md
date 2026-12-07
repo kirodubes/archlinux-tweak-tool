@@ -1,5 +1,20 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.07
+
+### What Changed
+- Plasma also installs `kiro-plasma-keybindings`: the Kiro keys as hidden Plasma launchers (now with Alt+N / Alt+P
+  for Variety, next to Meta+Alt+N/P/F). Until now only the opt-in `kiro-plasma-meta` brought them, so a Plasma
+  installed through ATT had no Kiro keys (picard desktop test, 2026-12-07). It adds launchers and a minimal skel
+  file only; no Plasma default is changed.
+
+### Technical Details
+- `desktopr.py`: `kiro-plasma-keybindings` in the `plasma` install list, as Budgie, MATE, Cinnamon and GNOME carry
+  their `kiro-*-keybindings`.
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/desktopr.py`
+
 ## 2026.12.06
 
 ### What Changed

@@ -473,6 +473,7 @@ if fn.distr:
     plasma = [
         "plasma",
         "kde-system-meta",
+        "kiro-plasma-keybindings",
         "konsole",
     ]
     qtile = [
