@@ -238,6 +238,7 @@ kiro-starship
 kiro-sway
 kiro-sway-nemesis
 kiro-system-files
+kiro-system-files-nemesis
 kiro-thunar
 kiro-variety-config
 kiro-vimix-dark-tela
