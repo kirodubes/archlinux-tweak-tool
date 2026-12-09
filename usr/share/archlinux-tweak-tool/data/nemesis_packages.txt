@@ -2,6 +2,7 @@ alacritty-tweak-tool
 arc-gtk-theme
 archlinux-logout
 archlinux-tweak-tool
+archlinux-tweak-tool-nemesis
 cachyos-keyring
 cachyos-mirrorlist
 cachyos-pi-scan
