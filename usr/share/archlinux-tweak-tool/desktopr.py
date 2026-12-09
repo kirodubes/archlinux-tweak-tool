@@ -152,10 +152,14 @@ if fn.distr:
     ]
     budgiedesktop = [
         "budgie-desktop",
+        "budgie-desktop-view",
         "budgie-extras",
         "dconf-editor",
         "guake",
         "kiro-budgie-keybindings",
+        "thunar",
+        "thunar-archive-plugin",
+        "thunar-volman",
         "ttf-hack",
     ]
     cinnamon = [

@@ -1,5 +1,19 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.09
+
+### What Changed
+- Budgie installs a file manager and desktop icons. Arch's Budgie has no file manager at all, so the Kiro keys
+  super + shift + Return / super + shift + f / super + F8 (thunar) did nothing on a system that has only Budgie.
+  `budgie-desktop-view` (Budgie's desktop icons) was not installed either; it is only an optional dependency.
+
+### Technical Details
+- `desktopr.py`: `budgie-desktop-view`, `thunar`, `thunar-archive-plugin` and `thunar-volman` in the
+  `budgiedesktop` install list. kiro-budgie-keybindings turns the desktop icons on (dconf default).
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/desktopr.py`
+
 ## 2026.12.07
 
 ### What Changed
