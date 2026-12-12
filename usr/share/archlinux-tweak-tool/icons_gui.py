@@ -71,6 +71,8 @@ def _build_icon_tab(self, Gtk, GdkPixbuf, Gdk, base_dir, set_key, family_labels)
 
         flowbox_family = Gtk.FlowBox()
         flowbox_family.set_valign(Gtk.Align.START)
+        # every family the same 4 equal columns, so the checkboxes line up from one family to the next
+        flowbox_family.set_homogeneous(True)
         flowbox_family.set_max_children_per_line(4)
         flowbox_family.set_selection_mode(Gtk.SelectionMode.NONE)
         flowbox_family.set_column_spacing(4)

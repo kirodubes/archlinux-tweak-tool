@@ -7,15 +7,22 @@
 - Icons Neo Candy lists the new **neo-candy-icons-light**: neo-candy with dark tray and panel icons, for light
   panels (the white tray icons could not be seen on a light XFCE panel).
 
+- Icons Neo Candy / Surfn / Horst: the checkboxes line up from one family to the next; each family had its own
+  column widths.
+
 ### Technical Details
 
 - `gen-icons-list.py` rerun: it finds `~/EDU/neo-candy-icons-light` and its recipe `neo-candy-icons-light-git`.
   The thumbnail is neo-candy's folder icon, through the theme's `Inherits=`.
 
+- `icons_gui.py`: each family's `Gtk.FlowBox` is `set_homogeneous(True)` (equal columns, max 4), so every family
+  has the same column positions. No forced minimum: a narrow window can still wrap. Checked in the kirotux-chadwm VM.
+
 ### Files Modified
 
 - `usr/share/archlinux-tweak-tool/data/neocandy_families.json`
 - `usr/share/archlinux-tweak-tool/images/neocandy/neo-candy-icons-light.png`
+- `usr/share/archlinux-tweak-tool/icons_gui.py`
 
 ## 2026.12.09
 
