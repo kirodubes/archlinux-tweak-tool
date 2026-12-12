@@ -1,5 +1,22 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.12
+
+### What Changed
+
+- Icons Neo Candy lists the new **neo-candy-icons-light**: neo-candy with dark tray and panel icons, for light
+  panels (the white tray icons could not be seen on a light XFCE panel).
+
+### Technical Details
+
+- `gen-icons-list.py` rerun: it finds `~/EDU/neo-candy-icons-light` and its recipe `neo-candy-icons-light-git`.
+  The thumbnail is neo-candy's folder icon, through the theme's `Inherits=`.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/data/neocandy_families.json`
+- `usr/share/archlinux-tweak-tool/images/neocandy/neo-candy-icons-light.png`
+
 ## 2026.12.09
 
 ### What Changed

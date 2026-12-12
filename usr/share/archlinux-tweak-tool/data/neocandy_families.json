@@ -371,6 +371,10 @@
       "package": "neo-candy-icons-git"
     },
     {
+      "token": "neo-candy-icons-light",
+      "package": "neo-candy-icons-light-git"
+    },
+    {
       "token": "neo-candy-luv",
       "package": "neo-candy-luv-icons-git"
     },
