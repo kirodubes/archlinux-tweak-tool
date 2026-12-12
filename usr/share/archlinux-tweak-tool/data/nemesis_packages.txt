@@ -209,6 +209,7 @@ kiro-ohmychadwm-hook
 kiro-papirus-dark-tela
 kiro-papirus-dark-tela-grey
 kiro-plank
+kiro-plank-themes
 kiro-plasma-dolphin
 kiro-plasma-keybindings
 kiro-plasma-konsole
@@ -241,6 +242,7 @@ kiro-sway-nemesis
 kiro-system-files
 kiro-system-files-nemesis
 kiro-thunar
+kiro-twm-tweak-tool
 kiro-variety-config
 kiro-vimix-dark-tela
 kiro-wayfire
@@ -274,6 +276,7 @@ neo-candy-horst-sand-icons-git
 neo-candy-horst-teal-icons-git
 neo-candy-horst-yellow-icons-git
 neo-candy-icons-git
+neo-candy-icons-light-git
 neo-candy-icons-meta
 neo-candy-luv-icons-git
 neo-candy-luv-red-icons-git
