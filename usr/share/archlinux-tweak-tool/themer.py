@@ -439,6 +439,23 @@ def awesome_reset_clicked(self, _widget):
         fn.messagebox(self, _("Error"), _("Failed to reset theme: {error}").format(error=error))
 
 
+def chadwm_launch_clicked(self, _widget):
+    """Launch Kiro TWM Tweak Tool as the real user; its Theme page switches the chadwm themes."""
+    fn.log_subsection("Launch Kiro TWM Tweak Tool")
+    if not fn.check_package_installed("kiro-twm-tweak-tool"):
+        fn.log_warn("kiro-twm-tweak-tool is not installed")
+        fn.show_in_app_notification(self, _("{name} is not installed").format(name="kiro-twm-tweak-tool"))
+        return
+    fn.subprocess.Popen(
+        "sudo -E -u " + fn.sudo_username + " env HOME=" + fn.home + " kiro-twm-tweak-tool &",
+        shell=True,
+        stdout=fn.subprocess.PIPE,
+        stderr=fn.subprocess.STDOUT,
+    )
+    fn.log_success("Kiro TWM Tweak Tool launched")
+    fn.show_in_app_notification(self, _("{name} launched").format(name="Kiro TWM Tweak Tool"))
+
+
 def i3wm_apply_clicked(self, _widget):
     """Back up and apply the selected i3 WM theme."""
     fn.log_subsection("Apply I3WM Theme")

@@ -8,14 +8,28 @@
   X11 tiling WMs, opened with Ctrl + Alt + H). It comes with each Kiro X11 tiling WM, so the dialog points to the
   Desktop page.
 
+- The Themer page has a **Chadwm** tab. It does not switch themes itself: it says that chadwm themes (9 colour themes,
+  bar colours, gaps and border) are set in Kiro TWM Tweak Tool, on its Theme page, which also rebuilds and restarts
+  chadwm, and it has a button that opens that tool. kiro-chadwm depends on Kiro TWM Tweak Tool, so every chadwm user
+  has it. Over time the whole Themer page will point to Kiro TWM Tweak Tool in the same way.
+
 ### Technical Details
 
 - `archlinux-tweak-tool.py`: a fourth row in the dialog's `tools` list. The tool name stays English like the others;
   the new description is translated in all 13 catalogs (0 fuzzy, 0 untranslated), `po/make-mo.sh` rebuilt the .mo files.
 
+- `themer_gui.py`: Chadwm tab (`stack5`, between Awesome and I3) with one explanation label and a Launch button;
+  `refresh_themer_dropdowns()` makes the button sensitive only when `kiro-chadwm` and `kiro-twm-tweak-tool` are both
+  installed. `themer.py`: `chadwm_launch_clicked()` starts the tool as the real user (`sudo -E -u`, the same launch as
+  Fastfetch Tweak Tool), so its WM detection sees the session. No compile/install code in ATT: the TWM tool's
+  `wm_chadwm.py` already does that. The button reuses the existing "Launch {name}" string; the one new sentence is
+  translated in all 13 catalogs (0 fuzzy, 0 untranslated).
+
 ### Files Modified
 
 - usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py
+- usr/share/archlinux-tweak-tool/themer.py
+- usr/share/archlinux-tweak-tool/themer_gui.py
 - po/*.po, po/archlinux-tweak-tool.pot, usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo
 
 ## 2026.12.12

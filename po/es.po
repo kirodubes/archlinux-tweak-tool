@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:48+0100\n"
+"POT-Creation-Date: 2026-12-13 12:57+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -66,6 +66,7 @@ msgstr "{name} <b>instalado</b>"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:673
 #: usr/share/archlinux-tweak-tool/iso.py:86
 #: usr/share/archlinux-tweak-tool/office.py:100
+#: usr/share/archlinux-tweak-tool/themer.py:456
 #: usr/share/archlinux-tweak-tool/wallpaper.py:147
 #, python-brace-format
 msgid "{name} launched"
@@ -884,7 +885,9 @@ msgstr "configura la shell fish"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
 msgid ""
 "set screens, wallpaper and look of the Kiro X11 tiling WMs (Ctrl + Alt + H)"
-msgstr "configura pantallas, fondo de pantalla y aspecto de los gestores de ventanas en mosaico X11 de Kiro (Ctrl + Alt + H)"
+msgstr ""
+"configura pantallas, fondo de pantalla y aspecto de los gestores de ventanas "
+"en mosaico X11 de Kiro (Ctrl + Alt + H)"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
@@ -1525,6 +1528,7 @@ msgstr "Instalar el generador"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
+#: usr/share/archlinux-tweak-tool/themer_gui.py:368
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "Iniciar {name}"
@@ -1544,6 +1548,7 @@ msgstr "El generador no está instalado"
 #: usr/share/archlinux-tweak-tool/privacy.py:218
 #: usr/share/archlinux-tweak-tool/privacy.py:264
 #: usr/share/archlinux-tweak-tool/privacy.py:356
+#: usr/share/archlinux-tweak-tool/themer.py:447
 #: usr/share/archlinux-tweak-tool/wallpaper.py:189
 #: usr/share/archlinux-tweak-tool/wallpaper.py:220
 #: usr/share/archlinux-tweak-tool/wallpaper.py:234
@@ -7287,9 +7292,9 @@ msgid "Select theme"
 msgstr "Seleccionar tema"
 
 #: usr/share/archlinux-tweak-tool/plymouth_gui.py:411
-#: usr/share/archlinux-tweak-tool/themer_gui.py:160
-#: usr/share/archlinux-tweak-tool/themer_gui.py:316
-#: usr/share/archlinux-tweak-tool/themer_gui.py:362
+#: usr/share/archlinux-tweak-tool/themer_gui.py:164
+#: usr/share/archlinux-tweak-tool/themer_gui.py:320
+#: usr/share/archlinux-tweak-tool/themer_gui.py:398
 msgid "Apply theme"
 msgstr "Aplicar tema"
 
@@ -7647,13 +7652,13 @@ msgstr "Correcto"
 #: usr/share/archlinux-tweak-tool/themer.py:388
 #: usr/share/archlinux-tweak-tool/themer.py:412
 #: usr/share/archlinux-tweak-tool/themer.py:439
-#: usr/share/archlinux-tweak-tool/themer.py:462
-#: usr/share/archlinux-tweak-tool/themer.py:485
-#: usr/share/archlinux-tweak-tool/themer.py:505
-#: usr/share/archlinux-tweak-tool/themer.py:528
-#: usr/share/archlinux-tweak-tool/themer.py:546
-#: usr/share/archlinux-tweak-tool/themer.py:562
-#: usr/share/archlinux-tweak-tool/themer.py:580
+#: usr/share/archlinux-tweak-tool/themer.py:479
+#: usr/share/archlinux-tweak-tool/themer.py:502
+#: usr/share/archlinux-tweak-tool/themer.py:522
+#: usr/share/archlinux-tweak-tool/themer.py:545
+#: usr/share/archlinux-tweak-tool/themer.py:563
+#: usr/share/archlinux-tweak-tool/themer.py:579
+#: usr/share/archlinux-tweak-tool/themer.py:597
 #: usr/share/archlinux-tweak-tool/user.py:61
 #: usr/share/archlinux-tweak-tool/user.py:84
 #: usr/share/archlinux-tweak-tool/user.py:99
@@ -10524,74 +10529,74 @@ msgid "Theme set successfully"
 msgstr "Tema establecido correctamente"
 
 #: usr/share/archlinux-tweak-tool/themer.py:412
-#: usr/share/archlinux-tweak-tool/themer.py:462
-#: usr/share/archlinux-tweak-tool/themer.py:505
-#: usr/share/archlinux-tweak-tool/themer.py:546
+#: usr/share/archlinux-tweak-tool/themer.py:479
+#: usr/share/archlinux-tweak-tool/themer.py:522
+#: usr/share/archlinux-tweak-tool/themer.py:563
 #, python-brace-format
 msgid "Failed to apply theme: {error}"
 msgstr "No se pudo aplicar el tema: {error}"
 
 #: usr/share/archlinux-tweak-tool/themer.py:426
-#: usr/share/archlinux-tweak-tool/themer.py:476
-#: usr/share/archlinux-tweak-tool/themer.py:519
+#: usr/share/archlinux-tweak-tool/themer.py:493
+#: usr/share/archlinux-tweak-tool/themer.py:536
 msgid "Config reset successfully"
 msgstr "Configuración restablecida correctamente"
 
 #: usr/share/archlinux-tweak-tool/themer.py:439
-#: usr/share/archlinux-tweak-tool/themer.py:485
-#: usr/share/archlinux-tweak-tool/themer.py:528
-#: usr/share/archlinux-tweak-tool/themer.py:562
+#: usr/share/archlinux-tweak-tool/themer.py:502
+#: usr/share/archlinux-tweak-tool/themer.py:545
+#: usr/share/archlinux-tweak-tool/themer.py:579
 #, python-brace-format
 msgid "Failed to reset theme: {error}"
 msgstr "No se pudo restablecer el tema: {error}"
 
-#: usr/share/archlinux-tweak-tool/themer.py:459
-#: usr/share/archlinux-tweak-tool/themer.py:502
+#: usr/share/archlinux-tweak-tool/themer.py:476
+#: usr/share/archlinux-tweak-tool/themer.py:519
 msgid "Theme applied successfully"
 msgstr "Tema aplicado correctamente"
 
-#: usr/share/archlinux-tweak-tool/themer.py:541
+#: usr/share/archlinux-tweak-tool/themer.py:558
 #, python-brace-format
 msgid "Theme {name} applied successfully"
 msgstr "Tema {name} aplicado correctamente"
 
-#: usr/share/archlinux-tweak-tool/themer.py:543
-#: usr/share/archlinux-tweak-tool/themer.py:559
-#: usr/share/archlinux-tweak-tool/themer.py:594
+#: usr/share/archlinux-tweak-tool/themer.py:560
+#: usr/share/archlinux-tweak-tool/themer.py:576
+#: usr/share/archlinux-tweak-tool/themer.py:611
 msgid "<b>Theme is installed and applied</b>"
 msgstr "<b>El tema está instalado y aplicado</b>"
 
-#: usr/share/archlinux-tweak-tool/themer.py:558
+#: usr/share/archlinux-tweak-tool/themer.py:575
 #, python-brace-format
 msgid "Theme {name} reset successfully"
 msgstr "Tema {name} restablecido correctamente"
 
-#: usr/share/archlinux-tweak-tool/themer.py:576
+#: usr/share/archlinux-tweak-tool/themer.py:593
 #, python-brace-format
 msgid "Theme {name} removed successfully"
 msgstr "Tema {name} eliminado correctamente"
 
-#: usr/share/archlinux-tweak-tool/themer.py:580
+#: usr/share/archlinux-tweak-tool/themer.py:597
 #, python-brace-format
 msgid "Failed to remove theme: {error}"
 msgstr "No se pudo eliminar el tema: {error}"
 
-#: usr/share/archlinux-tweak-tool/themer.py:589
+#: usr/share/archlinux-tweak-tool/themer.py:606
 msgid "<b>Theme is installed</b>"
 msgstr "<b>El tema está instalado</b>"
 
-#: usr/share/archlinux-tweak-tool/themer.py:591
+#: usr/share/archlinux-tweak-tool/themer.py:608
 msgid "<b>Theme is NOT installed</b>"
 msgstr "<b>El tema NO está instalado</b>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:104
+#: usr/share/archlinux-tweak-tool/themer_gui.py:108
 msgid "Theme Switcher"
 msgstr "Selector de temas"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:142
-#: usr/share/archlinux-tweak-tool/themer_gui.py:230
-#: usr/share/archlinux-tweak-tool/themer_gui.py:345
-#: usr/share/archlinux-tweak-tool/themer_gui.py:424
+#: usr/share/archlinux-tweak-tool/themer_gui.py:146
+#: usr/share/archlinux-tweak-tool/themer_gui.py:234
+#: usr/share/archlinux-tweak-tool/themer_gui.py:381
+#: usr/share/archlinux-tweak-tool/themer_gui.py:460
 msgid ""
 "Reload your window manager with <b>Super + Shift + R</b> after you make your "
 "changes..\n"
@@ -10602,10 +10607,10 @@ msgstr ""
 "Primero instala el escritorio desde el menú Escritorio y después aplícale un "
 "tema."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:148
-#: usr/share/archlinux-tweak-tool/themer_gui.py:237
-#: usr/share/archlinux-tweak-tool/themer_gui.py:351
-#: usr/share/archlinux-tweak-tool/themer_gui.py:430
+#: usr/share/archlinux-tweak-tool/themer_gui.py:152
+#: usr/share/archlinux-tweak-tool/themer_gui.py:241
+#: usr/share/archlinux-tweak-tool/themer_gui.py:387
+#: usr/share/archlinux-tweak-tool/themer_gui.py:466
 msgid ""
 "Select theme\n"
 "<small>(install desktop first to be able to select a theme)</small>"
@@ -10613,31 +10618,40 @@ msgstr ""
 "Seleccionar tema\n"
 "<small>(instala primero un escritorio para poder seleccionar un tema)</small>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:162
-#: usr/share/archlinux-tweak-tool/themer_gui.py:318
-#: usr/share/archlinux-tweak-tool/themer_gui.py:364
+#: usr/share/archlinux-tweak-tool/themer_gui.py:166
+#: usr/share/archlinux-tweak-tool/themer_gui.py:322
+#: usr/share/archlinux-tweak-tool/themer_gui.py:400
 msgid "Reset"
 msgstr "Restablecer"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:165
+#: usr/share/archlinux-tweak-tool/themer_gui.py:169
 #, python-brace-format
 msgid "Toggle {name}"
 msgstr "Alternar {name}"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:263
+#: usr/share/archlinux-tweak-tool/themer_gui.py:267
 msgid "<b>Preview</b>"
 msgstr "<b>Vista previa</b>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:440
+#: usr/share/archlinux-tweak-tool/themer_gui.py:359
+msgid ""
+"chadwm themes are set in <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</b>), "
+"on its Theme page: 9 colour themes, bar colours, gaps and border. It "
+"rebuilds and restarts chadwm for you.\n"
+"The Theme page shows when you are logged in to chadwm. First install the "
+"desktop via the Desktop menu."
+msgstr "Los temas de chadwm se configuran en <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</b>), en su página Theme: 9 temas de color, colores de la barra, márgenes y borde. Recompila y reinicia chadwm por ti.\nLa página Theme aparece cuando has iniciado sesión en chadwm. Primero instala el escritorio desde el menú Escritorio."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:476
 msgid "Install and apply selected theme"
 msgstr "Instalar y aplicar el tema seleccionado"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:442
+#: usr/share/archlinux-tweak-tool/themer_gui.py:478
 #, python-brace-format
 msgid "Remove selected theme and apply {name}"
 msgstr "Desinstalar el tema seleccionado y aplicar {name}"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:444
+#: usr/share/archlinux-tweak-tool/themer_gui.py:480
 msgid "Reset selected theme"
 msgstr "Restablecer el tema seleccionado"
 

@@ -63,6 +63,10 @@ def refresh_themer_dropdowns(self, fn, themer):
     self.applyawesome.set_sensitive(aw_ok)
     self.resetawesome.set_sensitive(aw_ok)
 
+    self.launch_chadwm_tt.set_sensitive(
+        fn.check_package_installed("kiro-chadwm") and fn.check_package_installed("kiro-twm-tweak-tool")
+    )
+
     qt_ok = fn.path_check(fn.qtile_config_theme) and fn.check_package_installed("kiro-qtile")
     if qt_ok:
         qtile_list = themer.get_list(fn.qtile_config)
@@ -92,7 +96,7 @@ def refresh_themer_dropdowns(self, fn, themer):
 
 
 def gui(self, Gtk, GdkPixbuf, vboxstack_themer, themer, fn, base_dir):
-    """Create the Themer GUI (i3, Awesome, Qtile, Leftwm theme switchers)."""
+    """Create the Themer GUI (Awesome, chadwm pointer, i3, Leftwm, Qtile theme switchers)."""
     from gi.repository import Gdk
 
     # Match desktop installer preview: decode resolution vs minimum Gtk.Picture size.
@@ -337,6 +341,38 @@ def gui(self, Gtk, GdkPixbuf, vboxstack_themer, themer, fn, base_dir):
     vbox_awesome.append(lbl_awesome_instructions)
     vbox_awesome.append(hbox_awesome_btns)  # pack_end
 
+    # ── Chadwm tab ───────────────────────────────────────────────────
+    # Kiro TWM Tweak Tool already switches chadwm themes (rebuild, install, restart); kiro-chadwm depends on it,
+    # so this tab points there instead of keeping a second copy of that code.
+
+    vbox_chadwm = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    vbox_chadwm.set_hexpand(True)
+    vbox_chadwm.set_vexpand(True)
+
+    lbl_chadwm_instructions = Gtk.Label(xalign=0)
+    lbl_chadwm_instructions.set_wrap(True)
+    lbl_chadwm_instructions.set_margin_start(10)
+    lbl_chadwm_instructions.set_margin_end(10)
+    lbl_chadwm_instructions.set_margin_top(10)
+    lbl_chadwm_instructions.set_markup(
+        _(
+            "chadwm themes are set in <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</b>), on its Theme page: "
+            "9 colour themes, bar colours, gaps and border. It rebuilds and restarts chadwm for you.\n"
+            "The Theme page shows when you are logged in to chadwm. "
+            "First install the desktop via the Desktop menu."
+        )
+    )
+
+    hbox_chadwm_btns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+    hbox_chadwm_btns.set_margin_start(10)
+    self.launch_chadwm_tt = Gtk.Button(label=_("Launch {name}").format(name="Kiro TWM Tweak Tool"))
+    self.launch_chadwm_tt.connect("clicked", functools.partial(themer.chadwm_launch_clicked, self))
+    self.launch_chadwm_tt.set_sensitive(False)
+    hbox_chadwm_btns.append(self.launch_chadwm_tt)
+
+    vbox_chadwm.append(lbl_chadwm_instructions)
+    vbox_chadwm.append(hbox_chadwm_btns)
+
     # ── Qtile tab ────────────────────────────────────────────────────
 
     lbl_qtile_instructions = Gtk.Label()
@@ -500,6 +536,7 @@ def gui(self, Gtk, GdkPixbuf, vboxstack_themer, themer, fn, base_dir):
     # ── Pack to stack ────────────────────────────────────────────────
 
     stack.add_titled(vbox_awesome, "stack2", "Awesome")
+    stack.add_titled(vbox_chadwm, "stack5", "Chadwm")
     stack.add_titled(vbox_i3, "stack1", "I3")
     stack.add_titled(vbox_leftwm, "stack4", "Leftwm")
     stack.add_titled(vbox_qtile, "stack3", "Qtile")
