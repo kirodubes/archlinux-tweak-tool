@@ -32,6 +32,8 @@
   which now points to the Themer page instead of Desktop.
 - Clicking a gallery picture while Kiro TWM Tweak Tool is not installed asks first in a small popup ("not
   installed yet, install it now?", Install / Cancel) instead of opening the install terminal right away (Erik).
+- Fix: "Install Kiro TWM Tweak Tool" asked pacman for `[kiro-twm-tweak-tool]` ("target not found"): the install
+  helper takes a space-separated string, the page passed a list.
 
 ### Technical Details
 

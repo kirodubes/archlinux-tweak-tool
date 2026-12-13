@@ -52,7 +52,8 @@ def install_twm_tool(self, on_done=None):
             self, _("{name} needs the {repo} repo — enable it on the Pacman page").format(name=TWM_TOOL, repo="nemesis_repo")
         )
         return
-    process = fn.launch_pacman_install_in_terminal([TWM_TOOL])
+    # a space-separated string: the helper puts it into a bash for-loop as is ([..] became "[kiro-twm-tweak-tool]")
+    process = fn.launch_pacman_install_in_terminal(TWM_TOOL)
     fn.GLib.idle_add(fn.show_in_app_notification, self, _("{name} installation started").format(name="Kiro TWM Tweak Tool"))
 
     def wait_install():
