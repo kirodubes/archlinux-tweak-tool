@@ -37,6 +37,8 @@
 - **Click a picture to see it full size** (Erik: "if we can not zoom into the images they do not have that much
   value"): a window shows it at up to 1280x720 with Install / Launch Kiro TWM Tweak Tool (or Get Premium on
   Ko-fi for the Premium pictures) and Close; Escape closes it. The pictures are sharper (1280x720).
+- The Premium "More leftwm themes" picture now shows all 31 themes, each with its name (Erik: "the image for
+  leftwm should be one where all the themes are shown").
 
 ### Technical Details
 
@@ -79,6 +81,8 @@
   every tile (WM and Premium) opens it. Gallery JPGs remade at 1280x720 q80 from the 1920x1080 shots (724 KB for
   11). The install popup and `twm_tool_clicked` are gone again (the zoom window's button replaces them).
   New tooltip string "Click to see it full size" in all 13 languages.
+- `twm_gallery/premium-leftwm.jpg`: 7x5 montage of Premium's `previews/leftwm/` pictures at 1280x720 (a GTK
+  dropdown list caps at about 400 px, so a screenshot of the open list showed only 14). SOURCES.md says where they come from.
 
 ### Files Modified
 
