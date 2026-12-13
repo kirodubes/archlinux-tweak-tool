@@ -154,7 +154,6 @@ def gui(self, Gtk, Gdk, GdkPixbuf, base_dir, os, Pango, GLib):
     stack = Gtk.Stack()
     stack.set_transition_type(Gtk.StackTransitionType.SLIDE_LEFT)
     stack.set_transition_duration(350)
-    self.att_stack = stack
 
     vboxstack1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     vboxstack_privacy = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -370,8 +369,8 @@ def gui(self, Gtk, Gdk, GdkPixbuf, base_dir, os, Pango, GLib):
     # ==========================================================
 
     def _build_themer():
-        themer_gui.gui(self, Gtk, GdkPixbuf, vboxstack_themer, themer, fn, base_dir)
-        self.on_desktop_changed = lambda: themer_gui.refresh_themer_dropdowns(self, fn, themer)
+        themer_gui.gui(self, Gtk, vboxstack_themer, themer)
+        self.on_desktop_changed = lambda: themer_gui.refresh_themer_page(self, themer)
 
     _defer_tab(vboxstack_themer, _build_themer)
 

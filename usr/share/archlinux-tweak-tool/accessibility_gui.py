@@ -7,10 +7,6 @@ import functools
 import accessibility
 from att_i18n import _
 
-# Stack child-name of the Themer page (see gui.py add_titled calls).
-_THEMER_PAGE = "stack11"
-
-
 def _section_header(Gtk, text):
     hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     label = Gtk.Label(xalign=0)
@@ -139,7 +135,9 @@ def gui(self, Gtk, vboxstack_accessibility, fn):
 
     def refresh_high_contrast_lbl():
         if accessibility.high_contrast_installed():
-            lbl_hc.set_markup(_("High-contrast themes <b>installed</b> — apply them on the Themer page"))
+            lbl_hc.set_markup(
+                _("High-contrast themes <b>installed</b> — pick them in your desktop's appearance settings")
+            )
         else:
             lbl_hc.set_markup(_("Install high-contrast &amp; large-text GTK themes (gnome-themes-extra)"))
 
@@ -151,21 +149,8 @@ def gui(self, Gtk, vboxstack_accessibility, fn):
     btn_hc_install.set_margin_start(10)
     btn_hc_install.set_margin_end(5)
 
-    btn_hc_themer = Gtk.Button(label=_("Open Themer"))
-    btn_hc_themer.set_margin_start(5)
-    btn_hc_themer.set_margin_end(10)
-
-    def open_themer(_widget):
-        stack = getattr(self, "att_stack", None)
-        if stack and stack.get_child_by_name(_THEMER_PAGE) is not None:
-            stack.set_visible_child_name(_THEMER_PAGE)
-            fn.log_info("Jumped to Themer page from Accessibility")
-
-    btn_hc_themer.connect("clicked", open_themer)
-
     hbox_hc.append(lbl_hc)
     hbox_hc.append(btn_hc_install)
-    hbox_hc.append(btn_hc_themer)
     vboxstack_accessibility.append(hbox_hc)
 
     # ── Keyboard accessibility (X11) ─────────────────────────────────

@@ -570,7 +570,7 @@ def get_boot_entries():
         # kernel_pkg, keep the one whose title has no 32-char hex blob.
         _mid_re = re.compile(r"\([0-9a-f]{32}\)", re.IGNORECASE)
         best = {}
-        for i, (_, title, kernel_pkg) in enumerate(entries):
+        for i, (_entry_id, title, kernel_pkg) in enumerate(entries):
             if not kernel_pkg:
                 continue
             has_hash = bool(_mid_re.search(title))

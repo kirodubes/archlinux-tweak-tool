@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:57+0100\n"
+"POT-Creation-Date: 2026-12-13 13:23+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -30,27 +30,27 @@ msgid "KMag (screen magnifier)"
 msgstr "KMag (lente d'ingrandimento)"
 
 #: usr/share/archlinux-tweak-tool/accessibility.py:38
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:280
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:265
 msgid "Sticky Keys"
 msgstr "Tasti permanenti"
 
 #: usr/share/archlinux-tweak-tool/accessibility.py:45
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:283
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:268
 msgid "Slow Keys"
 msgstr "Tasti lenti"
 
 #: usr/share/archlinux-tweak-tool/accessibility.py:52
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:285
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:270
 msgid "Bounce Keys"
 msgstr "Tasti anti-rimbalzo"
 
 #: usr/share/archlinux-tweak-tool/accessibility.py:59
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:288
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:273
 msgid "Mouse Keys"
 msgstr "Tasti mouse"
 
 #: usr/share/archlinux-tweak-tool/accessibility.py:74
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:32
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:28
 #: usr/share/archlinux-tweak-tool/backup.py:26
 #: usr/share/archlinux-tweak-tool/backup_gui.py:20
 #: usr/share/archlinux-tweak-tool/celestial.py:282
@@ -66,7 +66,7 @@ msgstr "{name} <b>installato</b>"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:673
 #: usr/share/archlinux-tweak-tool/iso.py:86
 #: usr/share/archlinux-tweak-tool/office.py:100
-#: usr/share/archlinux-tweak-tool/themer.py:456
+#: usr/share/archlinux-tweak-tool/themer.py:31
 #: usr/share/archlinux-tweak-tool/wallpaper.py:147
 #, python-brace-format
 msgid "{name} launched"
@@ -130,31 +130,31 @@ msgstr "{name} rimosso: interruttori di accessibilità da tastiera disattivati"
 msgid "Installing {name} (keyboard accessibility)..."
 msgstr "Installazione di {name} (accessibilità da tastiera)..."
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:59
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:55
 #, python-brace-format
 msgid "{name} is required — install an AUR helper first"
 msgstr "{name} è necessario: installa prima un helper AUR"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:65
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:61
 #, python-brace-format
 msgid "{name} enabled (current session + saved for next login)"
 msgstr "{name} attivato (sessione corrente + salvato per il prossimo accesso)"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:67
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:63
 #, python-brace-format
 msgid "{name} disabled (current session)"
 msgstr "{name} disattivato (sessione corrente)"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:85
-#: usr/share/archlinux-tweak-tool/gui.py:453
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:81
+#: usr/share/archlinux-tweak-tool/gui.py:452
 msgid "Accessibility"
 msgstr "Accessibilità"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:103
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:99
 msgid "Assistive tools"
 msgstr "Strumenti di assistenza"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:115
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:111
 #: usr/share/archlinux-tweak-tool/backup_gui.py:33
 #: usr/share/archlinux-tweak-tool/office_gui.py:29
 #: usr/share/archlinux-tweak-tool/software_gui.py:41
@@ -176,8 +176,8 @@ msgstr "Strumenti di assistenza"
 msgid "Launch/Install"
 msgstr "Avvia/Installa"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:120
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:183
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:116
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:168
 #: usr/share/archlinux-tweak-tool/ai.py:104
 #: usr/share/archlinux-tweak-tool/ai.py:160
 #: usr/share/archlinux-tweak-tool/ai.py:206
@@ -239,21 +239,24 @@ msgstr "Avvia/Installa"
 msgid "Remove"
 msgstr "Rimuovi"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:131
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:127
 msgid "High contrast &amp; large text"
 msgstr "Alto contrasto &amp; testo grande"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:142
-msgid "High-contrast themes <b>installed</b> — apply them on the Themer page"
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:139
+msgid ""
+"High-contrast themes <b>installed</b> — pick them in your desktop's "
+"appearance settings"
 msgstr ""
-"Temi ad alto contrasto <b>installati</b>: applicali nella pagina Themer"
+"Temi ad alto contrasto <b>installati</b>. Sceglili nelle impostazioni "
+"dell'aspetto del tuo desktop"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:144
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:142
 msgid "Install high-contrast &amp; large-text GTK themes (gnome-themes-extra)"
 msgstr ""
 "Installa i temi GTK ad alto contrasto e a testo grande (gnome-themes-extra)"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:149
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:147
 #: usr/share/archlinux-tweak-tool/ai.py:82
 #: usr/share/archlinux-tweak-tool/ai.py:131
 #: usr/share/archlinux-tweak-tool/ai.py:187
@@ -291,25 +294,21 @@ msgstr ""
 msgid "Install"
 msgstr "Installa"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:154
-msgid "Open Themer"
-msgstr "Apri Themer"
-
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:172
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:157
 msgid "Keyboard accessibility (X11)"
 msgstr "Accessibilità da tastiera (X11)"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:195
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:180
 #, python-brace-format
 msgid "{name} <b>installed</b> — backend for the toggles below"
 msgstr "{name} <b>installato</b>: backend per gli interruttori qui sotto"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:197
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:182
 #, python-brace-format
 msgid "{name} will be installed automatically on first toggle"
 msgstr "{name} verrà installato automaticamente al primo uso dell'interruttore"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:200
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:185
 #, python-brace-format
 msgid ""
 "Requires <b>{name}</b> — install an AUR helper (e.g. yay) to enable these "
@@ -318,12 +317,12 @@ msgstr ""
 "Richiede <b>{name}</b>: installa un helper AUR (ad es. yay) per attivare "
 "questi interruttori."
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:208
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:193
 #, python-brace-format
 msgid "Requires {name} (needs an AUR helper such as yay)"
 msgstr "Richiede {name} (serve un helper AUR come yay)"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:257
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:242
 msgid ""
 "<i>Toggles apply immediately and are saved for next login. On a tiling WM "
 "that ignores XDG autostart, add the equivalent xkbset line to your run.sh "
@@ -333,11 +332,11 @@ msgstr ""
 "accesso. Su un TWM che ignora l'autostart XDG, aggiungi la riga xkbset "
 "equivalente al tuo run.sh (o a uno script di autostart equivalente).</i>"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:276
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:261
 msgid "<b>What these do</b>"
 msgstr "<b>A cosa servono</b>"
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:281
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:266
 msgid ""
 "press modifier keys (Shift, Ctrl, Alt, Super) one at a time instead of "
 "holding several together."
@@ -345,7 +344,7 @@ msgstr ""
 "premi i tasti modificatori (Maiusc, Ctrl, Alt, Super) uno alla volta invece "
 "di tenerne premuti più insieme."
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:283
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:268
 msgid ""
 "a key only registers when held down briefly, so accidental light taps are "
 "ignored."
@@ -353,7 +352,7 @@ msgstr ""
 "un tasto viene registrato solo se tenuto premuto per un attimo, così i "
 "tocchi leggeri accidentali vengono ignorati."
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:286
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:271
 msgid ""
 "ignores repeated presses of the same key in quick succession (accidental "
 "double-strikes)."
@@ -361,14 +360,14 @@ msgstr ""
 "ignora le pressioni ripetute dello stesso tasto in rapida successione (doppi "
 "colpi accidentali)."
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:288
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:273
 msgid ""
 "move the mouse pointer using the numeric keypad instead of a physical mouse."
 msgstr ""
 "muovi il puntatore del mouse con il tastierino numerico invece che con un "
 "mouse fisico."
 
-#: usr/share/archlinux-tweak-tool/accessibility_gui.py:292
+#: usr/share/archlinux-tweak-tool/accessibility_gui.py:277
 #, python-brace-format
 msgid "<small><b>{name}</b> — {desc}</small>"
 msgstr "<small><b>{name}</b>: {desc}</small>"
@@ -730,7 +729,7 @@ msgstr "Installazione di openclaw avviata"
 
 #: usr/share/archlinux-tweak-tool/ai_gui.py:13
 #: usr/share/archlinux-tweak-tool/dev_gui.py:532
-#: usr/share/archlinux-tweak-tool/gui.py:455
+#: usr/share/archlinux-tweak-tool/gui.py:454
 msgid "AI Tools"
 msgstr "Strumenti IA"
 
@@ -851,20 +850,20 @@ msgstr "scegli tra oltre 300 temi Alacritty o creane di nuovi"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:551
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:554
 #: usr/share/archlinux-tweak-tool/dev_gui.py:777
-#: usr/share/archlinux-tweak-tool/gui.py:518
+#: usr/share/archlinux-tweak-tool/gui.py:517
 #: usr/share/archlinux-tweak-tool/shell_gui.py:227
 msgid "Shells"
 msgstr "Shell"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:551
 #: usr/share/archlinux-tweak-tool/dev_gui.py:785
-#: usr/share/archlinux-tweak-tool/gui.py:520
+#: usr/share/archlinux-tweak-tool/gui.py:519
 msgid "Software"
 msgstr "Software"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:553
 #: usr/share/archlinux-tweak-tool/dev_gui.py:573
-#: usr/share/archlinux-tweak-tool/gui.py:476
+#: usr/share/archlinux-tweak-tool/gui.py:475
 msgid "Fastfetch"
 msgstr "Fastfetch"
 
@@ -878,12 +877,13 @@ msgstr "configura la shell fish"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
 msgid "set screens, wallpaper and look of the Kiro X11 tiling WMs"
-msgstr "imposta schermi, sfondo e aspetto dei window manager a tasselli X11 di Kiro"
+msgstr ""
+"imposta schermi, sfondo e aspetto dei window manager a tasselli X11 di Kiro"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
 #: usr/share/archlinux-tweak-tool/dev_gui.py:550
-#: usr/share/archlinux-tweak-tool/gui.py:473
+#: usr/share/archlinux-tweak-tool/gui.py:472
 msgid "Desktop"
 msgstr "Desktop"
 
@@ -900,7 +900,7 @@ msgid "Don't show this again"
 msgstr "Non mostrare più"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:584
-#: usr/share/archlinux-tweak-tool/functions.py:953
+#: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
 msgid "Close"
 msgstr "Chiudi"
@@ -1025,7 +1025,7 @@ msgstr "_Apri"
 
 #: usr/share/archlinux-tweak-tool/autostart.py:245
 #: usr/share/archlinux-tweak-tool/dev_gui.py:540
-#: usr/share/archlinux-tweak-tool/gui.py:459
+#: usr/share/archlinux-tweak-tool/gui.py:458
 msgid "Autostart"
 msgstr "Avvio automatico"
 
@@ -1054,7 +1054,7 @@ msgid "Add"
 msgstr "Aggiungi"
 
 #: usr/share/archlinux-tweak-tool/backup_gui.py:55
-#: usr/share/archlinux-tweak-tool/gui.py:461
+#: usr/share/archlinux-tweak-tool/gui.py:460
 msgid "Backup"
 msgstr "Backup"
 
@@ -1284,7 +1284,7 @@ msgid "Cleanup timer (prunes snap-pac pairs): {state}"
 msgstr "Timer di pulizia (elimina le coppie snap-pac): {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:82
-#: usr/share/archlinux-tweak-tool/functions.py:647
+#: usr/share/archlinux-tweak-tool/functions.py:611
 #: usr/share/archlinux-tweak-tool/performance.py:52
 #: usr/share/archlinux-tweak-tool/performance.py:727
 #: usr/share/archlinux-tweak-tool/performance.py:768
@@ -1324,7 +1324,7 @@ msgid "Install {name}"
 msgstr "Installa {name}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:126
-#: usr/share/archlinux-tweak-tool/gui.py:465
+#: usr/share/archlinux-tweak-tool/gui.py:464
 msgid "Btrfs"
 msgstr "Btrfs"
 
@@ -1517,7 +1517,7 @@ msgstr "Installa il generatore"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:368
+#: usr/share/archlinux-tweak-tool/themer_gui.py:60
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "Avvia {name}"
@@ -1537,7 +1537,7 @@ msgstr "Il generatore non è installato"
 #: usr/share/archlinux-tweak-tool/privacy.py:218
 #: usr/share/archlinux-tweak-tool/privacy.py:264
 #: usr/share/archlinux-tweak-tool/privacy.py:356
-#: usr/share/archlinux-tweak-tool/themer.py:447
+#: usr/share/archlinux-tweak-tool/themer.py:22
 #: usr/share/archlinux-tweak-tool/wallpaper.py:189
 #: usr/share/archlinux-tweak-tool/wallpaper.py:220
 #: usr/share/archlinux-tweak-tool/wallpaper.py:234
@@ -1551,7 +1551,7 @@ msgstr ""
 "Abilita nemesis_repo nella pagina Pacman per installare i temi Celestial"
 
 #: usr/share/archlinux-tweak-tool/celestial_gui.py:31
-#: usr/share/archlinux-tweak-tool/gui.py:467
+#: usr/share/archlinux-tweak-tool/gui.py:466
 msgid "Celestial themes"
 msgstr "Temi Celestial"
 
@@ -1994,7 +1994,7 @@ msgid "Session"
 msgstr "Sessione"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:498
-#: usr/share/archlinux-tweak-tool/gui.py:526
+#: usr/share/archlinux-tweak-tool/gui.py:525
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:509
 msgid "System"
 msgstr "Sistema"
@@ -2008,53 +2008,53 @@ msgid "Icons"
 msgstr "Icone"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:593
-#: usr/share/archlinux-tweak-tool/gui.py:489
+#: usr/share/archlinux-tweak-tool/gui.py:488
 msgid "Kernels"
 msgstr "Kernel"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:615
-#: usr/share/archlinux-tweak-tool/gui.py:491
+#: usr/share/archlinux-tweak-tool/gui.py:490
 msgid "Locale"
 msgstr "Lingua e area geografica"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:622
-#: usr/share/archlinux-tweak-tool/gui.py:495
+#: usr/share/archlinux-tweak-tool/gui.py:494
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:54
 msgid "Maintenance"
 msgstr "Manutenzione"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:629
-#: usr/share/archlinux-tweak-tool/gui.py:497
+#: usr/share/archlinux-tweak-tool/gui.py:496
 #: usr/share/archlinux-tweak-tool/network_gui.py:65
 #: usr/share/archlinux-tweak-tool/network_gui.py:436
 msgid "Network"
 msgstr "Rete"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:643
-#: usr/share/archlinux-tweak-tool/gui.py:501
+#: usr/share/archlinux-tweak-tool/gui.py:500
 #: usr/share/archlinux-tweak-tool/iso_gui.py:84
 #: usr/share/archlinux-tweak-tool/packages_gui.py:20
 msgid "Packages"
 msgstr "Pacchetti"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:649
-#: usr/share/archlinux-tweak-tool/gui.py:503
+#: usr/share/archlinux-tweak-tool/gui.py:502
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:512
 msgid "Pacman"
 msgstr "Pacman"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:656
-#: usr/share/archlinux-tweak-tool/gui.py:505
+#: usr/share/archlinux-tweak-tool/gui.py:504
 msgid "Plymouth"
 msgstr "Plymouth"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:710
-#: usr/share/archlinux-tweak-tool/gui.py:507
+#: usr/share/archlinux-tweak-tool/gui.py:506
 msgid "Privacy"
 msgstr "Privacy"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:717
-#: usr/share/archlinux-tweak-tool/gui.py:509
+#: usr/share/archlinux-tweak-tool/gui.py:508
 #: usr/share/archlinux-tweak-tool/performance_gui.py:58
 msgid "Performance"
 msgstr "Prestazioni"
@@ -2068,13 +2068,14 @@ msgid "SDDM"
 msgstr "SDDM"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:768
-#: usr/share/archlinux-tweak-tool/gui.py:516
+#: usr/share/archlinux-tweak-tool/gui.py:515
 #: usr/share/archlinux-tweak-tool/services_gui.py:77
 msgid "Services"
 msgstr "Servizi"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
-#: usr/share/archlinux-tweak-tool/gui.py:528
+#: usr/share/archlinux-tweak-tool/gui.py:527
+#: usr/share/archlinux-tweak-tool/themer_gui.py:28
 msgid "Themer"
 msgstr "Themer"
 
@@ -2084,12 +2085,12 @@ msgid "Themes"
 msgstr "Temi"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:817
-#: usr/share/archlinux-tweak-tool/gui.py:530
+#: usr/share/archlinux-tweak-tool/gui.py:529
 msgid "User"
 msgstr "Utente"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:823
-#: usr/share/archlinux-tweak-tool/gui.py:532
+#: usr/share/archlinux-tweak-tool/gui.py:531
 #: usr/share/archlinux-tweak-tool/wallpaper_gui.py:34
 msgid "Wallpaper"
 msgstr "Sfondo"
@@ -2225,7 +2226,7 @@ msgid "{name} is already installed"
 msgstr "{name} è già installato"
 
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:41
-#: usr/share/archlinux-tweak-tool/gui.py:307
+#: usr/share/archlinux-tweak-tool/gui.py:306
 msgid "Fastfetch Editor"
 msgstr "Editor di Fastfetch"
 
@@ -2437,7 +2438,7 @@ msgstr ""
 "<i>Prima di ogni salvataggio viene scritto un backup (config.jsonc.ftt-bak)."
 "</i>"
 
-#: usr/share/archlinux-tweak-tool/functions.py:647
+#: usr/share/archlinux-tweak-tool/functions.py:611
 #: usr/share/archlinux-tweak-tool/performance.py:34
 #: usr/share/archlinux-tweak-tool/performance.py:46
 #: usr/share/archlinux-tweak-tool/performance.py:727
@@ -2446,17 +2447,17 @@ msgstr ""
 msgid "<b>enabled</b>"
 msgstr "<b>abilitato</b>"
 
-#: usr/share/archlinux-tweak-tool/functions.py:649
-#: usr/share/archlinux-tweak-tool/functions.py:650
+#: usr/share/archlinux-tweak-tool/functions.py:613
+#: usr/share/archlinux-tweak-tool/functions.py:614
 msgid "<b>allowed</b>"
 msgstr "<b>consentito</b>"
 
-#: usr/share/archlinux-tweak-tool/functions.py:649
-#: usr/share/archlinux-tweak-tool/functions.py:650
+#: usr/share/archlinux-tweak-tool/functions.py:613
+#: usr/share/archlinux-tweak-tool/functions.py:614
 msgid "blocked"
 msgstr "bloccato"
 
-#: usr/share/archlinux-tweak-tool/functions.py:653
+#: usr/share/archlinux-tweak-tool/functions.py:617
 #, python-brace-format
 msgid ""
 "Firewall: {fw}    Network discovery: {mdns}    Samba file sharing: {samba}"
@@ -2464,113 +2465,113 @@ msgstr ""
 "Firewall: {fw}    Individuazione della rete: {mdns}    Condivisione file "
 "Samba: {samba}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:951
+#: usr/share/archlinux-tweak-tool/functions.py:915
 #: usr/share/archlinux-tweak-tool/packages_prompt_gui.py:36
 msgid "No"
 msgstr "No"
 
-#: usr/share/archlinux-tweak-tool/functions.py:951
+#: usr/share/archlinux-tweak-tool/functions.py:915
 #: usr/share/archlinux-tweak-tool/packages_prompt_gui.py:31
 msgid "Yes"
 msgstr "Sì"
 
-#: usr/share/archlinux-tweak-tool/functions.py:952
+#: usr/share/archlinux-tweak-tool/functions.py:916
 msgid "OK"
 msgstr "OK"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1195
+#: usr/share/archlinux-tweak-tool/functions.py:1159
 #, python-brace-format
 msgid "Package not found. Please enable {repo} in pacman.conf"
 msgstr "Pacchetto non trovato. Abilita {repo} in pacman.conf"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1197
+#: usr/share/archlinux-tweak-tool/functions.py:1161
 msgid ""
 "Package not found. Please enable nemesis_repo or chaotic-aur in pacman.conf"
 msgstr ""
 "Pacchetto non trovato. Abilita nemesis_repo o chaotic-aur in pacman.conf"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1225
+#: usr/share/archlinux-tweak-tool/functions.py:1189
 #, python-brace-format
 msgid "{package} installed"
 msgstr "{package} installato"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1229
+#: usr/share/archlinux-tweak-tool/functions.py:1193
 #, python-brace-format
 msgid "Error installing {package}: {error}"
 msgstr "Errore durante l'installazione di {package}: {error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1461
+#: usr/share/archlinux-tweak-tool/functions.py:1425
 #, python-brace-format
 msgid "File not found: {package}"
 msgstr "File non trovato: {package}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1476
+#: usr/share/archlinux-tweak-tool/functions.py:1440
 #: usr/share/archlinux-tweak-tool/maintenance.py:604
 msgid "Installation started..."
 msgstr "Installazione avviata..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:1524
+#: usr/share/archlinux-tweak-tool/functions.py:1488
 #, python-brace-format
 msgid "Error removing {package}: {error}"
 msgstr "Errore durante la rimozione di {package}: {error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2336
+#: usr/share/archlinux-tweak-tool/functions.py:2300
 msgid "Installing network discovery..."
 msgstr "Installazione dell'individuazione della rete..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2370
+#: usr/share/archlinux-tweak-tool/functions.py:2334
 msgid "Disabling network discovery..."
 msgstr "Disattivazione dell'individuazione della rete..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2401
+#: usr/share/archlinux-tweak-tool/functions.py:2365
 msgid "Installing samba..."
 msgstr "Installazione di samba..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2436
+#: usr/share/archlinux-tweak-tool/functions.py:2400
 msgid "Uninstalling samba..."
 msgstr "Disinstallazione di samba..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2479
+#: usr/share/archlinux-tweak-tool/functions.py:2443
 #, python-brace-format
 msgid "Allowing {label}..."
 msgstr "Consentendo {label}..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2481
+#: usr/share/archlinux-tweak-tool/functions.py:2445
 #, python-brace-format
 msgid "Blocking {label}..."
 msgstr "Bloccando {label}..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2625
+#: usr/share/archlinux-tweak-tool/functions.py:2589
 msgid "Smb.conf has been saved"
 msgstr "Smb.conf è stato salvato"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2630
+#: usr/share/archlinux-tweak-tool/functions.py:2594
 msgid "Choose or create your own smb.conf"
 msgstr "Scegli o crea il tuo smb.conf"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2700
+#: usr/share/archlinux-tweak-tool/functions.py:2664
 #, python-brace-format
 msgid "Shell changed to {shell} for user - logout"
 msgstr "Shell cambiata in {shell} per l'utente: esci dalla sessione"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3215
+#: usr/share/archlinux-tweak-tool/functions.py:3165
 msgid "URL copied to clipboard"
 msgstr "URL copiato negli appunti"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3218
+#: usr/share/archlinux-tweak-tool/functions.py:3168
 msgid "Install xclip to enable copy"
 msgstr "Installa xclip per abilitare la copia"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3249
+#: usr/share/archlinux-tweak-tool/functions.py:3199
 #, python-brace-format
 msgid "Open with {name}"
 msgstr "Apri con {name}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3254
+#: usr/share/archlinux-tweak-tool/functions.py:3204
 msgid "No browsers detected"
 msgstr "Nessun browser rilevato"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3261
+#: usr/share/archlinux-tweak-tool/functions.py:3211
 msgid "Copy URL"
 msgstr "Copia URL"
 
@@ -2628,7 +2629,7 @@ msgstr ""
 msgid "on {distro}"
 msgstr "su {distro}"
 
-#: usr/share/archlinux-tweak-tool/gui.py:319
+#: usr/share/archlinux-tweak-tool/gui.py:318
 msgid ""
 "fastfetch configuration file not found.\n"
 "Install <b>fastfetch</b> and enable it to use this tab."
@@ -2636,102 +2637,102 @@ msgstr ""
 "File di configurazione di fastfetch non trovato.\n"
 "Installa <b>fastfetch</b> e abilitalo per usare questa scheda."
 
-#: usr/share/archlinux-tweak-tool/gui.py:451
+#: usr/share/archlinux-tweak-tool/gui.py:450
 msgid "Dev"
 msgstr "Sviluppo"
 
-#: usr/share/archlinux-tweak-tool/gui.py:457
+#: usr/share/archlinux-tweak-tool/gui.py:456
 #: usr/share/archlinux-tweak-tool/themes_gui.py:118
 msgid "Arc themes"
 msgstr "Temi Arc"
 
-#: usr/share/archlinux-tweak-tool/gui.py:474
+#: usr/share/archlinux-tweak-tool/gui.py:473
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:154
 msgid "Desktop - Wayland"
 msgstr "Desktop - Wayland"
 
-#: usr/share/archlinux-tweak-tool/gui.py:480
+#: usr/share/archlinux-tweak-tool/gui.py:479
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:187
 msgid "Hybrid graphics"
 msgstr "Grafica ibrida"
 
-#: usr/share/archlinux-tweak-tool/gui.py:482
+#: usr/share/archlinux-tweak-tool/gui.py:481
 msgid "Icons Horst"
 msgstr "Icone Horst"
 
-#: usr/share/archlinux-tweak-tool/gui.py:483
+#: usr/share/archlinux-tweak-tool/gui.py:482
 msgid "Icons Neo Candy"
 msgstr "Icone Neo Candy"
 
-#: usr/share/archlinux-tweak-tool/gui.py:484
+#: usr/share/archlinux-tweak-tool/gui.py:483
 msgid "Icons Surfn"
 msgstr "Icone Surfn"
 
-#: usr/share/archlinux-tweak-tool/gui.py:487
+#: usr/share/archlinux-tweak-tool/gui.py:486
 #: usr/share/archlinux-tweak-tool/iso_gui.py:31
 msgid "ISO"
 msgstr "ISO"
 
-#: usr/share/archlinux-tweak-tool/gui.py:493
+#: usr/share/archlinux-tweak-tool/gui.py:492
 msgid "Logging"
 msgstr "Registrazione log"
 
-#: usr/share/archlinux-tweak-tool/gui.py:499
+#: usr/share/archlinux-tweak-tool/gui.py:498
 #: usr/share/archlinux-tweak-tool/office_gui.py:49
 msgid "Office"
 msgstr "Ufficio"
 
-#: usr/share/archlinux-tweak-tool/gui.py:514
+#: usr/share/archlinux-tweak-tool/gui.py:513
 msgid "Sddm"
 msgstr "SDDM"
 
-#: usr/share/archlinux-tweak-tool/gui.py:524
+#: usr/share/archlinux-tweak-tool/gui.py:523
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:18
 msgid "Streamline"
 msgstr "Streamline"
 
-#: usr/share/archlinux-tweak-tool/gui.py:555
+#: usr/share/archlinux-tweak-tool/gui.py:554
 msgid "Restart ATT"
 msgstr "Riavvia ATT"
 
-#: usr/share/archlinux-tweak-tool/gui.py:559
+#: usr/share/archlinux-tweak-tool/gui.py:558
 msgid "Quit ATT"
 msgstr "Esci da ATT"
 
-#: usr/share/archlinux-tweak-tool/gui.py:562
+#: usr/share/archlinux-tweak-tool/gui.py:561
 msgid "♥ Support"
 msgstr "♥ Sostieni"
 
-#: usr/share/archlinux-tweak-tool/gui.py:565
+#: usr/share/archlinux-tweak-tool/gui.py:564
 msgid "Support the project"
 msgstr "Supporta il progetto"
 
-#: usr/share/archlinux-tweak-tool/gui.py:567
+#: usr/share/archlinux-tweak-tool/gui.py:566
 msgid "Report a problem"
 msgstr "Segnala un problema"
 
-#: usr/share/archlinux-tweak-tool/gui.py:575
+#: usr/share/archlinux-tweak-tool/gui.py:574
 #: usr/share/archlinux-tweak-tool/locale_gui.py:346
 #, python-brace-format
 msgid "System ({language})"
 msgstr "Sistema ({language})"
 
-#: usr/share/archlinux-tweak-tool/gui.py:578
+#: usr/share/archlinux-tweak-tool/gui.py:577
 #: usr/share/archlinux-tweak-tool/locale_gui.py:342
 #: usr/share/archlinux-tweak-tool/locale_gui.py:396
 msgid "Language"
 msgstr "Lingua"
 
-#: usr/share/archlinux-tweak-tool/gui.py:587
+#: usr/share/archlinux-tweak-tool/gui.py:586
 msgid "Saved. ATT shows the new language when it starts again."
 msgstr "Salvato. ATT mostrerà la nuova lingua al prossimo avvio."
 
-#: usr/share/archlinux-tweak-tool/gui.py:651
+#: usr/share/archlinux-tweak-tool/gui.py:650
 #, python-brace-format
 msgid "No page matches '{text}'"
 msgstr "Nessuna pagina corrisponde a '{text}'"
 
-#: usr/share/archlinux-tweak-tool/gui.py:655
+#: usr/share/archlinux-tweak-tool/gui.py:654
 msgid "Search (Enter)"
 msgstr "Cerca (Invio)"
 
@@ -7263,9 +7264,6 @@ msgid "Select theme"
 msgstr "Seleziona tema"
 
 #: usr/share/archlinux-tweak-tool/plymouth_gui.py:411
-#: usr/share/archlinux-tweak-tool/themer_gui.py:164
-#: usr/share/archlinux-tweak-tool/themer_gui.py:320
-#: usr/share/archlinux-tweak-tool/themer_gui.py:398
 msgid "Apply theme"
 msgstr "Applica tema"
 
@@ -7614,16 +7612,6 @@ msgstr "Operazione riuscita"
 #: usr/share/archlinux-tweak-tool/shell.py:196
 #: usr/share/archlinux-tweak-tool/shell.py:312
 #: usr/share/archlinux-tweak-tool/shell.py:343
-#: usr/share/archlinux-tweak-tool/themer.py:388
-#: usr/share/archlinux-tweak-tool/themer.py:412
-#: usr/share/archlinux-tweak-tool/themer.py:439
-#: usr/share/archlinux-tweak-tool/themer.py:479
-#: usr/share/archlinux-tweak-tool/themer.py:502
-#: usr/share/archlinux-tweak-tool/themer.py:522
-#: usr/share/archlinux-tweak-tool/themer.py:545
-#: usr/share/archlinux-tweak-tool/themer.py:563
-#: usr/share/archlinux-tweak-tool/themer.py:579
-#: usr/share/archlinux-tweak-tool/themer.py:597
 #: usr/share/archlinux-tweak-tool/user.py:61
 #: usr/share/archlinux-tweak-tool/user.py:84
 #: usr/share/archlinux-tweak-tool/user.py:99
@@ -10454,153 +10442,30 @@ msgstr "<b>Sistema</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer.py:52
-msgid "OOPS!"
-msgstr "OPS!"
-
-#: usr/share/archlinux-tweak-tool/themer.py:54
-#, python-brace-format
+#: usr/share/archlinux-tweak-tool/themer_gui.py:42
 msgid ""
-"you dont seem to have <b>{name}</b> file in your <i>{path}</i> directory. So "
-"we can not enable this feature."
+"Themes for the Kiro tiling window managers (awesome, bspwm, chadwm, dusk, "
+"herbstluftwm, i3, leftwm and qtile) are set in <b>Kiro TWM Tweak Tool</b> "
+"(<b>Ctrl + Alt + H</b>), on its Theme page: colour theme with a picture of "
+"each theme, gaps and border width, polybar or i3bar on i3, and more themes "
+"to install on leftwm.\n"
+"The Theme page shows the window manager you are logged in to."
 msgstr ""
-"sembra che tu non abbia il file <b>{name}</b> nella directory <i>{path}</i>. "
-"Quindi non possiamo abilitare questa funzione."
+"I temi dei gestori di finestre a tile di Kiro (awesome, bspwm, chadwm, dusk, "
+"herbstluftwm, i3, leftwm e qtile) si impostano in <b>Kiro TWM Tweak Tool</b> "
+"(<b>Ctrl + Alt + H</b>), nella pagina Tema: tema di colori con un'immagine "
+"di ogni tema, spazio tra le finestre e larghezza del bordo, polybar o i3bar "
+"su i3, e altri temi da installare su leftwm.\n"
+"La pagina Tema mostra il gestore di finestre con cui hai effettuato "
+"l'accesso."
 
-#: usr/share/archlinux-tweak-tool/themer.py:388
-#, python-brace-format
-msgid "Failed to toggle polybar: {error}"
-msgstr "Attivazione/disattivazione di polybar non riuscita: {error}"
-
-#: usr/share/archlinux-tweak-tool/themer.py:409
-msgid "Theme set successfully"
-msgstr "Tema impostato correttamente"
-
-#: usr/share/archlinux-tweak-tool/themer.py:412
-#: usr/share/archlinux-tweak-tool/themer.py:479
-#: usr/share/archlinux-tweak-tool/themer.py:522
-#: usr/share/archlinux-tweak-tool/themer.py:563
-#, python-brace-format
-msgid "Failed to apply theme: {error}"
-msgstr "Applicazione del tema non riuscita: {error}"
-
-#: usr/share/archlinux-tweak-tool/themer.py:426
-#: usr/share/archlinux-tweak-tool/themer.py:493
-#: usr/share/archlinux-tweak-tool/themer.py:536
-msgid "Config reset successfully"
-msgstr "Configurazione reimpostata correttamente"
-
-#: usr/share/archlinux-tweak-tool/themer.py:439
-#: usr/share/archlinux-tweak-tool/themer.py:502
-#: usr/share/archlinux-tweak-tool/themer.py:545
-#: usr/share/archlinux-tweak-tool/themer.py:579
-#, python-brace-format
-msgid "Failed to reset theme: {error}"
-msgstr "Reimpostazione del tema non riuscita: {error}"
-
-#: usr/share/archlinux-tweak-tool/themer.py:476
-#: usr/share/archlinux-tweak-tool/themer.py:519
-msgid "Theme applied successfully"
-msgstr "Tema applicato correttamente"
-
-#: usr/share/archlinux-tweak-tool/themer.py:558
-#, python-brace-format
-msgid "Theme {name} applied successfully"
-msgstr "Tema {name} applicato correttamente"
-
-#: usr/share/archlinux-tweak-tool/themer.py:560
-#: usr/share/archlinux-tweak-tool/themer.py:576
-#: usr/share/archlinux-tweak-tool/themer.py:611
-msgid "<b>Theme is installed and applied</b>"
-msgstr "<b>Il tema è installato e applicato</b>"
-
-#: usr/share/archlinux-tweak-tool/themer.py:575
-#, python-brace-format
-msgid "Theme {name} reset successfully"
-msgstr "Tema {name} reimpostato correttamente"
-
-#: usr/share/archlinux-tweak-tool/themer.py:593
-#, python-brace-format
-msgid "Theme {name} removed successfully"
-msgstr "Tema {name} rimosso correttamente"
-
-#: usr/share/archlinux-tweak-tool/themer.py:597
-#, python-brace-format
-msgid "Failed to remove theme: {error}"
-msgstr "Rimozione del tema non riuscita: {error}"
-
-#: usr/share/archlinux-tweak-tool/themer.py:606
-msgid "<b>Theme is installed</b>"
-msgstr "<b>Il tema è installato</b>"
-
-#: usr/share/archlinux-tweak-tool/themer.py:608
-msgid "<b>Theme is NOT installed</b>"
-msgstr "<b>Il tema NON è installato</b>"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:108
-msgid "Theme Switcher"
-msgstr "Selettore del tema"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:146
-#: usr/share/archlinux-tweak-tool/themer_gui.py:234
-#: usr/share/archlinux-tweak-tool/themer_gui.py:381
-#: usr/share/archlinux-tweak-tool/themer_gui.py:460
+#: usr/share/archlinux-tweak-tool/themer_gui.py:55
 msgid ""
-"Reload your window manager with <b>Super + Shift + R</b> after you make your "
-"changes..\n"
-"First install the desktop via the Desktop menu then theme it."
+"Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one "
+"via the Desktop page first."
 msgstr ""
-"Ricarica il tuo window manager con <b>Super + Shift + R</b> dopo aver fatto "
-"le modifiche.\n"
-"Installa prima il desktop dal menu Desktop, poi applica il tema."
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:152
-#: usr/share/archlinux-tweak-tool/themer_gui.py:241
-#: usr/share/archlinux-tweak-tool/themer_gui.py:387
-#: usr/share/archlinux-tweak-tool/themer_gui.py:466
-msgid ""
-"Select theme\n"
-"<small>(install desktop first to be able to select a theme)</small>"
-msgstr ""
-"Seleziona tema\n"
-"<small>(installa prima il desktop per poter selezionare un tema)</small>"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:166
-#: usr/share/archlinux-tweak-tool/themer_gui.py:322
-#: usr/share/archlinux-tweak-tool/themer_gui.py:400
-msgid "Reset"
-msgstr "Reimposta"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:169
-#, python-brace-format
-msgid "Toggle {name}"
-msgstr "Attiva/disattiva {name}"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:267
-msgid "<b>Preview</b>"
-msgstr "<b>Anteprima</b>"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:359
-msgid ""
-"chadwm themes are set in <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</b>), "
-"on its Theme page: 9 colour themes, bar colours, gaps and border. It "
-"rebuilds and restarts chadwm for you.\n"
-"The Theme page shows when you are logged in to chadwm. First install the "
-"desktop via the Desktop menu."
-msgstr "I temi di chadwm si impostano in <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</b>), nella sua pagina Theme: 9 temi di colore, colori della barra, spaziature e bordo. Ricompila e riavvia chadwm per te.\nLa pagina Theme compare quando hai effettuato l’accesso a chadwm. Installa prima il desktop dal menu Desktop."
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:476
-msgid "Install and apply selected theme"
-msgstr "Installa e applica il tema selezionato"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:478
-#, python-brace-format
-msgid "Remove selected theme and apply {name}"
-msgstr "Rimuovi il tema selezionato e applica {name}"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:480
-msgid "Reset selected theme"
-msgstr "Reimposta il tema selezionato"
+"Kiro TWM Tweak Tool è incluso in ogni gestore di finestre a tile di Kiro: "
+"installane prima uno dalla pagina Desktop."
 
 #: usr/share/archlinux-tweak-tool/themes.py:116
 msgid "Arc themes installation complete"
@@ -11136,6 +11001,118 @@ msgstr ""
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;strumento;"
+
+#~ msgid "Open Themer"
+#~ msgstr "Apri Themer"
+
+#~ msgid "OOPS!"
+#~ msgstr "OPS!"
+
+#, python-brace-format
+#~ msgid ""
+#~ "you dont seem to have <b>{name}</b> file in your <i>{path}</i> directory. "
+#~ "So we can not enable this feature."
+#~ msgstr ""
+#~ "sembra che tu non abbia il file <b>{name}</b> nella directory <i>{path}</"
+#~ "i>. Quindi non possiamo abilitare questa funzione."
+
+#, python-brace-format
+#~ msgid "Failed to toggle polybar: {error}"
+#~ msgstr "Attivazione/disattivazione di polybar non riuscita: {error}"
+
+#~ msgid "Theme set successfully"
+#~ msgstr "Tema impostato correttamente"
+
+#, python-brace-format
+#~ msgid "Failed to apply theme: {error}"
+#~ msgstr "Applicazione del tema non riuscita: {error}"
+
+#~ msgid "Config reset successfully"
+#~ msgstr "Configurazione reimpostata correttamente"
+
+#, python-brace-format
+#~ msgid "Failed to reset theme: {error}"
+#~ msgstr "Reimpostazione del tema non riuscita: {error}"
+
+#~ msgid "Theme applied successfully"
+#~ msgstr "Tema applicato correttamente"
+
+#, python-brace-format
+#~ msgid "Theme {name} applied successfully"
+#~ msgstr "Tema {name} applicato correttamente"
+
+#~ msgid "<b>Theme is installed and applied</b>"
+#~ msgstr "<b>Il tema è installato e applicato</b>"
+
+#, python-brace-format
+#~ msgid "Theme {name} reset successfully"
+#~ msgstr "Tema {name} reimpostato correttamente"
+
+#, python-brace-format
+#~ msgid "Theme {name} removed successfully"
+#~ msgstr "Tema {name} rimosso correttamente"
+
+#, python-brace-format
+#~ msgid "Failed to remove theme: {error}"
+#~ msgstr "Rimozione del tema non riuscita: {error}"
+
+#~ msgid "<b>Theme is installed</b>"
+#~ msgstr "<b>Il tema è installato</b>"
+
+#~ msgid "<b>Theme is NOT installed</b>"
+#~ msgstr "<b>Il tema NON è installato</b>"
+
+#~ msgid "Theme Switcher"
+#~ msgstr "Selettore del tema"
+
+#~ msgid ""
+#~ "Reload your window manager with <b>Super + Shift + R</b> after you make "
+#~ "your changes..\n"
+#~ "First install the desktop via the Desktop menu then theme it."
+#~ msgstr ""
+#~ "Ricarica il tuo window manager con <b>Super + Shift + R</b> dopo aver "
+#~ "fatto le modifiche.\n"
+#~ "Installa prima il desktop dal menu Desktop, poi applica il tema."
+
+#~ msgid ""
+#~ "Select theme\n"
+#~ "<small>(install desktop first to be able to select a theme)</small>"
+#~ msgstr ""
+#~ "Seleziona tema\n"
+#~ "<small>(installa prima il desktop per poter selezionare un tema)</small>"
+
+#~ msgid "Reset"
+#~ msgstr "Reimposta"
+
+#, python-brace-format
+#~ msgid "Toggle {name}"
+#~ msgstr "Attiva/disattiva {name}"
+
+#~ msgid "<b>Preview</b>"
+#~ msgstr "<b>Anteprima</b>"
+
+#~ msgid ""
+#~ "chadwm themes are set in <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</"
+#~ "b>), on its Theme page: 9 colour themes, bar colours, gaps and border. It "
+#~ "rebuilds and restarts chadwm for you.\n"
+#~ "The Theme page shows when you are logged in to chadwm. First install the "
+#~ "desktop via the Desktop menu."
+#~ msgstr ""
+#~ "I temi di chadwm si impostano in <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + "
+#~ "Alt + H</b>), nella sua pagina Theme: 9 temi di colore, colori della "
+#~ "barra, spaziature e bordo. Ricompila e riavvia chadwm per te.\n"
+#~ "La pagina Theme compare quando hai effettuato l’accesso a chadwm. "
+#~ "Installa prima il desktop dal menu Desktop."
+
+#~ msgid "Install and apply selected theme"
+#~ msgstr "Installa e applica il tema selezionato"
+
+#, python-brace-format
+#~ msgid "Remove selected theme and apply {name}"
+#~ msgstr "Rimuovi il tema selezionato e applica {name}"
+
+#~ msgid "Reset selected theme"
+#~ msgstr "Reimposta il tema selezionato"
 
 #~ msgid ""
 #~ "<span foreground=\"#888888\">DankMaterialShell, Impasto and Caelestia "

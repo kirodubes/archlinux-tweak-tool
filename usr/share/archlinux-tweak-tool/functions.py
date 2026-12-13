@@ -330,13 +330,6 @@ def get_config_file():
 
 
 account_list = ["Standard", "Administrator"]
-i3wm_config = home + "/.config/i3/config"
-awesome_config = home + "/.config/awesome/rc.lua"
-qtile_config = home + "/.config/qtile/config.py"
-qtile_config_theme = home + "/.config/qtile/themes/"
-leftwm_config = home + "/.config/leftwm/config.ron"
-leftwm_config_theme = home + "/.config/leftwm/themes/"
-leftwm_config_theme_current = home + "/.config/leftwm/themes/current"
 
 nemesis_repo = "[nemesis_repo]\n\
 Include = /etc/pacman.d/kiro-mirrorlist"
@@ -365,35 +358,6 @@ Include = /etc/pacman.d/mirrorlist"
 arch_multilib_repo = "[multilib]\n\
 Include = /etc/pacman.d/mirrorlist"
 
-leftwm_themes_list = [
-    "arise",
-    "candy",
-    "db",
-    "db-color-dev",
-    "db-comic",
-    "db-labels",
-    "db-nemesis",
-    "db-scifi",
-    "docky",
-    "doublebar",
-    "eden",
-    "forest",
-    "grayblocks",
-    "greyblocks",
-    "halo",
-    "kittycafe-dm",
-    "kittycafe-sm",
-    "material",
-    "matrix",
-    "mesh",
-    "parker",
-    "pi",
-    "sb-horror",
-    "shades",
-    "smooth",
-    "space",
-    "starwars",
-]
 
 # pacman log file
 pacman_logfile = "/var/log/pacman.log"
@@ -3116,20 +3080,6 @@ def update_image(self, widget, image, theme_type, att_base, image_width, image_h
         preview_path = att_base + "/images/zsh_previews/" + get_combo_text(widget) + ".jpg"
         if get_combo_text(widget) == "random":
             random_option = True
-    elif theme_type == "qtile":
-        sample_path = att_base + "/images/qtile-sample.jpg"
-        preview_path = att_base + "/themer_data/qtile/" + get_combo_text(widget) + ".jpg"
-    elif theme_type == "leftwm":
-        sample_path = att_base + "/images/leftwm-sample.jpg"
-        preview_path = att_base + "/themer_data/leftwm/" + get_combo_text(widget) + ".jpg"
-    elif theme_type == "i3":
-        sample_path = att_base + "/images/i3-sample.jpg"
-        preview_path = att_base + "/themer_data/i3/" + get_combo_text(widget) + ".jpg"
-    elif theme_type == "awesome":
-        name = get_combo_text(self.awesome_combo) or "multicolor"
-
-        sample_path = att_base + "/images/awesome-sample.jpg"
-        preview_path = att_base + "/themer_data/awesomewm/" + name + ".jpg"
     else:
         debug_print("Function update_image passed an incorrect value for theme_type. Value passed was: " + theme_type)
         debug_print(

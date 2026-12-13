@@ -14,6 +14,16 @@
   chadwm, and it has a button that opens that tool. kiro-chadwm depends on Kiro TWM Tweak Tool, so every chadwm user
   has it. Over time the whole Themer page will point to Kiro TWM Tweak Tool in the same way.
 
+- **The whole Themer page now points to Kiro TWM Tweak Tool** (Erik: theming for awesome till qtile happens in that
+  app). The awesome, i3, leftwm and qtile switchers are gone; the page explains where the themes are set (all eight
+  Kiro tiling WMs: colour theme with a picture of each theme, gaps and border width, polybar or i3bar on i3, more
+  leftwm themes) and has one Launch button. Without Kiro TWM Tweak Tool the button is greyed out and a line says it
+  comes with every Kiro tiling WM. Before this, Kiro TWM Tweak Tool took over what only ATT could do: the theme
+  pictures, the i3 polybar switch and installing leftwm themes. The qtile tab had already stopped working (it read
+  `~/.config/qtile/themes/`, which kiro-qtile no longer ships).
+- Accessibility: the high-contrast line said "apply them on the Themer page", which Themer never did. It now says
+  to pick them in the desktop's appearance settings, and the "Open Themer" button is gone.
+
 ### Technical Details
 
 - `archlinux-tweak-tool.py`: a fourth row in the dialog's `tools` list. The tool name stays English like the others;
@@ -26,12 +36,27 @@
   `wm_chadwm.py` already does that. The button reuses the existing "Launch {name}" string; the one new sentence is
   translated in all 13 catalogs (0 fuzzy, 0 untranslated).
 
+- Themer pointer page: `themer_gui.py` is down to `gui()` (title, text, a "missing" hint, Launch button) and
+  `refresh_themer_page()` (on map and as `self.on_desktop_changed`); `themer.py` keeps only `twm_tool_installed()`
+  and `twm_tool_launch_clicked()` (was `chadwm_launch_clicked()`). Removed as dead: `themer_data/` (2 MB of JPGs,
+  now in the TWM tool's `previews/`), `images/{awesome,i3,leftwm,qtile}-sample.jpg`, the four `update_image()`
+  branches (zsh stays), `fn.i3wm_config`/`awesome_config`/`qtile_config(_theme)`/`leftwm_config*` and
+  `fn.leftwm_themes_list`; `self.att_stack` (only the Accessibility jump used it). `search_synonyms.json` Themer
+  keywords now name the tiling WMs; `search_index.json` regenerated. Three new strings translated in all 13
+  catalogs (0 fuzzy, 0 untranslated; the old high-contrast entry was emptied first so the compendium merge could
+  fill it). Checked on a virtual X display: tool installed, missing, and in Dutch.
+- `kernel.py`: the boot-entry loop used `_` as a throwaway, which shadows the gettext `_` (ruff F402): renamed
+  `_entry_id`.
+
 ### Files Modified
 
 - usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py
 - usr/share/archlinux-tweak-tool/themer.py
 - usr/share/archlinux-tweak-tool/themer_gui.py
 - po/*.po, po/archlinux-tweak-tool.pot, usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo
+- usr/share/archlinux-tweak-tool/gui.py, functions.py, accessibility_gui.py, kernel.py, search_index.json
+- usr/share/archlinux-tweak-tool/themer_data/ (removed), images/{awesome,i3,leftwm,qtile}-sample.jpg (removed)
+- search_synonyms.json, README.md, CLAUDE.md
 
 ## 2026.12.12
 
