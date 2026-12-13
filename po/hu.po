@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:51+0100\n"
+"POT-Creation-Date: 2026-12-13 17:59+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -76,7 +76,7 @@ msgstr "{name} elindítva"
 #: usr/share/archlinux-tweak-tool/backup.py:51
 #: usr/share/archlinux-tweak-tool/celestial.py:332
 #: usr/share/archlinux-tweak-tool/office.py:113
-#: usr/share/archlinux-tweak-tool/themer.py:56
+#: usr/share/archlinux-tweak-tool/themer.py:57
 #, python-brace-format
 msgid "{name} installation started"
 msgstr "{name} telepítése elindult"
@@ -89,7 +89,7 @@ msgstr "{name} telepítése elindult"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:632
 #: usr/share/archlinux-tweak-tool/iso.py:42
 #: usr/share/archlinux-tweak-tool/office.py:125
-#: usr/share/archlinux-tweak-tool/themer.py:64
+#: usr/share/archlinux-tweak-tool/themer.py:65
 #, python-brace-format
 msgid "{name} installed"
 msgstr "{name} telepítve"
@@ -297,7 +297,6 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
-#: usr/share/archlinux-tweak-tool/themer.py:86
 msgid "Install"
 msgstr "Telepítés"
 
@@ -892,7 +891,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
 #: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:80
+#: usr/share/archlinux-tweak-tool/themer_gui.py:121
 msgid "Themer"
 msgstr "Themer"
 
@@ -916,6 +915,7 @@ msgstr "Ne mutasd újra"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
+#: usr/share/archlinux-tweak-tool/themer_gui.py:94
 msgid "Close"
 msgstr "Bezárás"
 
@@ -1337,6 +1337,7 @@ msgstr "A pillanatképek még nincsenek beállítva"
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:51
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:85
 #: usr/share/archlinux-tweak-tool/themer_gui.py:31
+#: usr/share/archlinux-tweak-tool/themer_gui.py:90
 #, python-brace-format
 msgid "Install {name}"
 msgstr "{name} telepítése"
@@ -1536,7 +1537,8 @@ msgstr "A generátor telepítése"
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
 #: usr/share/archlinux-tweak-tool/themer_gui.py:30
-#: usr/share/archlinux-tweak-tool/themer_gui.py:107
+#: usr/share/archlinux-tweak-tool/themer_gui.py:90
+#: usr/share/archlinux-tweak-tool/themer_gui.py:148
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "{name} indítása"
@@ -10492,14 +10494,6 @@ msgstr "<b>Systemd</b>"
 msgid "Opening Ko-fi in your browser"
 msgstr "A Ko-fi megnyitása a böngésződben"
 
-#: usr/share/archlinux-tweak-tool/themer.py:82
-msgid "<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"
-msgstr "A <b>Kiro TWM Tweak Tool</b> még nincs telepítve. Telepíted most?"
-
-#: usr/share/archlinux-tweak-tool/themer.py:85
-msgid "Cancel"
-msgstr "Mégse"
-
 #: usr/share/archlinux-tweak-tool/themer_gui.py:36
 msgid ""
 "Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling "
@@ -10515,7 +10509,12 @@ msgid ""
 msgstr ""
 "<i>A Nemesis tárolóból települ. Előbb kapcsold be a Pacman oldalon.</i>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:102
+#: usr/share/archlinux-tweak-tool/themer_gui.py:84
+#: usr/share/archlinux-tweak-tool/themer_gui.py:196
+msgid "Get Premium on Ko-fi"
+msgstr "Premium a Ko-fin"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:143
 msgid ""
 "Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
 "Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
@@ -10527,7 +10526,12 @@ msgstr ""
 "ablakok közötti rés, szegélyszélesség, képernyőfelbontás és háttérkép. Annál "
 "az ablakkezelőnél nyílik meg, amelybe be vagy jelentkezve."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+#: usr/share/archlinux-tweak-tool/themer_gui.py:164
+#: usr/share/archlinux-tweak-tool/themer_gui.py:192
+msgid "Click to see it full size"
+msgstr "Kattints a teljes méretért"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:181
 msgid ""
 "Everything of the free tool, plus: border colours for every window manager, "
 "polybar in the place of i3bar, and more leftwm themes with the packages they "
@@ -10538,21 +10542,17 @@ msgstr ""
 "szükséges csomagokkal. A Kiro TWM Tweak Tool Premium folyamatosan bővül; így "
 "támogatod a Kirót."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:146
+#: usr/share/archlinux-tweak-tool/themer_gui.py:188
 msgid "Border colours"
 msgstr "Szegélyszínek"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:146
+#: usr/share/archlinux-tweak-tool/themer_gui.py:188
 msgid "Polybar on i3"
 msgstr "Polybar az i3-ban"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:147
+#: usr/share/archlinux-tweak-tool/themer_gui.py:189
 msgid "More leftwm themes"
 msgstr "Több leftwm-téma"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:150
-msgid "Get Premium on Ko-fi"
-msgstr "Premium a Ko-fin"
 
 #: usr/share/archlinux-tweak-tool/themes.py:116
 msgid "Arc themes installation complete"
@@ -11099,6 +11099,12 @@ msgstr ""
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;finomhangolás;eszköz;"
+
+#~ msgid "<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"
+#~ msgstr "A <b>Kiro TWM Tweak Tool</b> még nincs telepítve. Telepíted most?"
+
+#~ msgid "Cancel"
+#~ msgstr "Mégse"
 
 #~ msgid "Open Themer"
 #~ msgstr "Themer megnyitása"

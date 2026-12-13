@@ -62,6 +62,47 @@ def _tile(Gtk, label, pictures, name):
     return box
 
 
+def _zoom(self, Gtk, themer, name, title, premium, refresh):
+    """A picture at full size (1280x720, fitted to the window) with what to do next: install, launch or Ko-fi."""
+    fn.log_info(f"Themer: showing {name} full size")
+    win = Gtk.Window(title=title, transient_for=self, modal=True)
+    win.set_default_size(1320, 860)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    for side in ("top", "bottom", "start", "end"):
+        getattr(box, f"set_margin_{side}")(12)
+    picture = Gtk.Picture.new_for_filename(os.path.join(GALLERY, f"{name}.jpg"))
+    picture.set_content_fit(Gtk.ContentFit.CONTAIN)
+    picture.set_can_shrink(True)
+    picture.set_vexpand(True)
+    box.append(picture)
+    row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+    caption = Gtk.Label(xalign=0, hexpand=True)
+    caption.set_markup(f"<b>{fn.GLib.markup_escape_text(title)}</b>")
+    row.append(caption)
+    action = Gtk.Button()
+    if premium:
+        action.set_label(_("Get Premium on Ko-fi"))
+        action.add_css_class("support-button")
+        action.connect("clicked", lambda _w: (win.close(), themer.open_premium(self, PREMIUM_URL)))
+    else:
+        installed = themer.twm_tool_installed()
+        tool = "Kiro TWM Tweak Tool"
+        action.set_label(_("Launch {name}").format(name=tool) if installed else _("Install {name}").format(name=tool))
+        action.set_sensitive(installed or themer.twm_tool_installable())
+        action.add_css_class("suggested-action")
+        action.connect("clicked", lambda _w: (win.close(), themer.twm_tool_button(self, refresh)))
+    close = Gtk.Button(label=_("Close"))
+    close.connect("clicked", lambda _w: win.close())
+    row.append(action)
+    row.append(close)
+    box.append(row)
+    keys = Gtk.EventControllerKey()
+    keys.connect("key-pressed", lambda _c, keyval, _code, _state: keyval == fn.Gdk.KEY_Escape and (win.close() or True))
+    win.add_controller(keys)
+    win.set_child(box)
+    win.present()
+
+
 def _flow(Gtk):
     flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, max_children_per_line=4)
     flow.set_column_spacing(12)
@@ -120,7 +161,8 @@ def gui(self, Gtk, vboxstack_themer, themer):
     for name, label in WMS:
         button = Gtk.Button(child=_tile(Gtk, label, pictures, name))
         button.add_css_class("flat")
-        button.connect("clicked", lambda _w: themer.twm_tool_clicked(self, refresh))
+        button.set_tooltip_text(_("Click to see it full size"))
+        button.connect("clicked", lambda _w, n=name, t=label: _zoom(self, Gtk, themer, n, t, False, refresh))
         self.twm_gallery.append(button)
     vbox_page.append(self.twm_gallery)
 
@@ -145,7 +187,11 @@ def gui(self, Gtk, vboxstack_themer, themer):
     flow_premium = _flow(Gtk)
     for name, label in (("premium-borders", _("Border colours")), ("premium-polybar", _("Polybar on i3")),
                         ("premium-leftwm", _("More leftwm themes"))):
-        flow_premium.append(_tile(Gtk, label, pictures, name))
+        button = Gtk.Button(child=_tile(Gtk, label, pictures, name))
+        button.add_css_class("flat")
+        button.set_tooltip_text(_("Click to see it full size"))
+        button.connect("clicked", lambda _w, n=name, t=label: _zoom(self, Gtk, themer, n, t, True, refresh))
+        flow_premium.append(button)
     vbox_page.append(flow_premium)
     btn_kofi = Gtk.Button(label=_("Get Premium on Ko-fi"))
     btn_kofi.add_css_class("support-button")

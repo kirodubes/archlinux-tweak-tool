@@ -34,6 +34,9 @@
   installed yet, install it now?", Install / Cancel) instead of opening the install terminal right away (Erik).
 - Fix: "Install Kiro TWM Tweak Tool" asked pacman for `[kiro-twm-tweak-tool]` ("target not found"): the install
   helper takes a space-separated string, the page passed a list.
+- **Click a picture to see it full size** (Erik: "if we can not zoom into the images they do not have that much
+  value"): a window shows it at up to 1280x720 with Install / Launch Kiro TWM Tweak Tool (or Get Premium on
+  Ko-fi for the Premium pictures) and Close; Escape closes it. The pictures are sharper (1280x720).
 
 ### Technical Details
 
@@ -72,6 +75,10 @@
 - `themer.ask_install_twm_tool()` (modal Gtk.Window, Install / Cancel) for the pictures (`twm_tool_clicked`);
   the Install / Launch buttons on the page and in the welcome dialog use `twm_tool_button` (their label already
   says Install). New strings: the popup sentence and "Cancel" (not in the catalogs before), all 13 languages.
+- `themer_gui._zoom()`: modal window, `Gtk.Picture` CONTAIN + can_shrink, caption, action + Close, Escape key;
+  every tile (WM and Premium) opens it. Gallery JPGs remade at 1280x720 q80 from the 1920x1080 shots (724 KB for
+  11). The install popup and `twm_tool_clicked` are gone again (the zoom window's button replaces them).
+  New tooltip string "Click to see it full size" in all 13 languages.
 
 ### Files Modified
 
