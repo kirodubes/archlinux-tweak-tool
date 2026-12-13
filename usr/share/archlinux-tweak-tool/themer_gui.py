@@ -30,7 +30,6 @@ def refresh_themer_page(self, themer):
     self.launch_twm_tt.set_label(_("Launch {name}").format(name=name) if installed
                                  else _("Install {name}").format(name=name))
     self.launch_twm_tt.set_sensitive(installable)
-    self.twm_gallery.set_sensitive(installable)
     self.lbl_twm_tt_missing.set_visible(not installed)
     self.lbl_twm_tt_missing.set_markup(
         _("Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling window manager also brings it.")

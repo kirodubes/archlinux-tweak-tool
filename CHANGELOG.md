@@ -39,6 +39,9 @@
   Ko-fi for the Premium pictures) and Close; Escape closes it. The pictures are sharper (1280x720).
 - The Premium "More leftwm themes" picture now shows all 31 themes, each with its name (Erik: "the image for
   leftwm should be one where all the themes are shown").
+- Themer pictures stay clickable without the Nemesis repo, so they can still be seen full size (the zoom window's
+  Install button is greyed there instead). Found on a clean Kiro VM test of 26.12-23: welcome dialog, Install with
+  and without the repo, Launch, zoom, Escape, Ko-fi in Firefox, Dutch and Japanese, the twin 26.12-21.
 
 ### Technical Details
 
