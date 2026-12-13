@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 13:23+0100\n"
+"POT-Creation-Date: 2026-12-13 17:31+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1523,7 +1523,8 @@ msgstr "De generator installeren"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:60
+#: usr/share/archlinux-tweak-tool/themer_gui.py:96
+#: usr/share/archlinux-tweak-tool/themer_gui.py:115
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "{name} starten"
@@ -2084,7 +2085,7 @@ msgstr "Diensten"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
 #: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:28
+#: usr/share/archlinux-tweak-tool/themer_gui.py:72
 msgid "Themer"
 msgstr "Themer"
 
@@ -10440,29 +10441,55 @@ msgstr "<b>Systeem</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:42
-msgid ""
-"Themes for the Kiro tiling window managers (awesome, bspwm, chadwm, dusk, "
-"herbstluftwm, i3, leftwm and qtile) are set in <b>Kiro TWM Tweak Tool</b> "
-"(<b>Ctrl + Alt + H</b>), on its Theme page: colour theme with a picture of "
-"each theme, gaps and border width, polybar or i3bar on i3, and more themes "
-"to install on leftwm.\n"
-"The Theme page shows the window manager you are logged in to."
-msgstr ""
-"Thema's voor de Kiro tiling window managers (awesome, bspwm, chadwm, dusk, "
-"herbstluftwm, i3, leftwm en qtile) stel je in met <b>Kiro TWM Tweak Tool</b> "
-"(<b>Ctrl + Alt + H</b>), op de pagina Thema: kleurthema met een afbeelding "
-"van elk thema, ruimte tussen vensters en randbreedte, polybar of i3bar op "
-"i3, en meer thema's om te installeren op leftwm.\n"
-"De pagina Thema toont de window manager waarop je bent aangemeld."
+#: usr/share/archlinux-tweak-tool/themer.py:38
+msgid "Opening Ko-fi in your browser"
+msgstr "Ko-fi wordt geopend in je browser"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:55
+#: usr/share/archlinux-tweak-tool/themer_gui.py:91
+msgid ""
+"Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
+"Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
+"gaps, border width, screen resolution and wallpaper. It opens on the window "
+"manager you are logged in to."
+msgstr ""
+"Thema's voor de Kiro tiling window managers stel je in met <b>Kiro TWM Tweak "
+"Tool</b> (<b>Ctrl + Alt + H</b>): kleurthema met een afbeelding van elk "
+"thema, ruimte tussen vensters, randbreedte, schermresolutie en achtergrond. "
+"Het opent op de window manager waarop je bent aangemeld."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:107
 msgid ""
 "Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one "
 "via the Desktop page first."
 msgstr ""
 "Kiro TWM Tweak Tool hoort bij elke Kiro tiling window manager: installeer er "
 "eerst een via de pagina Desktop."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:132
+msgid ""
+"Everything of the free tool, plus: border colours for every window manager, "
+"polybar in the place of i3bar, and more leftwm themes with the packages they "
+"need. Kiro TWM Tweak Tool Premium keeps growing; it is how you support Kiro."
+msgstr ""
+"Alles van de gratis tool, plus: randkleuren voor elke window manager, "
+"polybar in plaats van i3bar, en meer leftwm-thema's met de pakketten die ze "
+"nodig hebben. Kiro TWM Tweak Tool Premium groeit nog; zo steun je Kiro."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+msgid "Border colours"
+msgstr "Randkleuren"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+msgid "Polybar on i3"
+msgstr "Polybar op i3"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:140
+msgid "More leftwm themes"
+msgstr "Meer leftwm-thema's"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+msgid "Get Premium on Ko-fi"
+msgstr "Haal Premium op Ko-fi"
 
 #: usr/share/archlinux-tweak-tool/themes.py:116
 msgid "Arc themes installation complete"

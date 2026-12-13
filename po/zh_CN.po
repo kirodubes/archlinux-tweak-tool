@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 13:23+0100\n"
+"POT-Creation-Date: 2026-12-13 17:31+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1464,7 +1464,8 @@ msgstr "安装生成器"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:60
+#: usr/share/archlinux-tweak-tool/themer_gui.py:96
+#: usr/share/archlinux-tweak-tool/themer_gui.py:115
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "启动 {name}"
@@ -1990,7 +1991,7 @@ msgstr "服务"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
 #: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:28
+#: usr/share/archlinux-tweak-tool/themer_gui.py:72
 msgid "Themer"
 msgstr "Themer"
 
@@ -10132,28 +10133,54 @@ msgstr "<b>系统</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:42
-msgid ""
-"Themes for the Kiro tiling window managers (awesome, bspwm, chadwm, dusk, "
-"herbstluftwm, i3, leftwm and qtile) are set in <b>Kiro TWM Tweak Tool</b> "
-"(<b>Ctrl + Alt + H</b>), on its Theme page: colour theme with a picture of "
-"each theme, gaps and border width, polybar or i3bar on i3, and more themes "
-"to install on leftwm.\n"
-"The Theme page shows the window manager you are logged in to."
-msgstr ""
-"Kiro 平铺式窗口管理器 (awesome, bspwm, chadwm, dusk, herbstluftwm, i3, "
-"leftwm 和 qtile) 的主题在 <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</b>) "
-"的“主题”页面中设置：带有每个主题图片的配色主题、窗口间距和边框宽度、i3 上的 "
-"polybar 或 i3bar，以及 leftwm 上可安装的更多主题。\n"
-"“主题”页面显示你当前登录的窗口管理器。"
+#: usr/share/archlinux-tweak-tool/themer.py:38
+msgid "Opening Ko-fi in your browser"
+msgstr "正在浏览器中打开 Ko-fi"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:55
+#: usr/share/archlinux-tweak-tool/themer_gui.py:91
+msgid ""
+"Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
+"Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
+"gaps, border width, screen resolution and wallpaper. It opens on the window "
+"manager you are logged in to."
+msgstr ""
+"Kiro 平铺式窗口管理器的主题在 <b>Kiro TWM Tweak Tool</b> (<b>Ctrl + Alt + H</"
+"b>) 中设置：带有每个主题图片的配色主题、窗口间距、边框宽度、屏幕分辨率和壁"
+"纸。它会在你当前登录的窗口管理器中打开。"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:107
 msgid ""
 "Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one "
 "via the Desktop page first."
 msgstr ""
 "Kiro TWM Tweak Tool 随每个 Kiro 平铺式窗口管理器一起提供：请先通过“桌面”页面"
 "安装一个。"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:132
+msgid ""
+"Everything of the free tool, plus: border colours for every window manager, "
+"polybar in the place of i3bar, and more leftwm themes with the packages they "
+"need. Kiro TWM Tweak Tool Premium keeps growing; it is how you support Kiro."
+msgstr ""
+"免费工具的全部功能，另外还有：每个窗口管理器的边框颜色、用 polybar 代替 "
+"i3bar，以及附带所需软件包的更多 leftwm 主题。Kiro TWM Tweak Tool Premium 会不"
+"断扩展；这是你支持 Kiro 的方式。"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+msgid "Border colours"
+msgstr "边框颜色"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+msgid "Polybar on i3"
+msgstr "i3 上的 Polybar"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:140
+msgid "More leftwm themes"
+msgstr "更多 leftwm 主题"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+msgid "Get Premium on Ko-fi"
+msgstr "在 Ko-fi 上获取 Premium"
 
 #: usr/share/archlinux-tweak-tool/themes.py:116
 msgid "Arc themes installation complete"

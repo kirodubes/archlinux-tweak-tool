@@ -213,7 +213,7 @@ ATT currently has **24 tabs** (sidebar pages):
 | **Shells**      | Switch default shell; configure bash, zsh, and fish environments                    |
 | **Software**    | Curated software installers for common applications                                 |
 | **System**      | System inspector — hardware info, running services, journal overview                |
-| **Themer**      | Points to Kiro TWM Tweak Tool, where the tiling-WM themes are set                   |
+| **Themer**      | Gallery of Kiro TWM Tweak Tool in every tiling WM + its Premium version on Ko-fi    |
 | **User**        | Create and configure user accounts                                                  |
 | **Wallpaper**   | Browse folders and set desktop wallpapers across all supported DEs/WMs              |
 

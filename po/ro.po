@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 13:23+0100\n"
+"POT-Creation-Date: 2026-12-13 17:31+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1529,7 +1529,8 @@ msgstr "Instalează generatorul"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:60
+#: usr/share/archlinux-tweak-tool/themer_gui.py:96
+#: usr/share/archlinux-tweak-tool/themer_gui.py:115
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "Lansează {name}"
@@ -2087,7 +2088,7 @@ msgstr "Servicii"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
 #: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:28
+#: usr/share/archlinux-tweak-tool/themer_gui.py:72
 msgid "Themer"
 msgstr "Themer"
 
@@ -10493,29 +10494,56 @@ msgstr "<b>Sistem</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:42
-msgid ""
-"Themes for the Kiro tiling window managers (awesome, bspwm, chadwm, dusk, "
-"herbstluftwm, i3, leftwm and qtile) are set in <b>Kiro TWM Tweak Tool</b> "
-"(<b>Ctrl + Alt + H</b>), on its Theme page: colour theme with a picture of "
-"each theme, gaps and border width, polybar or i3bar on i3, and more themes "
-"to install on leftwm.\n"
-"The Theme page shows the window manager you are logged in to."
-msgstr ""
-"Temele managerelor de ferestre în mozaic Kiro (awesome, bspwm, chadwm, dusk, "
-"herbstluftwm, i3, leftwm și qtile) se setează în <b>Kiro TWM Tweak Tool</b> "
-"(<b>Ctrl + Alt + H</b>), pe pagina Temă: temă de culori cu o imagine a "
-"fiecărei teme, spațiu între ferestre și lățimea marginii, polybar sau i3bar "
-"pe i3 și mai multe teme de instalat pe leftwm.\n"
-"Pagina Temă arată managerul de ferestre în care ești autentificat."
+#: usr/share/archlinux-tweak-tool/themer.py:38
+msgid "Opening Ko-fi in your browser"
+msgstr "Se deschide Ko-fi în browser"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:55
+#: usr/share/archlinux-tweak-tool/themer_gui.py:91
+msgid ""
+"Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
+"Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
+"gaps, border width, screen resolution and wallpaper. It opens on the window "
+"manager you are logged in to."
+msgstr ""
+"Temele managerelor de ferestre în mozaic Kiro se setează în <b>Kiro TWM "
+"Tweak Tool</b> (<b>Ctrl + Alt + H</b>): temă de culori cu o imagine a "
+"fiecărei teme, spațiu între ferestre, lățimea marginii, rezoluția ecranului "
+"și fundal. Se deschide pe managerul de ferestre în care ești autentificat."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:107
 msgid ""
 "Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one "
 "via the Desktop page first."
 msgstr ""
 "Kiro TWM Tweak Tool vine cu fiecare manager de ferestre în mozaic Kiro: "
 "instalează mai întâi unul din pagina Desktop."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:132
+msgid ""
+"Everything of the free tool, plus: border colours for every window manager, "
+"polybar in the place of i3bar, and more leftwm themes with the packages they "
+"need. Kiro TWM Tweak Tool Premium keeps growing; it is how you support Kiro."
+msgstr ""
+"Tot ce are unealta gratuită, plus: culori de margine pentru fiecare manager "
+"de ferestre, polybar în locul i3bar și mai multe teme leftwm cu pachetele de "
+"care au nevoie. Kiro TWM Tweak Tool Premium continuă să crească; așa susții "
+"Kiro."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+msgid "Border colours"
+msgstr "Culorile marginii"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+msgid "Polybar on i3"
+msgstr "Polybar pe i3"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:140
+msgid "More leftwm themes"
+msgstr "Mai multe teme leftwm"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+msgid "Get Premium on Ko-fi"
+msgstr "Ia Premium de pe Ko-fi"
 
 #: usr/share/archlinux-tweak-tool/themes.py:116
 msgid "Arc themes installation complete"

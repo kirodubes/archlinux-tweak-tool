@@ -29,3 +29,10 @@ def twm_tool_launch_clicked(self, _widget):
     )
     fn.log_success("Kiro TWM Tweak Tool launched")
     fn.show_in_app_notification(self, _("{name} launched").format(name="Kiro TWM Tweak Tool"))
+
+
+def open_premium(self, url):
+    """Open the Ko-fi page of Kiro TWM Tweak Tool Premium in the real user's browser."""
+    fn.log_subsection("Kiro TWM Tweak Tool Premium on Ko-fi")
+    fn.open_url_as_user(url)
+    fn.show_in_app_notification(self, _("Opening Ko-fi in your browser"))

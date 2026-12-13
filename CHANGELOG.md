@@ -23,6 +23,9 @@
   `~/.config/qtile/themes/`, which kiro-qtile no longer ships).
 - Accessibility: the high-contrast line said "apply them on the Themer page", which Themer never did. It now says
   to pick them in the desktop's appearance settings, and the "Open Themer" button is gone.
+- **The Themer page is a gallery** (Erik): a picture of Kiro TWM Tweak Tool in each of the eight Kiro tiling
+  window managers (click one to open the tool), and a Premium section with three pictures (border colours,
+  polybar on i3, more leftwm themes) and a "Get Premium on Ko-fi" button that opens the Ko-fi shop.
 
 ### Technical Details
 
@@ -47,6 +50,12 @@
   fill it). Checked on a virtual X display: tool installed, missing, and in Dutch.
 - `kernel.py`: the boot-entry loop used `_` as a throwaway, which shadows the gettext `_` (ruff F402): renamed
   `_entry_id`.
+- Gallery: `themer_gui.py` (FlowBox tiles 320x180, pictures scaled in a thread, page in a ScrolledWindow; tiles +
+  button greyed without kiro-twm-tweak-tool), `themer.open_premium()` (`fn.open_url_as_user`). 11 pictures in
+  `twm_gallery/` (284 KB, `SOURCES.md`), taken at 1920x1080 on the kirotux-awesome VM with
+  `kiro-twm-tweak-tool/tests/vm_gallery_shots.py`. Seven new strings in all 13 catalogs (0 fuzzy/untranslated);
+  "Kiro TWM Tweak Tool Premium" stays English. Themer search keywords + premium, ko-fi. Checked on Xvfb:
+  English with the tool, Dutch without.
 
 ### Files Modified
 
