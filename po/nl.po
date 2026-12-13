@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:31+0100\n"
+"POT-Creation-Date: 2026-12-13 17:43+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -76,6 +76,7 @@ msgstr "{name} gestart"
 #: usr/share/archlinux-tweak-tool/backup.py:51
 #: usr/share/archlinux-tweak-tool/celestial.py:332
 #: usr/share/archlinux-tweak-tool/office.py:113
+#: usr/share/archlinux-tweak-tool/themer.py:56
 #, python-brace-format
 msgid "{name} installation started"
 msgstr "Installatie van {name} gestart"
@@ -88,6 +89,7 @@ msgstr "Installatie van {name} gestart"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:632
 #: usr/share/archlinux-tweak-tool/iso.py:42
 #: usr/share/archlinux-tweak-tool/office.py:125
+#: usr/share/archlinux-tweak-tool/themer.py:64
 #, python-brace-format
 msgid "{name} installed"
 msgstr "{name} geïnstalleerd"
@@ -285,6 +287,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/ai_gui.py:289
 #: usr/share/archlinux-tweak-tool/ai_gui.py:316
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
 #: usr/share/archlinux-tweak-tool/performance_gui.py:394
 #: usr/share/archlinux-tweak-tool/performance_gui.py:447
 #: usr/share/archlinux-tweak-tool/performance_gui.py:500
@@ -885,13 +888,19 @@ msgid "set screens, wallpaper and look of the Kiro X11 tiling WMs"
 msgstr "stel schermen, achtergrond en uiterlijk van de Kiro X11 tiling-WM's in"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
-#: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
-#: usr/share/archlinux-tweak-tool/dev_gui.py:550
-#: usr/share/archlinux-tweak-tool/gui.py:472
-msgid "Desktop"
-msgstr "Desktop"
+#: usr/share/archlinux-tweak-tool/dev_gui.py:804
+#: usr/share/archlinux-tweak-tool/gui.py:527
+#: usr/share/archlinux-tweak-tool/themer_gui.py:80
+msgid "Themer"
+msgstr "Themer"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:578
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
+#: usr/share/archlinux-tweak-tool/iso_gui.py:114
+#: usr/share/archlinux-tweak-tool/software_gui.py:556
+msgid "Launch"
+msgstr "Starten"
+
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:593
 msgid ""
 "<i>They install from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
@@ -899,21 +908,21 @@ msgstr ""
 "<i>Ze worden geïnstalleerd vanuit de Nemesis-repo. Schakel die eerst in op "
 "de Pacman-pagina.</i>"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:582
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:597
 msgid "Don't show this again"
 msgstr "Dit niet meer tonen"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:584
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
 msgid "Close"
 msgstr "Sluiten"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:606
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:621
 msgid "Nano Editor Colors"
 msgstr "Kleuren voor de Nano-editor"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:619
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:634
 msgid ""
 "ATT includes a <b>colorful nanorc</b>. Click one to choose — a backup of /"
 "etc/nanorc is always created first."
@@ -921,30 +930,30 @@ msgstr ""
 "ATT bevat een <b>kleurrijke nanorc</b>. Klik op een optie om die te kiezen. "
 "Er wordt altijd eerst een back-up van /etc/nanorc gemaakt."
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:644
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:659
 msgid "Keep default"
 msgstr "Standaard behouden"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:645
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:660
 msgid "Apply ATT colors"
 msgstr "ATT-kleuren toepassen"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:659
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:674
 #: usr/share/archlinux-tweak-tool/software.py:1212
 msgid "ATT nanorc applied to /etc/nanorc"
 msgstr "ATT-nanorc toegepast op /etc/nanorc"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:662
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:677
 #: usr/share/archlinux-tweak-tool/software.py:1217
 msgid "Failed to apply ATT nanorc"
 msgstr "ATT-nanorc toepassen mislukt"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:753
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:768
 #: usr/share/archlinux-tweak-tool/desktopr.py:647
 msgid "Lock File Found"
 msgstr "Lockbestand gevonden"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:757
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:772
 msgid ""
 "The lock file has been found. This indicates there is already an instance of "
 "<b>ArchLinux Tweak Tool</b> running.\n"
@@ -956,11 +965,11 @@ msgstr ""
 "Klik op ja om het lockbestand te verwijderen\n"
 "en probeer ATT daarna opnieuw te starten"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:768
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:783
 msgid "Kernel Not Supported"
 msgstr "Kernel niet ondersteund"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:772
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:787
 msgid ""
 "Your current kernel does not support basic os function calls. <b>ArchLinux "
 "Tweak Tool</b> requires these to work."
@@ -968,8 +977,8 @@ msgstr ""
 "Je huidige kernel ondersteunt de basisfuncties van het besturingssysteem "
 "niet. <b>ArchLinux Tweak Tool</b> heeft die nodig om te werken."
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:801
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:804
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:816
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:819
 msgid "You first need to close the existing application"
 msgstr "Sluit eerst de bestaande toepassing"
 
@@ -1324,6 +1333,7 @@ msgstr "Snapshots zijn nog niet ingesteld"
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:277
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:51
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:85
+#: usr/share/archlinux-tweak-tool/themer_gui.py:31
 #, python-brace-format
 msgid "Install {name}"
 msgstr "{name} installeren"
@@ -1523,8 +1533,8 @@ msgstr "De generator installeren"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:96
-#: usr/share/archlinux-tweak-tool/themer_gui.py:115
+#: usr/share/archlinux-tweak-tool/themer_gui.py:30
+#: usr/share/archlinux-tweak-tool/themer_gui.py:107
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "{name} starten"
@@ -1875,6 +1885,12 @@ msgstr "Verwijderen van {desktop} wordt gestart..."
 msgid "All desktops removed"
 msgstr "Alle desktops verwijderd"
 
+#: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
+#: usr/share/archlinux-tweak-tool/dev_gui.py:550
+#: usr/share/archlinux-tweak-tool/gui.py:472
+msgid "Desktop"
+msgstr "Desktop"
+
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:44
 #, python-brace-format
 msgid "Make sure the {repo1} and {repo2} are both enabled - see Pacman tab"
@@ -2082,12 +2098,6 @@ msgstr "SDDM"
 #: usr/share/archlinux-tweak-tool/services_gui.py:77
 msgid "Services"
 msgstr "Diensten"
-
-#: usr/share/archlinux-tweak-tool/dev_gui.py:804
-#: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:72
-msgid "Themer"
-msgstr "Themer"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:811
 #: usr/share/archlinux-tweak-tool/shell_gui.py:796
@@ -3368,11 +3378,6 @@ msgstr "Klaar"
 #, python-brace-format
 msgid "{label} — screenshot coming soon"
 msgstr "{label}: screenshot komt binnenkort"
-
-#: usr/share/archlinux-tweak-tool/iso_gui.py:114
-#: usr/share/archlinux-tweak-tool/software_gui.py:556
-msgid "Launch"
-msgstr "Starten"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:118
 msgid "Launch Kiro ISO Builder"
@@ -5375,6 +5380,7 @@ msgid "Scanning"
 msgstr "Scannen"
 
 #: usr/share/archlinux-tweak-tool/office.py:107
+#: usr/share/archlinux-tweak-tool/themer.py:52
 #, python-brace-format
 msgid "{name} needs the {repo} repo — enable it on the Pacman page"
 msgstr "{name} heeft de repo {repo} nodig. Schakel hem in op de Pacman-pagina"
@@ -10445,7 +10451,23 @@ msgstr "<b>Systemd</b>"
 msgid "Opening Ko-fi in your browser"
 msgstr "Ko-fi wordt geopend in je browser"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:91
+#: usr/share/archlinux-tweak-tool/themer_gui.py:36
+msgid ""
+"Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling "
+"window manager also brings it."
+msgstr ""
+"Kiro TWM Tweak Tool is nog niet geïnstalleerd. Installeer het hier; elke "
+"Kiro tiling window manager brengt het ook mee."
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:38
+msgid ""
+"<i>It installs from the Nemesis repo — enable it on the Pacman page first.</"
+"i>"
+msgstr ""
+"<i>Het wordt geïnstalleerd vanuit de Nemesis-repo. Schakel die eerst in op "
+"de Pacman-pagina.</i>"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:102
 msgid ""
 "Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
 "Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
@@ -10457,15 +10479,7 @@ msgstr ""
 "thema, ruimte tussen vensters, randbreedte, schermresolutie en achtergrond. "
 "Het opent op de window manager waarop je bent aangemeld."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:107
-msgid ""
-"Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one "
-"via the Desktop page first."
-msgstr ""
-"Kiro TWM Tweak Tool hoort bij elke Kiro tiling window manager: installeer er "
-"eerst een via de pagina Desktop."
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:132
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
 msgid ""
 "Everything of the free tool, plus: border colours for every window manager, "
 "polybar in the place of i3bar, and more leftwm themes with the packages they "
@@ -10475,19 +10489,19 @@ msgstr ""
 "polybar in plaats van i3bar, en meer leftwm-thema's met de pakketten die ze "
 "nodig hebben. Kiro TWM Tweak Tool Premium groeit nog; zo steun je Kiro."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+#: usr/share/archlinux-tweak-tool/themer_gui.py:146
 msgid "Border colours"
 msgstr "Randkleuren"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+#: usr/share/archlinux-tweak-tool/themer_gui.py:146
 msgid "Polybar on i3"
 msgstr "Polybar op i3"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:140
+#: usr/share/archlinux-tweak-tool/themer_gui.py:147
 msgid "More leftwm themes"
 msgstr "Meer leftwm-thema's"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+#: usr/share/archlinux-tweak-tool/themer_gui.py:150
 msgid "Get Premium on Ko-fi"
 msgstr "Haal Premium op Ko-fi"
 

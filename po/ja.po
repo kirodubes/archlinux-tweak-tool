@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:31+0100\n"
+"POT-Creation-Date: 2026-12-13 17:43+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -76,6 +76,7 @@ msgstr "{name} を起動しました"
 #: usr/share/archlinux-tweak-tool/backup.py:51
 #: usr/share/archlinux-tweak-tool/celestial.py:332
 #: usr/share/archlinux-tweak-tool/office.py:113
+#: usr/share/archlinux-tweak-tool/themer.py:56
 #, python-brace-format
 msgid "{name} installation started"
 msgstr "{name} のインストールを開始しました"
@@ -88,6 +89,7 @@ msgstr "{name} のインストールを開始しました"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:632
 #: usr/share/archlinux-tweak-tool/iso.py:42
 #: usr/share/archlinux-tweak-tool/office.py:125
+#: usr/share/archlinux-tweak-tool/themer.py:64
 #, python-brace-format
 msgid "{name} installed"
 msgstr "{name} をインストールしました"
@@ -284,6 +286,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/ai_gui.py:289
 #: usr/share/archlinux-tweak-tool/ai_gui.py:316
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
 #: usr/share/archlinux-tweak-tool/performance_gui.py:394
 #: usr/share/archlinux-tweak-tool/performance_gui.py:447
 #: usr/share/archlinux-tweak-tool/performance_gui.py:500
@@ -881,13 +884,19 @@ msgstr ""
 "Kiro の X11 タイル型ウィンドウマネージャーの画面、壁紙、外観を設定します"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
-#: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
-#: usr/share/archlinux-tweak-tool/dev_gui.py:550
-#: usr/share/archlinux-tweak-tool/gui.py:472
-msgid "Desktop"
-msgstr "デスクトップ"
+#: usr/share/archlinux-tweak-tool/dev_gui.py:804
+#: usr/share/archlinux-tweak-tool/gui.py:527
+#: usr/share/archlinux-tweak-tool/themer_gui.py:80
+msgid "Themer"
+msgstr "Themer"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:578
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
+#: usr/share/archlinux-tweak-tool/iso_gui.py:114
+#: usr/share/archlinux-tweak-tool/software_gui.py:556
+msgid "Launch"
+msgstr "起動"
+
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:593
 msgid ""
 "<i>They install from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
@@ -895,21 +904,21 @@ msgstr ""
 "<i>Nemesis リポジトリからインストールされます。先に Pacman ページで有効にして"
 "ください。</i>"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:582
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:597
 msgid "Don't show this again"
 msgstr "今後は表示しない"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:584
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
 msgid "Close"
 msgstr "閉じる"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:606
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:621
 msgid "Nano Editor Colors"
 msgstr "Nano エディターの色"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:619
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:634
 msgid ""
 "ATT includes a <b>colorful nanorc</b>. Click one to choose — a backup of /"
 "etc/nanorc is always created first."
@@ -917,30 +926,30 @@ msgstr ""
 "ATT には<b>色分け用の nanorc</b> が含まれています。クリックして選択してくださ"
 "い。/etc/nanorc のバックアップが必ず先に作成されます。"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:644
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:659
 msgid "Keep default"
 msgstr "デフォルトのままにする"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:645
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:660
 msgid "Apply ATT colors"
 msgstr "ATT の色を適用"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:659
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:674
 #: usr/share/archlinux-tweak-tool/software.py:1212
 msgid "ATT nanorc applied to /etc/nanorc"
 msgstr "ATT の nanorc を /etc/nanorc に適用しました"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:662
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:677
 #: usr/share/archlinux-tweak-tool/software.py:1217
 msgid "Failed to apply ATT nanorc"
 msgstr "ATT の nanorc を適用できませんでした"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:753
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:768
 #: usr/share/archlinux-tweak-tool/desktopr.py:647
 msgid "Lock File Found"
 msgstr "ロックファイルが見つかりました"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:757
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:772
 msgid ""
 "The lock file has been found. This indicates there is already an instance of "
 "<b>ArchLinux Tweak Tool</b> running.\n"
@@ -952,11 +961,11 @@ msgstr ""
 "「はい」をクリックするとロックファイルを削除します。\n"
 "その後、もう一度 ATT を実行してください"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:768
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:783
 msgid "Kernel Not Supported"
 msgstr "カーネルはサポートされていません"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:772
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:787
 msgid ""
 "Your current kernel does not support basic os function calls. <b>ArchLinux "
 "Tweak Tool</b> requires these to work."
@@ -964,8 +973,8 @@ msgstr ""
 "現在のカーネルは基本的な OS 関数呼び出しをサポートしていません。<b>ArchLinux "
 "Tweak Tool</b> の動作にはこれらが必要です。"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:801
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:804
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:816
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:819
 msgid "You first need to close the existing application"
 msgstr "先に実行中のアプリケーションを閉じてください"
 
@@ -1317,6 +1326,7 @@ msgstr "スナップショットはまだセットアップされていません
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:277
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:51
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:85
+#: usr/share/archlinux-tweak-tool/themer_gui.py:31
 #, python-brace-format
 msgid "Install {name}"
 msgstr "{name} をインストール"
@@ -1513,8 +1523,8 @@ msgstr "ジェネレーターをインストール"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:96
-#: usr/share/archlinux-tweak-tool/themer_gui.py:115
+#: usr/share/archlinux-tweak-tool/themer_gui.py:30
+#: usr/share/archlinux-tweak-tool/themer_gui.py:107
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "{name} を起動"
@@ -1865,6 +1875,12 @@ msgstr "{desktop} の削除を開始しています..."
 msgid "All desktops removed"
 msgstr "すべてのデスクトップを削除しました"
 
+#: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
+#: usr/share/archlinux-tweak-tool/dev_gui.py:550
+#: usr/share/archlinux-tweak-tool/gui.py:472
+msgid "Desktop"
+msgstr "デスクトップ"
+
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:44
 #, python-brace-format
 msgid "Make sure the {repo1} and {repo2} are both enabled - see Pacman tab"
@@ -2072,12 +2088,6 @@ msgstr "SDDM"
 #: usr/share/archlinux-tweak-tool/services_gui.py:77
 msgid "Services"
 msgstr "サービス"
-
-#: usr/share/archlinux-tweak-tool/dev_gui.py:804
-#: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:72
-msgid "Themer"
-msgstr "Themer"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:811
 #: usr/share/archlinux-tweak-tool/shell_gui.py:796
@@ -3346,11 +3356,6 @@ msgstr "完了"
 #, python-brace-format
 msgid "{label} — screenshot coming soon"
 msgstr "{label}: スクリーンショットは近日公開予定です"
-
-#: usr/share/archlinux-tweak-tool/iso_gui.py:114
-#: usr/share/archlinux-tweak-tool/software_gui.py:556
-msgid "Launch"
-msgstr "起動"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:118
 msgid "Launch Kiro ISO Builder"
@@ -5350,6 +5355,7 @@ msgid "Scanning"
 msgstr "スキャン"
 
 #: usr/share/archlinux-tweak-tool/office.py:107
+#: usr/share/archlinux-tweak-tool/themer.py:52
 #, python-brace-format
 msgid "{name} needs the {repo} repo — enable it on the Pacman page"
 msgstr ""
@@ -10423,7 +10429,23 @@ msgstr "<b>Systemd</b>"
 msgid "Opening Ko-fi in your browser"
 msgstr "ブラウザーで Ko-fi を開いています"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:91
+#: usr/share/archlinux-tweak-tool/themer_gui.py:36
+msgid ""
+"Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling "
+"window manager also brings it."
+msgstr ""
+"Kiro TWM Tweak Tool はまだインストールされていません。ここからインストールし"
+"てください。Kiro のタイル型ウィンドウマネージャーにも付属しています。"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:38
+msgid ""
+"<i>It installs from the Nemesis repo — enable it on the Pacman page first.</"
+"i>"
+msgstr ""
+"<i>Nemesis リポジトリからインストールされます。先に Pacman ページで有効にして"
+"ください。</i>"
+
+#: usr/share/archlinux-tweak-tool/themer_gui.py:102
 msgid ""
 "Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
 "Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
@@ -10435,15 +10457,7 @@ msgstr ""
 "ンドウ間の隙間、枠線の幅、画面解像度、壁紙。ログイン中のウィンドウマネー"
 "ジャーの画面で開きます。"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:107
-msgid ""
-"Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one "
-"via the Desktop page first."
-msgstr ""
-"Kiro TWM Tweak Tool はすべての Kiro タイル型ウィンドウマネージャーに付属して"
-"います。まず「デスクトップ」ページから一つインストールしてください。"
-
-#: usr/share/archlinux-tweak-tool/themer_gui.py:132
+#: usr/share/archlinux-tweak-tool/themer_gui.py:139
 msgid ""
 "Everything of the free tool, plus: border colours for every window manager, "
 "polybar in the place of i3bar, and more leftwm themes with the packages they "
@@ -10453,19 +10467,19 @@ msgstr ""
 "の代わりの polybar、必要なパッケージ付きの leftwm テーマの追加。Kiro TWM "
 "Tweak Tool Premium はこれからも成長します。Kiro を支援する方法です。"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+#: usr/share/archlinux-tweak-tool/themer_gui.py:146
 msgid "Border colours"
 msgstr "枠線の色"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:139
+#: usr/share/archlinux-tweak-tool/themer_gui.py:146
 msgid "Polybar on i3"
 msgstr "i3 の Polybar"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:140
+#: usr/share/archlinux-tweak-tool/themer_gui.py:147
 msgid "More leftwm themes"
 msgstr "leftwm テーマの追加"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+#: usr/share/archlinux-tweak-tool/themer_gui.py:150
 msgid "Get Premium on Ko-fi"
 msgstr "Ko-fi で Premium を入手"
 

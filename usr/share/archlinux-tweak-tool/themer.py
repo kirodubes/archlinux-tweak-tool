@@ -36,3 +36,44 @@ def open_premium(self, url):
     fn.log_subsection("Kiro TWM Tweak Tool Premium on Ko-fi")
     fn.open_url_as_user(url)
     fn.show_in_app_notification(self, _("Opening Ko-fi in your browser"))
+
+
+def twm_tool_installable():
+    """Return True when kiro-twm-tweak-tool can be installed: it comes from the Nemesis repo."""
+    return fn.check_nemesis_repo_active()
+
+
+def install_twm_tool(self, on_done=None):
+    """Install Kiro TWM Tweak Tool in a terminal; on_done() on the GTK thread once the terminal is closed."""
+    fn.log_subsection("Installing Kiro TWM Tweak Tool...")
+    if not twm_tool_installable():
+        fn.log_warn("kiro-twm-tweak-tool needs the Nemesis repo — not enabled")
+        fn.show_in_app_notification(
+            self, _("{name} needs the {repo} repo — enable it on the Pacman page").format(name=TWM_TOOL, repo="nemesis_repo")
+        )
+        return
+    process = fn.launch_pacman_install_in_terminal([TWM_TOOL])
+    fn.GLib.idle_add(fn.show_in_app_notification, self, _("{name} installation started").format(name="Kiro TWM Tweak Tool"))
+
+    def wait_install():
+        if process is not None:
+            process.communicate()
+        fn.invalidate_pkg_cache()
+        if twm_tool_installed():
+            fn.log_success("Kiro TWM Tweak Tool installed")
+            fn.GLib.idle_add(fn.show_in_app_notification, self, _("{name} installed").format(name="Kiro TWM Tweak Tool"))
+        else:
+            fn.log_warn("Kiro TWM Tweak Tool install did not complete")
+            fn.check_missing_repo_error(self, "", TWM_TOOL)
+        if on_done:
+            fn.GLib.idle_add(on_done)
+
+    fn.threading.Thread(target=wait_install, daemon=True).start()
+
+
+def twm_tool_clicked(self, on_done, _widget=None):
+    """Launch Kiro TWM Tweak Tool when it is installed, else install it (then on_done refreshes the page)."""
+    if twm_tool_installed():
+        twm_tool_launch_clicked(self, _widget)
+    else:
+        install_twm_tool(self, on_done)

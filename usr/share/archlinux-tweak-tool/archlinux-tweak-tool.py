@@ -555,7 +555,7 @@ class Main(Gtk.ApplicationWindow):
             (
                 "Kiro TWM Tweak Tool",
                 _("set screens, wallpaper and look of the Kiro X11 tiling WMs"),
-                _("Desktop"),
+                _("Themer"),
             ),
         ]
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
@@ -571,6 +571,21 @@ class Main(Gtk.ApplicationWindow):
             grid.attach(lbl_name, 0, row, 1, 1)
             grid.attach(lbl_what, 1, row, 1, 1)
             grid.attach(lbl_page, 2, row, 1, 1)
+            if name == "Kiro TWM Tweak Tool":
+                # Kiro TWM Tweak Tool has no ATT page of its own to install it from (the Themer page points to it), so
+                # its row gets the Install / Launch button itself (Erik, 2026-12-13).
+                import themer  # noqa: PLC0415  (lazy-loaded module, cheap)
+
+                btn_twm = Gtk.Button()
+
+                def refresh_twm_button(btn=btn_twm):
+                    installed = themer.twm_tool_installed()
+                    btn.set_label(_("Launch") if installed else _("Install"))
+                    btn.set_sensitive(installed or themer.twm_tool_installable())
+
+                btn_twm.connect("clicked", lambda _w: themer.twm_tool_clicked(self, refresh_twm_button))
+                refresh_twm_button()
+                grid.attach(btn_twm, 3, row, 1, 1)
         box.append(grid)
 
         lbl_repo = Gtk.Label(xalign=0)

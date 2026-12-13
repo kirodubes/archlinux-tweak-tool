@@ -26,6 +26,10 @@
 - **The Themer page is a gallery** (Erik): a picture of Kiro TWM Tweak Tool in each of the eight Kiro tiling
   window managers (click one to open the tool), and a Premium section with three pictures (border colours,
   polybar on i3, more leftwm themes) and a "Get Premium on Ko-fi" button that opens the Ko-fi shop.
+- **Install button for Kiro TWM Tweak Tool** (Erik: "why not an install button for the free version", "it must be
+  on the welcome too"): when the tool is missing, the Themer page offers "Install Kiro TWM Tweak Tool" (the
+  pictures install it too), and the More Tweak Tools welcome dialog has an Install / Launch button on its row,
+  which now points to the Themer page instead of Desktop.
 
 ### Technical Details
 
@@ -56,6 +60,11 @@
   `kiro-twm-tweak-tool/tests/vm_gallery_shots.py`. Seven new strings in all 13 catalogs (0 fuzzy/untranslated);
   "Kiro TWM Tweak Tool Premium" stays English. Themer search keywords + premium, ko-fi. Checked on Xvfb:
   English with the tool, Dutch without.
+- `themer.py`: `install_twm_tool()` (nemesis_repo check, `fn.launch_pacman_install_in_terminal`, refresh after
+  the terminal closes, like office.py), `twm_tool_clicked()` (launch when installed, else install),
+  `twm_tool_installable()`. `themer_gui.py`: button label Launch/Install, tiles stay active, hint per state.
+  Welcome dialog (`archlinux-tweak-tool.py`): the Kiro TWM Tweak Tool row → Themer + Install/Launch button.
+  Two new strings in all 13 catalogs.
 
 ### Files Modified
 

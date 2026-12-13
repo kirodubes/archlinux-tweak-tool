@@ -3,7 +3,6 @@
 # ============================================================
 # pylint:disable=C0103,W0612
 
-import functools
 import os
 import threading
 
@@ -23,12 +22,21 @@ PREMIUM_URL = "https://ko-fi.com/erikdubois/shop"
 
 
 def refresh_themer_page(self, themer):
-    """Enable the launch button and tiles when Kiro TWM Tweak Tool is installed."""
+    """Launch button when Kiro TWM Tweak Tool is installed, Install button (and why) when it is not."""
     installed = themer.twm_tool_installed()
-    fn.log_info(f"Themer: Kiro TWM Tweak Tool installed: {installed}")
-    self.launch_twm_tt.set_sensitive(installed)
-    self.twm_gallery.set_sensitive(installed)
+    installable = installed or themer.twm_tool_installable()
+    fn.log_info(f"Themer: Kiro TWM Tweak Tool installed: {installed}, installable: {installable}")
+    name = "Kiro TWM Tweak Tool"
+    self.launch_twm_tt.set_label(_("Launch {name}").format(name=name) if installed
+                                 else _("Install {name}").format(name=name))
+    self.launch_twm_tt.set_sensitive(installable)
+    self.twm_gallery.set_sensitive(installable)
     self.lbl_twm_tt_missing.set_visible(not installed)
+    self.lbl_twm_tt_missing.set_markup(
+        _("Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling window manager also brings it.")
+        if installable
+        else _("<i>It installs from the Nemesis repo — enable it on the Pacman page first.</i>")
+    )
 
 
 def _load_tiles(pictures):
@@ -79,6 +87,9 @@ def gui(self, Gtk, vboxstack_themer, themer):
     vbox_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     pictures = []
 
+    def refresh():
+        refresh_themer_page(self, themer)
+
     # ── Kiro TWM Tweak Tool ──────────────────────────────────────────
     hbox_intro = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     hbox_intro.set_margin_start(10)
@@ -95,7 +106,7 @@ def gui(self, Gtk, vboxstack_themer, themer):
     )
     self.launch_twm_tt = Gtk.Button(label=_("Launch {name}").format(name="Kiro TWM Tweak Tool"))
     self.launch_twm_tt.set_valign(Gtk.Align.CENTER)
-    self.launch_twm_tt.connect("clicked", functools.partial(themer.twm_tool_launch_clicked, self))
+    self.launch_twm_tt.connect("clicked", lambda _w: themer.twm_tool_clicked(self, refresh))
     hbox_intro.append(lbl_info)
     hbox_intro.append(self.launch_twm_tt)
     vbox_page.append(hbox_intro)
@@ -103,17 +114,13 @@ def gui(self, Gtk, vboxstack_themer, themer):
     self.lbl_twm_tt_missing = Gtk.Label(xalign=0)
     self.lbl_twm_tt_missing.set_wrap(True)
     self.lbl_twm_tt_missing.set_margin_start(10)
-    self.lbl_twm_tt_missing.set_markup(
-        _("Kiro TWM Tweak Tool comes with every Kiro tiling window manager: install one via the Desktop page first.")
-    )
     vbox_page.append(self.lbl_twm_tt_missing)
 
     self.twm_gallery = _flow(Gtk)
     for name, label in WMS:
         button = Gtk.Button(child=_tile(Gtk, label, pictures, name))
         button.add_css_class("flat")
-        button.set_tooltip_text(_("Launch {name}").format(name="Kiro TWM Tweak Tool"))
-        button.connect("clicked", functools.partial(themer.twm_tool_launch_clicked, self))
+        button.connect("clicked", lambda _w: themer.twm_tool_clicked(self, refresh))
         self.twm_gallery.append(button)
     vbox_page.append(self.twm_gallery)
 
