@@ -877,11 +877,8 @@ msgid "configure the fish shell"
 msgstr "configura la shell fish"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
-msgid ""
-"set screens, wallpaper and look of the Kiro X11 tiling WMs (Ctrl + Alt + H)"
-msgstr ""
-"imposta schermi, sfondo e aspetto dei window manager a tasselli X11 di Kiro "
-"(Ctrl + Alt + H)"
+msgid "set screens, wallpaper and look of the Kiro X11 tiling WMs"
+msgstr "imposta schermi, sfondo e aspetto dei window manager a tasselli X11 di Kiro"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:30

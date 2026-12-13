@@ -5,8 +5,9 @@
 ### What Changed
 
 - The "More Tweak Tools" intro dialog now also lists **Kiro TWM Tweak Tool** (screens, wallpaper and look of the Kiro
-  X11 tiling WMs, opened with Ctrl + Alt + H). It comes with each Kiro X11 tiling WM, so the dialog points to the
-  Desktop page.
+  X11 tiling WMs). It comes with each Kiro X11 tiling WM, so the dialog points to the Desktop page. The description
+  leaves out the Ctrl + Alt + H shortcut: with it, the line wrapped and left "H)" alone on a second line (seen on a
+  pure-Arch VM).
 
 - The Themer page has a **Chadwm** tab. It does not switch themes itself: it says that chadwm themes (9 colour themes,
   bar colours, gaps and border) are set in Kiro TWM Tweak Tool, on its Theme page, which also rebuilds and restarts

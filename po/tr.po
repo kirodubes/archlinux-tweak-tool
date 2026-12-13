@@ -877,11 +877,8 @@ msgid "configure the fish shell"
 msgstr "fish kabuğunu yapılandırın"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
-msgid ""
-"set screens, wallpaper and look of the Kiro X11 tiling WMs (Ctrl + Alt + H)"
-msgstr ""
-"Kiro X11 döşemeli pencere yöneticilerinin ekranlarını, duvar kağıdını ve "
-"görünümünü ayarlayın (Ctrl + Alt + H)"
+msgid "set screens, wallpaper and look of the Kiro X11 tiling WMs"
+msgstr "Kiro X11 döşemeli pencere yöneticilerinin ekranlarını, duvar kağıdını ve görünümünü ayarlayın"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:30

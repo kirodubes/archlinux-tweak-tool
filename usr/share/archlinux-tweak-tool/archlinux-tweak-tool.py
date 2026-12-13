@@ -554,7 +554,7 @@ class Main(Gtk.ApplicationWindow):
             ("Fish Tweak Tool", _("configure the fish shell"), _("Shells")),
             (
                 "Kiro TWM Tweak Tool",
-                _("set screens, wallpaper and look of the Kiro X11 tiling WMs (Ctrl + Alt + H)"),
+                _("set screens, wallpaper and look of the Kiro X11 tiling WMs"),
                 _("Desktop"),
             ),
         ]
