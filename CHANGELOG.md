@@ -1,5 +1,23 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.13
+
+### What Changed
+
+- The "More Tweak Tools" intro dialog now also lists **Kiro TWM Tweak Tool** (screens, wallpaper and look of the Kiro
+  X11 tiling WMs, opened with Ctrl + Alt + H). It comes with each Kiro X11 tiling WM, so the dialog points to the
+  Desktop page.
+
+### Technical Details
+
+- `archlinux-tweak-tool.py`: a fourth row in the dialog's `tools` list. The tool name stays English like the others;
+  the new description is translated in all 13 catalogs (0 fuzzy, 0 untranslated), `po/make-mo.sh` rebuilt the .mo files.
+
+### Files Modified
+
+- usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py
+- po/*.po, po/archlinux-tweak-tool.pot, usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo
+
 ## 2026.12.12
 
 ### What Changed

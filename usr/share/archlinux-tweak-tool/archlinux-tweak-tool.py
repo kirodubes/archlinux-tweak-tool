@@ -552,6 +552,11 @@ class Main(Gtk.ApplicationWindow):
             ),
             ("Fastfetch Tweak Tool", _("configure what Fastfetch shows and how"), _("Fastfetch")),
             ("Fish Tweak Tool", _("configure the fish shell"), _("Shells")),
+            (
+                "Kiro TWM Tweak Tool",
+                _("set screens, wallpaper and look of the Kiro X11 tiling WMs (Ctrl + Alt + H)"),
+                _("Desktop"),
+            ),
         ]
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         grid.set_margin_start(10)

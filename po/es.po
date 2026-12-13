@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:30+0100\n"
+"POT-Creation-Date: 2026-12-13 12:48+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -881,7 +881,19 @@ msgstr "configura qué muestra Fastfetch y cómo"
 msgid "configure the fish shell"
 msgstr "configura la shell fish"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:573
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
+msgid ""
+"set screens, wallpaper and look of the Kiro X11 tiling WMs (Ctrl + Alt + H)"
+msgstr "configura pantallas, fondo de pantalla y aspecto de los gestores de ventanas en mosaico X11 de Kiro (Ctrl + Alt + H)"
+
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
+#: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
+#: usr/share/archlinux-tweak-tool/dev_gui.py:550
+#: usr/share/archlinux-tweak-tool/gui.py:473
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:578
 msgid ""
 "<i>They install from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
@@ -889,21 +901,21 @@ msgstr ""
 "<i>Se instalan desde el repositorio Nemesis: actívalo primero en la página "
 "Pacman.</i>"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:577
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:582
 msgid "Don't show this again"
 msgstr "No volver a mostrar"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:579
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:584
 #: usr/share/archlinux-tweak-tool/functions.py:953
 #: usr/share/archlinux-tweak-tool/funding.py:75
 msgid "Close"
 msgstr "Cerrar"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:601
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:606
 msgid "Nano Editor Colors"
 msgstr "Colores del editor Nano"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:614
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:619
 msgid ""
 "ATT includes a <b>colorful nanorc</b>. Click one to choose — a backup of /"
 "etc/nanorc is always created first."
@@ -911,30 +923,30 @@ msgstr ""
 "ATT incluye un <b>nanorc con colores</b>. Haz clic en uno para elegirlo; "
 "siempre se crea antes una copia de seguridad de /etc/nanorc."
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:639
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:644
 msgid "Keep default"
 msgstr "Mantener el predeterminado"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:640
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:645
 msgid "Apply ATT colors"
 msgstr "Aplicar colores de ATT"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:654
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:659
 #: usr/share/archlinux-tweak-tool/software.py:1212
 msgid "ATT nanorc applied to /etc/nanorc"
 msgstr "nanorc de ATT aplicado a /etc/nanorc"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:657
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:662
 #: usr/share/archlinux-tweak-tool/software.py:1217
 msgid "Failed to apply ATT nanorc"
 msgstr "No se pudo aplicar el nanorc de ATT"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:748
-#: usr/share/archlinux-tweak-tool/desktopr.py:634
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:753
+#: usr/share/archlinux-tweak-tool/desktopr.py:647
 msgid "Lock File Found"
 msgstr "Archivo de bloqueo encontrado"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:752
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:757
 msgid ""
 "The lock file has been found. This indicates there is already an instance of "
 "<b>ArchLinux Tweak Tool</b> running.\n"
@@ -946,11 +958,11 @@ msgstr ""
 "Haz clic en Sí para eliminar el archivo de bloqueo\n"
 "y vuelve a ejecutar ATT"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:763
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:768
 msgid "Kernel Not Supported"
 msgstr "Kernel no compatible"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:767
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:772
 msgid ""
 "Your current kernel does not support basic os function calls. <b>ArchLinux "
 "Tweak Tool</b> requires these to work."
@@ -958,8 +970,8 @@ msgstr ""
 "Tu kernel actual no admite las llamadas básicas a funciones del sistema "
 "operativo. <b>ArchLinux Tweak Tool</b> las necesita para funcionar."
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:796
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:799
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:801
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:804
 msgid "You first need to close the existing application"
 msgstr "Primero debes cerrar la aplicación existente"
 
@@ -1577,14 +1589,14 @@ msgstr "Elige con un botón qué seleccionar"
 
 #: usr/share/archlinux-tweak-tool/celestial_gui.py:131
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:114
-#: usr/share/archlinux-tweak-tool/icons_gui.py:107
+#: usr/share/archlinux-tweak-tool/icons_gui.py:109
 #: usr/share/archlinux-tweak-tool/themes_gui.py:234
 msgid "All"
 msgstr "Todos"
 
 #: usr/share/archlinux-tweak-tool/celestial_gui.py:133
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:120
-#: usr/share/archlinux-tweak-tool/icons_gui.py:109
+#: usr/share/archlinux-tweak-tool/icons_gui.py:111
 #: usr/share/archlinux-tweak-tool/themes_gui.py:238
 msgid "None"
 msgstr "Ninguno"
@@ -1673,12 +1685,12 @@ msgstr ""
 "Consejo: instala {package} desde {repo} para obtener funciones extra de "
 "{name} y los temas de Kiro, de la forma fácil"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:597
+#: usr/share/archlinux-tweak-tool/desktopr.py:610
 #, python-brace-format
 msgid "{name} installed — one more step for correct theming"
 msgstr "{name} instalado: falta un paso más para que el tema se vea bien"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:601
+#: usr/share/archlinux-tweak-tool/desktopr.py:614
 #, python-brace-format
 msgid ""
 "Your /etc/environment sets variables that override {name}'s own theme. Left "
@@ -1696,64 +1708,64 @@ msgstr ""
 "sesión y vuelve a iniciarla:\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:615
-#: usr/share/archlinux-tweak-tool/desktopr.py:864
+#: usr/share/archlinux-tweak-tool/desktopr.py:628
+#: usr/share/archlinux-tweak-tool/desktopr.py:877
 #, python-brace-format
 msgid "{desktop} has been installed"
 msgstr "{desktop} se ha instalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:637
+#: usr/share/archlinux-tweak-tool/desktopr.py:650
 #, python-brace-format
 msgid "{name} lock file found, do you want to remove it and continue?"
 msgstr ""
 "Se encontró el archivo de bloqueo de {name}. ¿Quieres eliminarlo y continuar?"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:679
+#: usr/share/archlinux-tweak-tool/desktopr.py:692
 #, python-brace-format
 msgid "Opening terminal for {desktop} installation..."
 msgstr "Abriendo la terminal para instalar {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:851
-#: usr/share/archlinux-tweak-tool/desktopr.py:1194
+#: usr/share/archlinux-tweak-tool/desktopr.py:864
+#: usr/share/archlinux-tweak-tool/desktopr.py:1207
 msgid "This desktop is installed"
 msgstr "Este escritorio está instalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:895
+#: usr/share/archlinux-tweak-tool/desktopr.py:908
 #, python-brace-format
 msgid "{desktop} failed — not found: {packages} — enable {repo} in Pacman tab"
 msgstr ""
 "{desktop} ha fallado: no se encontró {packages}. Activa {repo} en la pestaña "
 "Pacman"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:899
+#: usr/share/archlinux-tweak-tool/desktopr.py:912
 #, python-brace-format
 msgid "{desktop} installation failed — check console for details"
 msgstr ""
 "La instalación de {desktop} ha fallado: consulta la consola para más detalles"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:903
-#: usr/share/archlinux-tweak-tool/desktopr.py:1148
-#: usr/share/archlinux-tweak-tool/desktopr.py:1197
+#: usr/share/archlinux-tweak-tool/desktopr.py:916
+#: usr/share/archlinux-tweak-tool/desktopr.py:1161
+#: usr/share/archlinux-tweak-tool/desktopr.py:1210
 msgid "This desktop is NOT installed"
 msgstr "Este escritorio NO está instalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:925
+#: usr/share/archlinux-tweak-tool/desktopr.py:938
 #, python-brace-format
 msgid "Starting removal of {desktop}..."
 msgstr "Iniciando la desinstalación de {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1034
+#: usr/share/archlinux-tweak-tool/desktopr.py:1047
 #, python-brace-format
 msgid "No packages to safely remove for {desktop}"
 msgstr "No hay paquetes que se puedan desinstalar con seguridad para {desktop}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1125
-#: usr/share/archlinux-tweak-tool/desktopr.py:1140
+#: usr/share/archlinux-tweak-tool/desktopr.py:1138
+#: usr/share/archlinux-tweak-tool/desktopr.py:1153
 #, python-brace-format
 msgid "{desktop} has been removed"
 msgstr "{desktop} se ha desinstalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1126
+#: usr/share/archlinux-tweak-tool/desktopr.py:1139
 msgid ""
 "We do not remove code from your home directory,\n"
 "only packages without dependencies"
@@ -1761,35 +1773,35 @@ msgstr ""
 "No eliminamos código de tu carpeta personal,\n"
 "solo paquetes sin dependencias."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1174
+#: usr/share/archlinux-tweak-tool/desktopr.py:1187
 #, python-brace-format
 msgid "Installed: {desktops}"
 msgstr "Instalados: {desktops}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1174
+#: usr/share/archlinux-tweak-tool/desktopr.py:1187
 msgid "No desktops installed"
 msgstr "Ningún escritorio instalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1206
+#: usr/share/archlinux-tweak-tool/desktopr.py:1219
 #, python-brace-format
 msgid "Enable {repos} before installing a desktop"
 msgstr "Activa {repos} antes de instalar un escritorio"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1218
+#: usr/share/archlinux-tweak-tool/desktopr.py:1231
 #, python-brace-format
 msgid "Installing {name} is a one-way operation"
 msgstr "Instalar {name} es una operación sin vuelta atrás"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1222
+#: usr/share/archlinux-tweak-tool/desktopr.py:1235
 #, python-brace-format
 msgid "{name} cannot be removed through {app} once installed."
 msgstr "{name} no se puede desinstalar con {app} una vez instalado."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1224
+#: usr/share/archlinux-tweak-tool/desktopr.py:1237
 msgid "A fresh system reinstall is required to completely remove it."
 msgstr "Para eliminarlo por completo hay que reinstalar el sistema desde cero."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1233
+#: usr/share/archlinux-tweak-tool/desktopr.py:1246
 #, python-brace-format
 msgid ""
 "IMPORTANT — {name} theming:\n"
@@ -1807,7 +1819,7 @@ msgstr ""
 "vuelve a iniciarla:\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1248
+#: usr/share/archlinux-tweak-tool/desktopr.py:1261
 #, python-brace-format
 msgid ""
 "{name}: comment out the QT_*/GTK_THEME lines in /etc/environment to avoid "
@@ -1816,56 +1828,50 @@ msgstr ""
 "{name}: pon un «#» delante de las líneas QT_*/GTK_THEME de /etc/environment "
 "para evitar problemas con el tema"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1252
+#: usr/share/archlinux-tweak-tool/desktopr.py:1265
 msgid "Do you want to continue?"
 msgstr "¿Quieres continuar?"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1282
+#: usr/share/archlinux-tweak-tool/desktopr.py:1295
 #, python-brace-format
 msgid "{name} cannot be removed — reinstall system to switch DEs"
 msgstr ""
 "{name} no se puede desinstalar: reinstala el sistema para cambiar de entorno "
 "de escritorio"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1288
+#: usr/share/archlinux-tweak-tool/desktopr.py:1301
 #, python-brace-format
 msgid "{desktop} is not installed"
 msgstr "{desktop} no está instalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1306
+#: usr/share/archlinux-tweak-tool/desktopr.py:1319
 msgid "That desktop is not installed"
 msgstr "Ese escritorio no está instalado"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1371
-#: usr/share/archlinux-tweak-tool/desktopr.py:1392
+#: usr/share/archlinux-tweak-tool/desktopr.py:1384
+#: usr/share/archlinux-tweak-tool/desktopr.py:1405
 #, python-brace-format
 msgid "Starting {desktop} installation..."
 msgstr "Iniciando la instalación de {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1377
+#: usr/share/archlinux-tweak-tool/desktopr.py:1390
 msgid "All desktops install sequence complete"
 msgstr "Secuencia de instalación de todos los escritorios completada"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1398
+#: usr/share/archlinux-tweak-tool/desktopr.py:1411
 msgid "All TWMs install sequence complete"
 msgstr ""
 "Secuencia de instalación de todos los gestores de ventanas en mosaico "
 "completada"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1413
+#: usr/share/archlinux-tweak-tool/desktopr.py:1426
 #, python-brace-format
 msgid "Starting {desktop} removal..."
 msgstr "Iniciando la desinstalación de {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1419
+#: usr/share/archlinux-tweak-tool/desktopr.py:1432
 msgid "All desktops removed"
 msgstr "Todos los escritorios desinstalados"
-
-#: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
-#: usr/share/archlinux-tweak-tool/dev_gui.py:550
-#: usr/share/archlinux-tweak-tool/gui.py:473
-msgid "Desktop"
-msgstr "Escritorio"
 
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:44
 #, python-brace-format
@@ -3261,22 +3267,22 @@ msgstr ""
 msgid "<i>Coming soon — to be added later.</i>"
 msgstr "<i>Próximamente: se añadirá más adelante.</i>"
 
-#: usr/share/archlinux-tweak-tool/icons_gui.py:98
+#: usr/share/archlinux-tweak-tool/icons_gui.py:100
 msgid "Choose the icon theme(s)"
 msgstr "Elige los temas de iconos"
 
-#: usr/share/archlinux-tweak-tool/icons_gui.py:133
-#: usr/share/archlinux-tweak-tool/icons_gui.py:194
+#: usr/share/archlinux-tweak-tool/icons_gui.py:135
+#: usr/share/archlinux-tweak-tool/icons_gui.py:196
 msgid "Show the installed icon themes"
 msgstr "Mostrar los temas de iconos instalados"
 
-#: usr/share/archlinux-tweak-tool/icons_gui.py:135
-#: usr/share/archlinux-tweak-tool/icons_gui.py:195
+#: usr/share/archlinux-tweak-tool/icons_gui.py:137
+#: usr/share/archlinux-tweak-tool/icons_gui.py:197
 msgid "Install the selected icon themes"
 msgstr "Instalar los temas de iconos seleccionados"
 
-#: usr/share/archlinux-tweak-tool/icons_gui.py:145
-#: usr/share/archlinux-tweak-tool/icons_gui.py:196
+#: usr/share/archlinux-tweak-tool/icons_gui.py:147
+#: usr/share/archlinux-tweak-tool/icons_gui.py:198
 msgid "Uninstall the selected icon themes"
 msgstr "Desinstalar los temas de iconos seleccionados"
 
@@ -11091,7 +11097,8 @@ msgstr "Selecciona un gestor de ventanas instalado para desinstalarlo"
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:170
 msgid ""
 "<span size=\"x-large\" weight=\"bold\">Install as many as you like</span>"
-msgstr "<span size=\"x-large\" weight=\"bold\">Instala tantos como quieras</span>"
+msgstr ""
+"<span size=\"x-large\" weight=\"bold\">Instala tantos como quieras</span>"
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:180
 msgid ""
@@ -11101,7 +11108,14 @@ msgid ""
 "like in one go: they coexist with each other and with your existing X11 "
 "desktop, so nothing you already run is replaced. A few pairs can't be "
 "installed together: the page warns you before you install."
-msgstr "Prueba un gestor de ventanas Wayland junto a tu escritorio actual y elige uno en la pantalla de inicio de sesión después. Tu sesión actual sigue siendo la predeterminada. Cada edición incluye una configuración de Kiro cuidada. Puedes instalar tantas como quieras de una vez: cada una convive con las demás y con tu escritorio X11 actual, así que no se reemplaza nada de lo que ya usas. Algunos pares no se pueden instalar juntos: la página te avisa antes de instalar."
+msgstr ""
+"Prueba un gestor de ventanas Wayland junto a tu escritorio actual y elige "
+"uno en la pantalla de inicio de sesión después. Tu sesión actual sigue "
+"siendo la predeterminada. Cada edición incluye una configuración de Kiro "
+"cuidada. Puedes instalar tantas como quieras de una vez: cada una convive "
+"con las demás y con tu escritorio X11 actual, así que no se reemplaza nada "
+"de lo que ya usas. Algunos pares no se pueden instalar juntos: la página te "
+"avisa antes de instalar."
 
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:190
 msgid "<b>Available Wayland window managers</b>"
