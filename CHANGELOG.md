@@ -30,6 +30,8 @@
   on the welcome too"): when the tool is missing, the Themer page offers "Install Kiro TWM Tweak Tool" (the
   pictures install it too), and the More Tweak Tools welcome dialog has an Install / Launch button on its row,
   which now points to the Themer page instead of Desktop.
+- Clicking a gallery picture while Kiro TWM Tweak Tool is not installed asks first in a small popup ("not
+  installed yet, install it now?", Install / Cancel) instead of opening the install terminal right away (Erik).
 
 ### Technical Details
 
@@ -65,6 +67,9 @@
   `twm_tool_installable()`. `themer_gui.py`: button label Launch/Install, tiles stay active, hint per state.
   Welcome dialog (`archlinux-tweak-tool.py`): the Kiro TWM Tweak Tool row → Themer + Install/Launch button.
   Two new strings in all 13 catalogs.
+- `themer.ask_install_twm_tool()` (modal Gtk.Window, Install / Cancel) for the pictures (`twm_tool_clicked`);
+  the Install / Launch buttons on the page and in the welcome dialog use `twm_tool_button` (their label already
+  says Install). New strings: the popup sentence and "Cancel" (not in the catalogs before), all 13 languages.
 
 ### Files Modified
 

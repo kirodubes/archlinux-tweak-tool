@@ -71,9 +71,46 @@ def install_twm_tool(self, on_done=None):
     fn.threading.Thread(target=wait_install, daemon=True).start()
 
 
-def twm_tool_clicked(self, on_done, _widget=None):
-    """Launch Kiro TWM Tweak Tool when it is installed, else install it (then on_done refreshes the page)."""
+def ask_install_twm_tool(self, on_done=None):
+    """Popup before anything is installed: Install opens the install terminal, Cancel does nothing."""
+    Gtk = fn.Gtk
+    dialog = Gtk.Window(title="Kiro TWM Tweak Tool", transient_for=self, modal=True, resizable=False)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    for side in ("top", "bottom", "start", "end"):
+        getattr(box, f"set_margin_{side}")(16)
+    label = Gtk.Label(xalign=0, wrap=True, max_width_chars=50)
+    label.set_markup(_("<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"))
+    box.append(label)
+    buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, halign=Gtk.Align.END)
+    btn_cancel = Gtk.Button(label=_("Cancel"))
+    btn_install = Gtk.Button(label=_("Install"))
+    btn_install.add_css_class("suggested-action")
+    buttons.append(btn_cancel)
+    buttons.append(btn_install)
+    box.append(buttons)
+    dialog.set_child(box)
+
+    def install(_widget):
+        dialog.close()
+        install_twm_tool(self, on_done)
+
+    btn_cancel.connect("clicked", lambda _w: dialog.close())
+    btn_install.connect("clicked", install)
+    fn.log_info("Kiro TWM Tweak Tool not installed: asking before installing")
+    dialog.present()
+
+
+def twm_tool_button(self, on_done, _widget=None):
+    """The Launch / Install button: launch when installed, else install (its label already says Install)."""
     if twm_tool_installed():
         twm_tool_launch_clicked(self, _widget)
     else:
         install_twm_tool(self, on_done)
+
+
+def twm_tool_clicked(self, on_done, _widget=None):
+    """A gallery picture: launch Kiro TWM Tweak Tool when installed, else ask in a popup whether to install it."""
+    if twm_tool_installed():
+        twm_tool_launch_clicked(self, _widget)
+    else:
+        ask_install_twm_tool(self, on_done)

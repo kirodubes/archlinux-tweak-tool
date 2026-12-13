@@ -583,7 +583,7 @@ class Main(Gtk.ApplicationWindow):
                     btn.set_label(_("Launch") if installed else _("Install"))
                     btn.set_sensitive(installed or themer.twm_tool_installable())
 
-                btn_twm.connect("clicked", lambda _w: themer.twm_tool_clicked(self, refresh_twm_button))
+                btn_twm.connect("clicked", lambda _w: themer.twm_tool_button(self, refresh_twm_button))
                 refresh_twm_button()
                 grid.attach(btn_twm, 3, row, 1, 1)
         box.append(grid)

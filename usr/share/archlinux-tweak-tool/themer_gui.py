@@ -106,7 +106,7 @@ def gui(self, Gtk, vboxstack_themer, themer):
     )
     self.launch_twm_tt = Gtk.Button(label=_("Launch {name}").format(name="Kiro TWM Tweak Tool"))
     self.launch_twm_tt.set_valign(Gtk.Align.CENTER)
-    self.launch_twm_tt.connect("clicked", lambda _w: themer.twm_tool_clicked(self, refresh))
+    self.launch_twm_tt.connect("clicked", lambda _w: themer.twm_tool_button(self, refresh))
     hbox_intro.append(lbl_info)
     hbox_intro.append(self.launch_twm_tt)
     vbox_page.append(hbox_intro)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:43+0100\n"
+"POT-Creation-Date: 2026-12-13 17:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -292,6 +292,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
+#: usr/share/archlinux-tweak-tool/themer.py:86
 msgid "Install"
 msgstr ""
 
@@ -9708,6 +9709,14 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/themer.py:38
 msgid "Opening Ko-fi in your browser"
+msgstr ""
+
+#: usr/share/archlinux-tweak-tool/themer.py:82
+msgid "<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"
+msgstr ""
+
+#: usr/share/archlinux-tweak-tool/themer.py:85
+msgid "Cancel"
 msgstr ""
 
 #: usr/share/archlinux-tweak-tool/themer_gui.py:36

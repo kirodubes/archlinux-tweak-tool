@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:43+0100\n"
+"POT-Creation-Date: 2026-12-13 17:51+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -297,6 +297,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
+#: usr/share/archlinux-tweak-tool/themer.py:86
 msgid "Install"
 msgstr "Instalar"
 
@@ -10502,6 +10503,14 @@ msgstr "<b>Systemd</b>"
 #: usr/share/archlinux-tweak-tool/themer.py:38
 msgid "Opening Ko-fi in your browser"
 msgstr "Abriendo Ko-fi en tu navegador"
+
+#: usr/share/archlinux-tweak-tool/themer.py:82
+msgid "<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"
+msgstr "<b>Kiro TWM Tweak Tool</b> aún no está instalado. ¿Instalarlo ahora?"
+
+#: usr/share/archlinux-tweak-tool/themer.py:85
+msgid "Cancel"
+msgstr "Cancelar"
 
 #: usr/share/archlinux-tweak-tool/themer_gui.py:36
 msgid ""
