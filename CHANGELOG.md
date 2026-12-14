@@ -6,6 +6,8 @@
 
 - The fastfetch config ATT sets up (only when a user has none) now shows the new small Kiro logo: a 7-line K drawn
   with slashes, in Kiro blue with the green wedge. It fits next to the info box better than the old 12-line picture.
+- The logo now starts 4 lines down (`logo.padding.top` 4, was 1), so it sits in the middle next to the info box with
+  about the same space above and below it.
 
 ### Technical Details
 
