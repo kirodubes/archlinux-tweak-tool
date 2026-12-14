@@ -1,5 +1,22 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.14
+
+### What Changed
+
+- The fastfetch config ATT sets up (only when a user has none) now shows the new small Kiro logo: a 7-line K drawn
+  with slashes, in Kiro blue with the green wedge. It fits next to the info box better than the old 12-line picture.
+
+### Technical Details
+
+- `data/fastfetch/config.jsonc`: `logo.source` is now `~/.config/fastfetch/kiro-small.txt`, which kiro-dot-files
+  ships in skel next to the old `kiro-color-24.txt` (still there). The colours are 24-bit escapes inside the file, so
+  the config needs no `logo.color` keys.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/data/fastfetch/config.jsonc`
+
 ## 2026.12.13
 
 ### What Changed
