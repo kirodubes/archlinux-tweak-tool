@@ -6,11 +6,14 @@
 
 - The fastfetch config ATT sets up (only when a user has none) now shows the new small Kiro logo: a 7-line K drawn
   with slashes, in Kiro blue with the green wedge. It fits next to the info box better than the old 12-line picture.
-- The logo now starts 3 lines down (`logo.padding.top` 3, was 1), so it sits in the middle next to the info box with
-  about the same space above and below it.
+- **No box frame any more:** the info lines stand on their own, so the whole output fits in a half-screen
+  terminal (the 75-column frame needed about 91 columns and wrapped). The logo starts 2 lines down
+  (`logo.padding.top` 2, was 1), and colors follows memory directly.
 
 ### Technical Details
 
+- Frame removed from `config.jsonc`: the two `display.constants` border strings, the `{$2}` prefix on every key,
+  the `╔╗` title format with its `\u001b[76D` cursor jump, the `╠╣` divider and the `╚╝` closing line.
 - `data/fastfetch/config.jsonc`: `logo.source` is now `~/.config/fastfetch/kiro-small.txt`, which kiro-dot-files
   ships in skel next to the old `kiro-color-24.txt` (still there). The colours are 24-bit escapes inside the file, so
   the config needs no `logo.color` keys.
