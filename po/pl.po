@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:59+0100\n"
+"POT-Creation-Date: 2026-12-15 16:26+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -212,10 +212,10 @@ msgstr "Uruchom/Zainstaluj"
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:119
 #: usr/share/archlinux-tweak-tool/office_gui.py:34
 #: usr/share/archlinux-tweak-tool/packages_gui.py:253
-#: usr/share/archlinux-tweak-tool/performance_gui.py:256
-#: usr/share/archlinux-tweak-tool/performance_gui.py:396
-#: usr/share/archlinux-tweak-tool/performance_gui.py:449
-#: usr/share/archlinux-tweak-tool/performance_gui.py:502
+#: usr/share/archlinux-tweak-tool/performance_gui.py:259
+#: usr/share/archlinux-tweak-tool/performance_gui.py:399
+#: usr/share/archlinux-tweak-tool/performance_gui.py:452
+#: usr/share/archlinux-tweak-tool/performance_gui.py:505
 #: usr/share/archlinux-tweak-tool/privacy.py:102
 #: usr/share/archlinux-tweak-tool/services_gui.py:408
 #: usr/share/archlinux-tweak-tool/software_gui.py:43
@@ -287,9 +287,9 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/ai_gui.py:316
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
-#: usr/share/archlinux-tweak-tool/performance_gui.py:394
-#: usr/share/archlinux-tweak-tool/performance_gui.py:447
-#: usr/share/archlinux-tweak-tool/performance_gui.py:500
+#: usr/share/archlinux-tweak-tool/performance_gui.py:397
+#: usr/share/archlinux-tweak-tool/performance_gui.py:450
+#: usr/share/archlinux-tweak-tool/performance_gui.py:503
 #: usr/share/archlinux-tweak-tool/services_gui.py:406
 #: usr/share/archlinux-tweak-tool/software_gui.py:222
 #: usr/share/archlinux-tweak-tool/software_gui.py:243
@@ -889,7 +889,7 @@ msgstr "ustaw ekrany, tapetę i wygląd kafelkowych menedżerów okien X11 Kiro"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
 #: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:121
+#: usr/share/archlinux-tweak-tool/themer_gui.py:120
 msgid "Themer"
 msgstr "Themer"
 
@@ -914,7 +914,7 @@ msgstr "Nie pokazuj tego ponownie"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
-#: usr/share/archlinux-tweak-tool/themer_gui.py:94
+#: usr/share/archlinux-tweak-tool/themer_gui.py:93
 msgid "Close"
 msgstr "Zamknij"
 
@@ -1301,8 +1301,8 @@ msgstr "Timer czyszczenia (usuwa pary snap-pac): {state}"
 #: usr/share/archlinux-tweak-tool/performance.py:52
 #: usr/share/archlinux-tweak-tool/performance.py:727
 #: usr/share/archlinux-tweak-tool/performance.py:768
-#: usr/share/archlinux-tweak-tool/performance.py:1644
-#: usr/share/archlinux-tweak-tool/performance.py:1658
+#: usr/share/archlinux-tweak-tool/performance.py:1565
+#: usr/share/archlinux-tweak-tool/performance.py:1579
 msgid "disabled"
 msgstr "wyłączony"
 
@@ -1333,7 +1333,7 @@ msgstr "Migawki nie są jeszcze skonfigurowane"
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:51
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:85
 #: usr/share/archlinux-tweak-tool/themer_gui.py:31
-#: usr/share/archlinux-tweak-tool/themer_gui.py:90
+#: usr/share/archlinux-tweak-tool/themer_gui.py:89
 #, python-brace-format
 msgid "Install {name}"
 msgstr "Zainstaluj {name}"
@@ -1534,8 +1534,8 @@ msgstr "Zainstaluj generator"
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
 #: usr/share/archlinux-tweak-tool/themer_gui.py:30
-#: usr/share/archlinux-tweak-tool/themer_gui.py:90
-#: usr/share/archlinux-tweak-tool/themer_gui.py:148
+#: usr/share/archlinux-tweak-tool/themer_gui.py:89
+#: usr/share/archlinux-tweak-tool/themer_gui.py:147
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "Uruchom {name}"
@@ -2458,7 +2458,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/performance.py:46
 #: usr/share/archlinux-tweak-tool/performance.py:727
 #: usr/share/archlinux-tweak-tool/performance.py:766
-#: usr/share/archlinux-tweak-tool/performance.py:1655
+#: usr/share/archlinux-tweak-tool/performance.py:1576
 msgid "<b>enabled</b>"
 msgstr "<b>włączony</b>"
 
@@ -3376,7 +3376,7 @@ msgid "Add apps"
 msgstr "Dodaj aplikacje"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:86
-#: usr/share/archlinux-tweak-tool/performance_gui.py:644
+#: usr/share/archlinux-tweak-tool/performance_gui.py:647
 msgid "Build"
 msgstr "Budowa"
 
@@ -5923,13 +5923,13 @@ msgid "Tuned service : {tuned}   Tuned-PPD service : {tuned_ppd}"
 msgstr "Usługa tuned: {tuned}   Usługa tuned-ppd: {tuned_ppd}"
 
 #: usr/share/archlinux-tweak-tool/performance.py:69
-#: usr/share/archlinux-tweak-tool/performance_gui.py:686
+#: usr/share/archlinux-tweak-tool/performance_gui.py:689
 #, python-brace-format
 msgid "tuned service : {status}"
 msgstr "usługa tuned: {status}"
 
 #: usr/share/archlinux-tweak-tool/performance.py:74
-#: usr/share/archlinux-tweak-tool/performance_gui.py:689
+#: usr/share/archlinux-tweak-tool/performance_gui.py:692
 #, python-brace-format
 msgid "tuned-ppd service : {status}"
 msgstr "usługa tuned-ppd: {status}"
@@ -6120,8 +6120,8 @@ msgstr "Pakiet irqbalance jest <b>zainstalowany</b>"
 
 #: usr/share/archlinux-tweak-tool/performance.py:811
 #: usr/share/archlinux-tweak-tool/performance_gui.py:22
-#: usr/share/archlinux-tweak-tool/performance_gui.py:340
-#: usr/share/archlinux-tweak-tool/performance_gui.py:341
+#: usr/share/archlinux-tweak-tool/performance_gui.py:343
+#: usr/share/archlinux-tweak-tool/performance_gui.py:344
 msgid "Install irqbalance"
 msgstr "Zainstaluj irqbalance"
 
@@ -6142,93 +6142,91 @@ msgstr "Wyłączanie zram..."
 msgid "zram disabled"
 msgstr "Wyłączono zram"
 
-#: usr/share/archlinux-tweak-tool/performance.py:975
-#: usr/share/archlinux-tweak-tool/performance_gui.py:711
+#: usr/share/archlinux-tweak-tool/performance.py:1000
 #, python-brace-format
-msgid "Create or manage a swapfile at /swapfile - {size} <b>present</b>"
+msgid "Swap file {path} - {size} <b>present</b> - pick a size to resize it"
 msgstr ""
-"Utwórz lub zarządzaj plikiem wymiany w /swapfile - {size} <b>istnieje</b>"
+"Plik wymiany {path} - {size} <b>obecny</b> - wybierz rozmiar, aby go zmienić"
 
-#: usr/share/archlinux-tweak-tool/performance.py:980
+#: usr/share/archlinux-tweak-tool/performance.py:1003
 #: usr/share/archlinux-tweak-tool/performance_gui.py:248
-#: usr/share/archlinux-tweak-tool/performance_gui.py:714
-msgid "Create or manage a swapfile at /swapfile"
-msgstr "Utwórz lub zarządzaj plikiem wymiany w /swapfile"
+msgid "Create or resize the swap file"
+msgstr "Utwórz plik wymiany lub zmień jego rozmiar"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1066
+#: usr/share/archlinux-tweak-tool/performance.py:1038
 msgid "Creating swapfile..."
 msgstr "Tworzenie pliku wymiany..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1072
+#: usr/share/archlinux-tweak-tool/performance.py:1039
 #, python-brace-format
-msgid "Swapfile ({size}) created at /swapfile"
-msgstr "Utworzono plik wymiany ({size}) w /swapfile"
+msgid "Swap file set to {size}"
+msgstr "Plik wymiany ustawiony na {size}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1120
+#: usr/share/archlinux-tweak-tool/performance.py:1050
 msgid "Removing swapfile..."
 msgstr "Usuwanie pliku wymiany..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1126
+#: usr/share/archlinux-tweak-tool/performance.py:1050
 msgid "Swapfile removed"
 msgstr "Usunięto plik wymiany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1150
+#: usr/share/archlinux-tweak-tool/performance.py:1071
 msgid "Enabling fstrim.timer..."
 msgstr "Włączanie fstrim.timer..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1156
+#: usr/share/archlinux-tweak-tool/performance.py:1077
 msgid "fstrim.timer enabled"
 msgstr "Włączono fstrim.timer"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1180
+#: usr/share/archlinux-tweak-tool/performance.py:1101
 msgid "Disabling fstrim.timer..."
 msgstr "Wyłączanie fstrim.timer..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1186
+#: usr/share/archlinux-tweak-tool/performance.py:1107
 msgid "fstrim.timer disabled"
 msgstr "Wyłączono fstrim.timer"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1198
+#: usr/share/archlinux-tweak-tool/performance.py:1119
 msgid "irqbalance is already installed"
 msgstr "irqbalance jest już zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1238
+#: usr/share/archlinux-tweak-tool/performance.py:1159
 msgid "irqbalance has been installed"
 msgstr "Zainstalowano irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1241
+#: usr/share/archlinux-tweak-tool/performance.py:1162
 msgid "irqbalance installation failed or was cancelled"
 msgstr "Instalacja irqbalance nie powiodła się lub została anulowana"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1255
+#: usr/share/archlinux-tweak-tool/performance.py:1176
 msgid "irqbalance is not installed"
 msgstr "irqbalance nie jest zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1291
+#: usr/share/archlinux-tweak-tool/performance.py:1212
 msgid "irqbalance has been removed"
 msgstr "Usunięto irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1294
+#: usr/share/archlinux-tweak-tool/performance.py:1215
 msgid "irqbalance removal failed or was cancelled"
 msgstr "Usuwanie irqbalance nie powiodło się lub zostało anulowane"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1320
+#: usr/share/archlinux-tweak-tool/performance.py:1241
 msgid "Enabling irqbalance..."
 msgstr "Włączanie irqbalance..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1328
+#: usr/share/archlinux-tweak-tool/performance.py:1249
 msgid "irqbalance has been enabled and started"
 msgstr "irqbalance został włączony i uruchomiony"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1352
+#: usr/share/archlinux-tweak-tool/performance.py:1273
 msgid "Disabling irqbalance..."
 msgstr "Wyłączanie irqbalance..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1360
+#: usr/share/archlinux-tweak-tool/performance.py:1281
 msgid "irqbalance has been disabled and stopped"
 msgstr "irqbalance został wyłączony i zatrzymany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1377
+#: usr/share/archlinux-tweak-tool/performance.py:1298
 #, python-brace-format
 msgid ""
 "Auto nice daemon for CPU and I/O scheduling\n"
@@ -6237,12 +6235,12 @@ msgstr ""
 "Automatyczny demon nice do planowania użycia procesora i I/O\n"
 "Usługa ananicy-cpp: {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1402
+#: usr/share/archlinux-tweak-tool/performance.py:1323
 #: usr/share/archlinux-tweak-tool/performance_gui.py:27
 msgid "ananicy-cpp and cachyos-ananicy-rules-git are <b>installed</b>"
 msgstr "ananicy-cpp i cachyos-ananicy-rules-git są <b>zainstalowane</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1407
+#: usr/share/archlinux-tweak-tool/performance.py:1328
 #: usr/share/archlinux-tweak-tool/performance_gui.py:30
 msgid ""
 "ananicy-cpp is <b>installed</b> (cachyos-ananicy-rules-git not installed)"
@@ -6250,17 +6248,17 @@ msgstr ""
 "ananicy-cpp jest <b>zainstalowany</b> (cachyos-ananicy-rules-git nie jest "
 "zainstalowany)"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1412
+#: usr/share/archlinux-tweak-tool/performance.py:1333
 #: usr/share/archlinux-tweak-tool/performance_gui.py:33
-#: usr/share/archlinux-tweak-tool/performance_gui.py:393
+#: usr/share/archlinux-tweak-tool/performance_gui.py:396
 msgid "Install ananicy-cpp and cachyos-ananicy-rules-git"
 msgstr "Zainstaluj ananicy-cpp i cachyos-ananicy-rules-git"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1428
+#: usr/share/archlinux-tweak-tool/performance.py:1349
 msgid "ananicy-cpp is already installed"
 msgstr "ananicy-cpp jest już zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1435
+#: usr/share/archlinux-tweak-tool/performance.py:1356
 msgid ""
 "Enable Chaotic AUR or Nemesis repo first — cachyos-ananicy-rules-git is not "
 "in standard repos"
@@ -6268,43 +6266,43 @@ msgstr ""
 "Najpierw włącz repozytorium Chaotic AUR lub Nemesis: cachyos-ananicy-rules-"
 "git nie ma w standardowych repozytoriach"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1476
+#: usr/share/archlinux-tweak-tool/performance.py:1397
 msgid "ananicy-cpp has been installed"
 msgstr "Zainstalowano ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1482
+#: usr/share/archlinux-tweak-tool/performance.py:1403
 msgid "ananicy-cpp installation failed or was cancelled"
 msgstr "Instalacja ananicy-cpp nie powiodła się lub została anulowana"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1494
+#: usr/share/archlinux-tweak-tool/performance.py:1415
 msgid "ananicy-cpp is not installed"
 msgstr "ananicy-cpp nie jest zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1530
+#: usr/share/archlinux-tweak-tool/performance.py:1451
 msgid "ananicy-cpp has been removed"
 msgstr "Usunięto ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1533
+#: usr/share/archlinux-tweak-tool/performance.py:1454
 msgid "ananicy-cpp removal failed or was cancelled"
 msgstr "Usuwanie ananicy-cpp nie powiodło się lub zostało anulowane"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1559
+#: usr/share/archlinux-tweak-tool/performance.py:1480
 msgid "Enabling ananicy-cpp..."
 msgstr "Włączanie ananicy-cpp..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1567
+#: usr/share/archlinux-tweak-tool/performance.py:1488
 msgid "ananicy-cpp has been enabled and started"
 msgstr "ananicy-cpp został włączony i uruchomiony"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1591
+#: usr/share/archlinux-tweak-tool/performance.py:1512
 msgid "Disabling ananicy-cpp..."
 msgstr "Wyłączanie ananicy-cpp..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1599
+#: usr/share/archlinux-tweak-tool/performance.py:1520
 msgid "ananicy-cpp has been disabled and stopped"
 msgstr "ananicy-cpp został wyłączony i zatrzymany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1664
+#: usr/share/archlinux-tweak-tool/performance.py:1585
 #, python-brace-format
 msgid ""
 "Optimize system performance for gaming\n"
@@ -6313,50 +6311,50 @@ msgstr ""
 "Optymalizuj wydajność systemu do gier\n"
 "Usługa gamemoded: {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1686
+#: usr/share/archlinux-tweak-tool/performance.py:1607
 #: usr/share/archlinux-tweak-tool/performance_gui.py:38
 msgid "gamemode package is <b>installed</b>"
 msgstr "Pakiet gamemode jest <b>zainstalowany</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1691
+#: usr/share/archlinux-tweak-tool/performance.py:1612
 #: usr/share/archlinux-tweak-tool/performance_gui.py:40
-#: usr/share/archlinux-tweak-tool/performance_gui.py:446
+#: usr/share/archlinux-tweak-tool/performance_gui.py:449
 msgid "Install gamemode"
 msgstr "Zainstaluj gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1707
+#: usr/share/archlinux-tweak-tool/performance.py:1628
 msgid "gamemode is already installed"
 msgstr "gamemode jest już zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1756
+#: usr/share/archlinux-tweak-tool/performance.py:1677
 msgid "gamemode has been installed"
 msgstr "Zainstalowano gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1759
+#: usr/share/archlinux-tweak-tool/performance.py:1680
 msgid "gamemode installation failed or was cancelled"
 msgstr "Instalacja gamemode nie powiodła się lub została anulowana"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1773
+#: usr/share/archlinux-tweak-tool/performance.py:1694
 msgid "gamemode is not installed"
 msgstr "gamemode nie jest zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1818
+#: usr/share/archlinux-tweak-tool/performance.py:1739
 msgid "gamemode has been removed"
 msgstr "Usunięto gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1821
+#: usr/share/archlinux-tweak-tool/performance.py:1742
 msgid "gamemode removal failed or was cancelled"
 msgstr "Usuwanie gamemode nie powiodło się lub zostało anulowane"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1854
+#: usr/share/archlinux-tweak-tool/performance.py:1775
 msgid "Enabling gamemoded..."
 msgstr "Włączanie gamemoded..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1862
+#: usr/share/archlinux-tweak-tool/performance.py:1783
 msgid "gamemode has been enabled and started"
 msgstr "gamemode został włączony i uruchomiony"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1879
+#: usr/share/archlinux-tweak-tool/performance.py:1800
 #, python-brace-format
 msgid ""
 "Adaptive readahead daemon — preloads frequently used binaries into RAM\n"
@@ -6366,73 +6364,73 @@ msgstr ""
 "pliki binarne do RAM\n"
 "Usługa preload: {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1899
+#: usr/share/archlinux-tweak-tool/performance.py:1820
 #: usr/share/archlinux-tweak-tool/performance_gui.py:45
 msgid "preload package is <b>installed</b>"
 msgstr "Pakiet preload jest <b>zainstalowany</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1902
+#: usr/share/archlinux-tweak-tool/performance.py:1823
 #: usr/share/archlinux-tweak-tool/performance_gui.py:47
-#: usr/share/archlinux-tweak-tool/performance_gui.py:499
+#: usr/share/archlinux-tweak-tool/performance_gui.py:502
 msgid "Install preload"
 msgstr "Zainstaluj preload"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1917
+#: usr/share/archlinux-tweak-tool/performance.py:1838
 msgid "preload is already installed"
 msgstr "preload jest już zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1924
+#: usr/share/archlinux-tweak-tool/performance.py:1845
 msgid ""
 "Enable Chaotic AUR or Nemesis repo first — preload is not in standard repos"
 msgstr ""
 "Najpierw włącz repozytorium Chaotic AUR lub Nemesis: preload nie ma w "
 "standardowych repozytoriach"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1963
+#: usr/share/archlinux-tweak-tool/performance.py:1884
 msgid "preload has been installed"
 msgstr "Zainstalowano preload"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1966
+#: usr/share/archlinux-tweak-tool/performance.py:1887
 msgid "preload installation failed or was cancelled"
 msgstr "Instalacja preload nie powiodła się lub została anulowana"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1980
+#: usr/share/archlinux-tweak-tool/performance.py:1901
 msgid "preload is not installed"
 msgstr "preload nie jest zainstalowany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2014
+#: usr/share/archlinux-tweak-tool/performance.py:1935
 msgid "preload has been removed"
 msgstr "Usunięto preload"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2017
+#: usr/share/archlinux-tweak-tool/performance.py:1938
 msgid "preload removal failed or was cancelled"
 msgstr "Usuwanie preload nie powiodło się lub zostało anulowane"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2042
+#: usr/share/archlinux-tweak-tool/performance.py:1963
 msgid "Enabling preload..."
 msgstr "Włączanie preload..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2049
+#: usr/share/archlinux-tweak-tool/performance.py:1970
 msgid "preload has been enabled and started"
 msgstr "preload został włączony i uruchomiony"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2072
+#: usr/share/archlinux-tweak-tool/performance.py:1993
 msgid "Disabling preload..."
 msgstr "Wyłączanie preload..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2079
+#: usr/share/archlinux-tweak-tool/performance.py:2000
 msgid "preload has been disabled and stopped"
 msgstr "preload został wyłączony i zatrzymany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2110
+#: usr/share/archlinux-tweak-tool/performance.py:2031
 msgid "Disabling gamemoded..."
 msgstr "Wyłączanie gamemoded..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2118
+#: usr/share/archlinux-tweak-tool/performance.py:2039
 msgid "gamemode has been disabled and stopped"
 msgstr "gamemode został wyłączony i zatrzymany"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2156
+#: usr/share/archlinux-tweak-tool/performance.py:2077
 #, python-brace-format
 msgid ""
 "MAKEFLAGS in /etc/makepkg.conf: <b>{makeflags}</b>   |   Detected CPU cores: "
@@ -6441,26 +6439,26 @@ msgstr ""
 "MAKEFLAGS w /etc/makepkg.conf: <b>{makeflags}</b>   |   Wykryte rdzenie "
 "procesora: <b>{cores}</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2168
+#: usr/share/archlinux-tweak-tool/performance.py:2089
 msgid "Restore /etc/makepkg.conf from /etc/makepkg.conf-bak"
 msgstr "Przywróć /etc/makepkg.conf z /etc/makepkg.conf-bak"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2170
+#: usr/share/archlinux-tweak-tool/performance.py:2091
 msgid "No backup file found at /etc/makepkg.conf-bak"
 msgstr "Nie znaleziono pliku kopii w /etc/makepkg.conf-bak"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2188
+#: usr/share/archlinux-tweak-tool/performance.py:2109
 msgid "Single core detected — parallel builds need ≥2 cores; no change made."
 msgstr ""
 "Wykryto pojedynczy rdzeń: budowanie równoległe wymaga ≥2 rdzeni; nic nie "
 "zmieniono."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2230
+#: usr/share/archlinux-tweak-tool/performance.py:2151
 #, python-brace-format
 msgid "MAKEFLAGS=-j{jobs} — {intent}"
 msgstr "MAKEFLAGS=-j{jobs}: {intent}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2234
+#: usr/share/archlinux-tweak-tool/performance.py:2155
 #, python-brace-format
 msgid ""
 "\n"
@@ -6474,12 +6472,12 @@ msgstr ""
 "interfejs i mysz\n"
 "Bluetooth pozostają responsywne podczas długiej budowy.\n"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2243
+#: usr/share/archlinux-tweak-tool/performance.py:2164
 #, python-brace-format
 msgid "MAKEFLAGS updated — -j{jobs}"
 msgstr "Zaktualizowano MAKEFLAGS: -j{jobs}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2245
+#: usr/share/archlinux-tweak-tool/performance.py:2166
 #, python-brace-format
 msgid ""
 "<b>What changed</b>\n"
@@ -6519,23 +6517,23 @@ msgstr ""
 "<b>Przywróć kopię zapasową</b> na tej stronie, aby w dowolnej chwili cofnąć "
 "zmianę."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2274
+#: usr/share/archlinux-tweak-tool/performance.py:2195
 msgid "Tune failed — see ATT log"
 msgstr "Dostrajanie nie powiodło się: zobacz log ATT"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2286
+#: usr/share/archlinux-tweak-tool/performance.py:2207
 msgid "No backup at /etc/makepkg.conf-bak — nothing to restore."
 msgstr "Brak kopii w /etc/makepkg.conf-bak: nie ma czego przywrócić."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2303
+#: usr/share/archlinux-tweak-tool/performance.py:2224
 msgid "MAKEFLAGS restored — back to Arch's single-threaded default"
 msgstr "Przywrócono domyślną, jednowątkową wartość MAKEFLAGS z Arch"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2307
+#: usr/share/archlinux-tweak-tool/performance.py:2228
 msgid "MAKEFLAGS restored from backup"
 msgstr "Przywrócono MAKEFLAGS z kopii zapasowej"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2309
+#: usr/share/archlinux-tweak-tool/performance.py:2230
 #, python-brace-format
 msgid ""
 "<b>What changed</b>\n"
@@ -6564,11 +6562,11 @@ msgstr ""
 "<b>Jak ponownie włączyć budowanie równoległe</b>\n"
 "Kliknij <b>Optymalizuj pod N rdzeni</b> na tej stronie w dowolnej chwili."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2326
+#: usr/share/archlinux-tweak-tool/performance.py:2247
 msgid "Restore failed — see ATT log"
 msgstr "Przywracanie nie powiodło się: zobacz log ATT"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2334
+#: usr/share/archlinux-tweak-tool/performance.py:2255
 #, python-brace-format
 msgid "Opening {makepkg_conf} in terminal"
 msgstr "Otwieranie {makepkg_conf} w terminalu"
@@ -6668,109 +6666,117 @@ msgid "<b>Swap Management</b>"
 msgstr "<b>Zarządzanie swapem</b>"
 
 #: usr/share/archlinux-tweak-tool/performance_gui.py:254
-msgid "Create"
-msgstr "Utwórz"
+msgid "Create / resize"
+msgstr "Utwórz / zmień rozmiar"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:271
+#: usr/share/archlinux-tweak-tool/performance_gui.py:256
+msgid ""
+"Resizes the swap file in use (also the one the installer made), on ext4, xfs "
+"and btrfs, encrypted or not"
+msgstr ""
+"Zmienia rozmiar używanego pliku wymiany (także utworzonego przez instalator) "
+"na ext4, xfs i btrfs, szyfrowanych lub nie"
+
+#: usr/share/archlinux-tweak-tool/performance_gui.py:274
 msgid "zram : …"
 msgstr "zram: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:277
+#: usr/share/archlinux-tweak-tool/performance_gui.py:280
 #: usr/share/archlinux-tweak-tool/system_gui.py:393
 msgid "Enable"
 msgstr "Włącz"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:279
-#: usr/share/archlinux-tweak-tool/performance_gui.py:314
+#: usr/share/archlinux-tweak-tool/performance_gui.py:282
+#: usr/share/archlinux-tweak-tool/performance_gui.py:317
 #: usr/share/archlinux-tweak-tool/system_gui.py:397
 msgid "Disable"
 msgstr "Wyłącz"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:301
+#: usr/share/archlinux-tweak-tool/performance_gui.py:304
 msgid "<b>SSD/NVMe TRIM</b>"
 msgstr "<b>TRIM dla SSD/NVMe</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:308
+#: usr/share/archlinux-tweak-tool/performance_gui.py:311
 msgid "fstrim.timer : …"
 msgstr "fstrim.timer: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:312
+#: usr/share/archlinux-tweak-tool/performance_gui.py:315
 msgid "Enable fstrim.timer"
 msgstr "Włącz fstrim.timer"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:333
+#: usr/share/archlinux-tweak-tool/performance_gui.py:336
 msgid "<b>IRQ Balancing</b>"
 msgstr "<b>Równoważenie IRQ</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:343
+#: usr/share/archlinux-tweak-tool/performance_gui.py:346
 msgid "Remove irqbalance"
 msgstr "Usuń irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:358
+#: usr/share/archlinux-tweak-tool/performance_gui.py:361
 msgid "irqbalance service : …"
 msgstr "usługa irqbalance: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:362
+#: usr/share/archlinux-tweak-tool/performance_gui.py:365
 msgid "Enable irqbalance"
 msgstr "Włącz irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:364
+#: usr/share/archlinux-tweak-tool/performance_gui.py:367
 msgid "Disable irqbalance"
 msgstr "Wyłącz irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:386
+#: usr/share/archlinux-tweak-tool/performance_gui.py:389
 msgid "<b>Ananicy</b>"
 msgstr "<b>Ananicy</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:411
+#: usr/share/archlinux-tweak-tool/performance_gui.py:414
 msgid "ananicy-cpp service : …"
 msgstr "usługa ananicy-cpp: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:415
+#: usr/share/archlinux-tweak-tool/performance_gui.py:418
 msgid "Enable ananicy-cpp"
 msgstr "Włącz ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:417
+#: usr/share/archlinux-tweak-tool/performance_gui.py:420
 msgid "Disable ananicy-cpp"
 msgstr "Wyłącz ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:439
+#: usr/share/archlinux-tweak-tool/performance_gui.py:442
 msgid "<b>GameMode</b>"
 msgstr "<b>GameMode</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:464
+#: usr/share/archlinux-tweak-tool/performance_gui.py:467
 msgid "gamemode service : …"
 msgstr "usługa gamemode: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:468
+#: usr/share/archlinux-tweak-tool/performance_gui.py:471
 msgid "Enable gamemode"
 msgstr "Włącz gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:470
+#: usr/share/archlinux-tweak-tool/performance_gui.py:473
 msgid "Disable gamemode"
 msgstr "Wyłącz gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:492
+#: usr/share/archlinux-tweak-tool/performance_gui.py:495
 msgid "<b>Preload</b>"
 msgstr "<b>Preload</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:517
+#: usr/share/archlinux-tweak-tool/performance_gui.py:520
 msgid "preload service : …"
 msgstr "usługa preload: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:521
+#: usr/share/archlinux-tweak-tool/performance_gui.py:524
 msgid "Enable preload"
 msgstr "Włącz preload"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:523
+#: usr/share/archlinux-tweak-tool/performance_gui.py:526
 msgid "Disable preload"
 msgstr "Wyłącz preload"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:545
+#: usr/share/archlinux-tweak-tool/performance_gui.py:548
 msgid "<b>Build Settings (makepkg.conf)</b>"
 msgstr "<b>Ustawienia budowania (makepkg.conf)</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:553
+#: usr/share/archlinux-tweak-tool/performance_gui.py:556
 msgid ""
 "Set <b>MAKEFLAGS</b> in <tt>/etc/makepkg.conf</tt> — all cores for max build "
 "speed, or keep 2 free to stay responsive while building.\n"
@@ -6783,44 +6789,44 @@ msgstr ""
 "ATT zapisuje <tt>/etc/makepkg.conf-bak</tt> przy starcie: Przycisk Przywróć "
 "go odtwarza."
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:563
+#: usr/share/archlinux-tweak-tool/performance_gui.py:566
 msgid "MAKEFLAGS : …"
 msgstr "MAKEFLAGS: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:570
+#: usr/share/archlinux-tweak-tool/performance_gui.py:573
 #, python-brace-format
 msgid "Optimize for all {ncores_detected} cores"
 msgstr "Optymalizuj z użyciem wszystkich {ncores_detected} rdzeni"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:575
+#: usr/share/archlinux-tweak-tool/performance_gui.py:578
 #, python-brace-format
 msgid "Keep 2 cores free (-j{value})"
 msgstr "Zostaw 2 rdzenie wolne (-j{value})"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:577
+#: usr/share/archlinux-tweak-tool/performance_gui.py:580
 msgid "Build with 2 cores reserved so the desktop and mouse stay responsive"
 msgstr ""
 "Buduj, pozostawiając 2 wolne rdzenie, aby pulpit i mysz działały sprawnie"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:580
+#: usr/share/archlinux-tweak-tool/performance_gui.py:583
 msgid "Edit makepkg.conf in terminal"
 msgstr "Edytuj makepkg.conf w terminalu"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:582
+#: usr/share/archlinux-tweak-tool/performance_gui.py:585
 #: usr/share/archlinux-tweak-tool/software_gui.py:531
 #: usr/share/archlinux-tweak-tool/wallpaper_gui.py:116
 msgid "Restore backup"
 msgstr "Przywróć kopię zapasową"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:645
+#: usr/share/archlinux-tweak-tool/performance_gui.py:648
 msgid "Power"
 msgstr "Zasilanie"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:646
+#: usr/share/archlinux-tweak-tool/performance_gui.py:649
 msgid "Responsiveness"
 msgstr "Responsywność"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:647
+#: usr/share/archlinux-tweak-tool/performance_gui.py:650
 msgid "Storage & Memory"
 msgstr "Pamięć masowa i RAM"
 
@@ -10493,7 +10499,7 @@ msgstr "<b>Systemd</b>"
 msgid "Opening Ko-fi in your browser"
 msgstr "Otwieranie Ko-fi w przeglądarce"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:36
+#: usr/share/archlinux-tweak-tool/themer_gui.py:35
 msgid ""
 "Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling "
 "window manager also brings it."
@@ -10501,7 +10507,7 @@ msgstr ""
 "Kiro TWM Tweak Tool nie jest jeszcze zainstalowany. Zainstaluj go tutaj; "
 "każdy kafelkowy menedżer okien Kiro też go instaluje."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:38
+#: usr/share/archlinux-tweak-tool/themer_gui.py:37
 msgid ""
 "<i>It installs from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
@@ -10509,12 +10515,12 @@ msgstr ""
 "<i>Instaluje się z repozytorium Nemesis. Najpierw włącz je na stronie Pacman."
 "</i>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:84
-#: usr/share/archlinux-tweak-tool/themer_gui.py:196
+#: usr/share/archlinux-tweak-tool/themer_gui.py:83
+#: usr/share/archlinux-tweak-tool/themer_gui.py:195
 msgid "Get Premium on Ko-fi"
 msgstr "Kup Premium na Ko-fi"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+#: usr/share/archlinux-tweak-tool/themer_gui.py:142
 msgid ""
 "Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
 "Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
@@ -10526,12 +10532,12 @@ msgstr ""
 "odstęp między oknami, szerokość obramowania, rozdzielczość ekranu i tapeta. "
 "Otwiera się dla menedżera okien, w którym jesteś zalogowany."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:164
-#: usr/share/archlinux-tweak-tool/themer_gui.py:192
+#: usr/share/archlinux-tweak-tool/themer_gui.py:163
+#: usr/share/archlinux-tweak-tool/themer_gui.py:191
 msgid "Click to see it full size"
 msgstr "Kliknij, aby zobaczyć w pełnym rozmiarze"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:181
+#: usr/share/archlinux-tweak-tool/themer_gui.py:180
 msgid ""
 "Everything of the free tool, plus: border colours for every window manager, "
 "polybar in the place of i3bar, and more leftwm themes with the packages they "
@@ -10541,15 +10547,15 @@ msgstr ""
 "menedżera okien, polybar zamiast i3bar i więcej motywów leftwm z potrzebnymi "
 "pakietami. Kiro TWM Tweak Tool Premium wciąż się rozwija; tak wspierasz Kiro."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:188
+#: usr/share/archlinux-tweak-tool/themer_gui.py:187
 msgid "Border colours"
 msgstr "Kolory obramowania"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:188
+#: usr/share/archlinux-tweak-tool/themer_gui.py:187
 msgid "Polybar on i3"
 msgstr "Polybar w i3"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:189
+#: usr/share/archlinux-tweak-tool/themer_gui.py:188
 msgid "More leftwm themes"
 msgstr "Więcej motywów leftwm"
 
@@ -11092,6 +11098,18 @@ msgstr "Graficzne narzędzie do konfigurowania i dostrajania systemu Arch Linux"
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;dostrajanie;narzędzie;"
+
+#, python-brace-format
+#~ msgid "Create or manage a swapfile at /swapfile - {size} <b>present</b>"
+#~ msgstr ""
+#~ "Utwórz lub zarządzaj plikiem wymiany w /swapfile - {size} <b>istnieje</b>"
+
+#, python-brace-format
+#~ msgid "Swapfile ({size}) created at /swapfile"
+#~ msgstr "Utworzono plik wymiany ({size}) w /swapfile"
+
+#~ msgid "Create"
+#~ msgstr "Utwórz"
 
 #~ msgid "<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"
 #~ msgstr ""

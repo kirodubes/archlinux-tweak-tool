@@ -1,5 +1,49 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.15
+
+### What Changed
+
+- **The swap file Calamares made can now be resized** (Erik: decided against a size setting in Calamares; ATT
+  should make the installer's swap file bigger or smaller, whatever the filesystem, encrypted or not).
+  Performance → Storage & Memory: the row shows the swap file actually in use ("Swap file /swap/swapfile - 8 GB
+  present"), and **Create / resize** resizes it in place. Calamares writes `/swap/swapfile` on btrfs (its own `@swap`
+  subvolume, kept out of snapshots) and `/swapfile` elsewhere; ATT only knew `/swapfile`, so btrfs installs were not
+  seen at all.
+- Works on ext4, xfs and btrfs, plain or LUKS-encrypted (the file lives inside the encrypted volume). New sizes 64G
+  and **RAM** (RAM size rounded up, for hibernation).
+- **Fixed:** ATT's own Create put `/swapfile` straight on the btrfs root subvolume `@`, where snapshots include it.
+  A new file now goes to `/swap/swapfile` (subvolume created when missing), and an existing `/swapfile` on btrfs is
+  moved there.
+- **Hibernation keeps working after a resize:** when the kernel line has `resume_offset=`, the new offset is written
+  into the boot files that hold the old one (GRUB `/etc/default/grub` + grub.cfg, Limine `/etc/default/limine` +
+  `limine-update` or `limine.conf`, systemd-boot entries, `/etc/kernel/cmdline` + mkinitcpio) and into the running
+  kernel, so hibernate works without a reboot. Checks free space first; warns when the file is smaller than RAM.
+- Tested on QEMU VMs: ext4 + Limine, xfs + GRUB (BIOS), and a Calamares LUKS2 + btrfs install with `/swap/swapfile`
+  (resize, remove, create, old `/swapfile` on `@` moved); hibernate + resume after a resize on all three, twice in one
+  boot on GRUB and Limine; cold boot with the new offset; the button, terminal and label in ATT itself.
+
+### Technical Details
+
+- New script `data/bin/att-swapfile` (`resize <size|ram>` / `remove`, ATT Script Standard): finds the swap file from
+  `swapon` (type file), else fstab; btrfs via `btrfs filesystem mkswapfile` (truncate + `chattr +C` + dd fallback),
+  others via dd (xfs rejects swap on fallocated extents); keeps the existing fstab line, backup
+  `/etc/fstab.att-swapfile.bak`.
+- Offset: `btrfs inspect-internal map-swapfile -r`, else the first physical extent from `filefrag -v`. The old offset
+  is read from `/sys/power/resume_offset` (only when the boot line sets one): `/proc/cmdline` keeps the boot-time value,
+  so a second resize in one boot would look for a value no boot file holds. Without writing the live value, systemd
+  refused to hibernate ("resume device is missing or is not an active swap device") until the next reboot (seen on
+  the VMs).
+- `performance.py`: `get_swapfile_path()` (from `/proc/swaps`, else fstab), `get_swapfile_label_markup()`,
+  `_run_swapfile_script()` replace the two inline bash scripts. 5 new strings translated in all 13 catalogs.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/data/bin/att-swapfile` (new)
+- `usr/share/archlinux-tweak-tool/performance.py`
+- `usr/share/archlinux-tweak-tool/performance_gui.py`
+- `po/*.po`, `po/archlinux-tweak-tool.pot`, `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`
+
 ## 2026.12.14
 
 ### What Changed

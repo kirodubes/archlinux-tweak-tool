@@ -953,180 +953,101 @@ def get_root_filesystem_type():
     return ""
 
 
-def get_swapfile_size_label():
-    """Return the current swapfile size in GB if /swapfile exists."""
+SWAPFILE_SCRIPT = "/usr/share/archlinux-tweak-tool/data/bin/att-swapfile"
+
+
+def get_swapfile_path():
+    """Return the swap file in use (or listed in fstab), else None."""
     try:
-        if fn.path.isfile("/swapfile"):
-            size_bytes = fn.path.getsize("/swapfile")
-            return format(size_bytes / 1024 / 1024 / 1024, ".0f") + " GB"
+        with open("/proc/swaps", "r", encoding="utf-8") as f:
+            for line in f.readlines()[1:]:
+                parts = line.split()
+                if len(parts) >= 2 and parts[1] == "file":
+                    return parts[0]
+        with open("/etc/fstab", "r", encoding="utf-8") as f:
+            for line in f:
+                parts = line.split()
+                if (
+                    len(parts) >= 3
+                    and parts[2] == "swap"
+                    and parts[0].startswith("/")
+                    and not parts[0].startswith("/dev/")
+                    and fn.path.isfile(parts[0])
+                ):
+                    return parts[0]
     except Exception as error:
         fn.debug_print(error)
     return None
 
 
+def get_swapfile_size_label():
+    """Return (path, size in GB) of the swap file, or None."""
+    swapfile = get_swapfile_path()
+    if not swapfile:
+        return None
+    try:
+        size_bytes = fn.path.getsize(swapfile)
+        return swapfile, format(size_bytes / 1024 / 1024 / 1024, ".0f") + " GB"
+    except Exception as error:
+        fn.debug_print(error)
+    return None
+
+
+def get_swapfile_label_markup():
+    """Return the markup for the swap file row."""
+    found = get_swapfile_size_label()
+    if found:
+        return _("Swap file {path} - {size} <b>present</b> - pick a size to resize it").format(
+            path=GLib.markup_escape_text(found[0]), size=found[1]
+        )
+    return _("Create or resize the swap file")
+
+
 def refresh_swapfile_label(self):
-    """Refresh the swapfile label with current size."""
+    """Refresh the swapfile label with current path and size."""
     if not hasattr(self, "swapfile_label"):
         return
-    size = get_swapfile_size_label()
-    if size:
-        GLib.idle_add(
-            self.swapfile_label.set_markup,
-            _("Create or manage a swapfile at /swapfile - {size} <b>present</b>").format(size=size),
-        )
-    else:
-        GLib.idle_add(
-            self.swapfile_label.set_text,
-            _("Create or manage a swapfile at /swapfile"),
-        )
+    GLib.idle_add(self.swapfile_label.set_markup, get_swapfile_label_markup())
+
+
+def _run_swapfile_script(self, args, started, finished):
+    cmd = ["alacritty", "-e", SWAPFILE_SCRIPT] + args
+    fn.debug_print(f"Terminal cmd: {cmd}")
+    process = fn.subprocess.Popen(cmd, stdout=fn.subprocess.PIPE, stderr=fn.subprocess.PIPE)
+    GLib.idle_add(fn.show_in_app_notification, self, started)
+
+    def _wait_swapfile():
+        process.wait()
+        found = get_swapfile_size_label()
+        fn.log_success(f"Swap file now: {found[0]} {found[1]}" if found else "No swap file")
+        GLib.idle_add(fn.show_in_app_notification, self, finished)
+        GLib.idle_add(refresh_swapfile_label, self)
+
+    fn.threading.Thread(target=_wait_swapfile, daemon=True).start()
 
 
 def create_swapfile(self, _widget):
-    """Create a swapfile with the selected size."""
-    fn.log_subsection("Create Swapfile")
+    """Create the swap file, or resize the one in use (also one made by the installer)."""
+    fn.log_subsection("Create / Resize Swapfile")
     try:
         size = fn.get_combo_text(self.swapfile_size)
-        fn.debug_print(f"Creating swapfile with size: {size}")
-        script = f"""
-trap 'echo; read -p "Press Enter to close..."' EXIT
-
-SWAPFILE=/swapfile
-SIZE="{size}"
-
-FSTYPE=$(findmnt -n -o FSTYPE /)
-
-echo "Creating swapfile at $SWAPFILE with size $SIZE"
-echo "Detected filesystem: $FSTYPE"
-echo
-
-if [ "$FSTYPE" != "ext4" ] && [ "$FSTYPE" != "btrfs" ]; then
-    echo "ERROR: Unsupported filesystem: $FSTYPE"
-    echo "Only ext4 and btrfs are supported."
-    exit 1
-fi
-
-SIZE_UPPER=$(echo "$SIZE" | tr '[:lower:]' '[:upper:]')
-NUM=$(echo "$SIZE_UPPER" | tr -cd '0-9')
-UNIT=$(echo "$SIZE_UPPER" | tr -cd 'A-Z')
-case "$UNIT" in
-    G) MB=$(( NUM * 1024 )) ;;
-    M) MB=$NUM ;;
-    K) MB=$(( NUM / 1024 )) ;;
-    *) MB=$(( NUM / 1024 / 1024 )) ;;
-esac
-
-if swapon --show | grep -q "$SWAPFILE"; then
-    echo "Disabling existing swapfile..."
-    swapoff "$SWAPFILE"
-fi
-
-if [ -f "$SWAPFILE" ]; then
-    echo "Removing existing swapfile..."
-    rm -f "$SWAPFILE"
-fi
-
-if [ "$FSTYPE" = "btrfs" ]; then
-    echo "btrfs: disabling Copy-on-Write before writing..."
-    touch "$SWAPFILE"
-    chattr +C "$SWAPFILE"
-fi
-
-echo "Writing $SIZE swapfile (dd with progress)..."
-dd if=/dev/zero of="$SWAPFILE" bs=1M count="$MB" status=progress
-echo
-
-echo "Setting permissions (chmod 600)..."
-chmod 600 "$SWAPFILE"
-
-echo "Formatting as swap..."
-mkswap "$SWAPFILE"
-
-echo "Activating swapfile..."
-swapon "$SWAPFILE"
-
-if ! grep -q "$SWAPFILE" /etc/fstab; then
-    echo "Adding $SWAPFILE to /etc/fstab..."
-    echo "$SWAPFILE none swap defaults 0 0" >> /etc/fstab
-else
-    echo "$SWAPFILE already in /etc/fstab - skipping"
-fi
-
-echo
-echo "=== Swapfile created successfully ==="
-swapon --show
-echo
-echo "=== Operation Finished ==="
-"""
-        fn.debug_print(f"Terminal cmd: {script}")
-        process = fn.subprocess.Popen(
-            ["alacritty", "-e", "bash", "-c", script],
-            stdout=fn.subprocess.PIPE,
-            stderr=fn.subprocess.PIPE,
+        fn.log_info(f"Swap file size: {size} (path: {get_swapfile_path() or 'new'})")
+        _run_swapfile_script(
+            self,
+            ["resize", size.lower()],
+            _("Creating swapfile..."),
+            _("Swap file set to {size}").format(size=size),
         )
-        GLib.idle_add(fn.show_in_app_notification, self, _("Creating swapfile..."))
-
-        def _wait_create_swapfile():
-            process.wait()
-            fn.invalidate_pkg_cache()
-            fn.log_success(f"Swapfile ({size}) created at /swapfile")
-            GLib.idle_add(fn.show_in_app_notification, self, _("Swapfile ({size}) created at /swapfile").format(size=size))
-            GLib.idle_add(refresh_swapfile_label, self)
-
-        fn.threading.Thread(target=_wait_create_swapfile, daemon=True).start()
     except Exception as error:
         fn.log_error(f"Failed to create swapfile: {error}")
 
 
 def remove_swapfile(self, _widget):
-    """Remove the swapfile."""
+    """Remove the swap file in use."""
     fn.log_subsection("Remove Swapfile")
     try:
-        fn.debug_print("Removing swapfile at /swapfile")
-        script = """
-trap 'echo; read -p "Press Enter to close..."' EXIT
-
-SWAPFILE=/swapfile
-
-echo "Removing swapfile at $SWAPFILE"
-echo
-
-if [ ! -f "$SWAPFILE" ]; then
-    echo "No swapfile found at $SWAPFILE - nothing to do"
-else
-    if swapon --show | grep -q "$SWAPFILE"; then
-        echo "Disabling swapfile..."
-        swapoff "$SWAPFILE"
-    fi
-
-    echo "Removing $SWAPFILE from /etc/fstab..."
-    sed -i "\\|$SWAPFILE|d" /etc/fstab
-
-    echo "Deleting swapfile..."
-    rm -f "$SWAPFILE"
-
-    echo "=== Swapfile removed successfully ==="
-fi
-
-swapon --show
-echo
-echo "=== Operation Finished ==="
-"""
-        fn.debug_print(f"Terminal cmd: {script}")
-        process = fn.subprocess.Popen(
-            ["alacritty", "-e", "bash", "-c", script],
-            stdout=fn.subprocess.PIPE,
-            stderr=fn.subprocess.PIPE,
-        )
-        GLib.idle_add(fn.show_in_app_notification, self, _("Removing swapfile..."))
-
-        def _wait_remove_swapfile():
-            process.wait()
-            fn.invalidate_pkg_cache()
-            fn.log_success("Swapfile removed")
-            GLib.idle_add(fn.show_in_app_notification, self, _("Swapfile removed"))
-            GLib.idle_add(refresh_swapfile_label, self)
-
-        fn.threading.Thread(target=_wait_remove_swapfile, daemon=True).start()
+        fn.log_info(f"Removing swap file: {get_swapfile_path()}")
+        _run_swapfile_script(self, ["remove"], _("Removing swapfile..."), _("Swapfile removed"))
     except Exception as error:
         fn.log_error(f"Failed to remove swapfile: {error}")
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:59+0100\n"
+"POT-Creation-Date: 2026-12-15 16:26+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -210,10 +210,10 @@ msgstr "启动/安装"
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:119
 #: usr/share/archlinux-tweak-tool/office_gui.py:34
 #: usr/share/archlinux-tweak-tool/packages_gui.py:253
-#: usr/share/archlinux-tweak-tool/performance_gui.py:256
-#: usr/share/archlinux-tweak-tool/performance_gui.py:396
-#: usr/share/archlinux-tweak-tool/performance_gui.py:449
-#: usr/share/archlinux-tweak-tool/performance_gui.py:502
+#: usr/share/archlinux-tweak-tool/performance_gui.py:259
+#: usr/share/archlinux-tweak-tool/performance_gui.py:399
+#: usr/share/archlinux-tweak-tool/performance_gui.py:452
+#: usr/share/archlinux-tweak-tool/performance_gui.py:505
 #: usr/share/archlinux-tweak-tool/privacy.py:102
 #: usr/share/archlinux-tweak-tool/services_gui.py:408
 #: usr/share/archlinux-tweak-tool/software_gui.py:43
@@ -281,9 +281,9 @@ msgstr "安装高对比度 &amp; 大字体 GTK 主题（gnome-themes-extra）"
 #: usr/share/archlinux-tweak-tool/ai_gui.py:316
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
-#: usr/share/archlinux-tweak-tool/performance_gui.py:394
-#: usr/share/archlinux-tweak-tool/performance_gui.py:447
-#: usr/share/archlinux-tweak-tool/performance_gui.py:500
+#: usr/share/archlinux-tweak-tool/performance_gui.py:397
+#: usr/share/archlinux-tweak-tool/performance_gui.py:450
+#: usr/share/archlinux-tweak-tool/performance_gui.py:503
 #: usr/share/archlinux-tweak-tool/services_gui.py:406
 #: usr/share/archlinux-tweak-tool/software_gui.py:222
 #: usr/share/archlinux-tweak-tool/software_gui.py:243
@@ -868,7 +868,7 @@ msgstr "设置 Kiro X11 平铺窗口管理器的屏幕、壁纸和外观"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
 #: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:121
+#: usr/share/archlinux-tweak-tool/themer_gui.py:120
 msgid "Themer"
 msgstr "Themer"
 
@@ -891,7 +891,7 @@ msgstr "不再显示此提示"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
-#: usr/share/archlinux-tweak-tool/themer_gui.py:94
+#: usr/share/archlinux-tweak-tool/themer_gui.py:93
 msgid "Close"
 msgstr "关闭"
 
@@ -1261,8 +1261,8 @@ msgstr "清理定时器（清除 snap-pac 快照对）：{state}"
 #: usr/share/archlinux-tweak-tool/performance.py:52
 #: usr/share/archlinux-tweak-tool/performance.py:727
 #: usr/share/archlinux-tweak-tool/performance.py:768
-#: usr/share/archlinux-tweak-tool/performance.py:1644
-#: usr/share/archlinux-tweak-tool/performance.py:1658
+#: usr/share/archlinux-tweak-tool/performance.py:1565
+#: usr/share/archlinux-tweak-tool/performance.py:1579
 msgid "disabled"
 msgstr "已禁用"
 
@@ -1293,7 +1293,7 @@ msgstr "快照尚未设置"
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:51
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:85
 #: usr/share/archlinux-tweak-tool/themer_gui.py:31
-#: usr/share/archlinux-tweak-tool/themer_gui.py:90
+#: usr/share/archlinux-tweak-tool/themer_gui.py:89
 #, python-brace-format
 msgid "Install {name}"
 msgstr "安装 {name}"
@@ -1477,8 +1477,8 @@ msgstr "安装生成器"
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
 #: usr/share/archlinux-tweak-tool/themer_gui.py:30
-#: usr/share/archlinux-tweak-tool/themer_gui.py:90
-#: usr/share/archlinux-tweak-tool/themer_gui.py:148
+#: usr/share/archlinux-tweak-tool/themer_gui.py:89
+#: usr/share/archlinux-tweak-tool/themer_gui.py:147
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "启动 {name}"
@@ -2365,7 +2365,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/performance.py:46
 #: usr/share/archlinux-tweak-tool/performance.py:727
 #: usr/share/archlinux-tweak-tool/performance.py:766
-#: usr/share/archlinux-tweak-tool/performance.py:1655
+#: usr/share/archlinux-tweak-tool/performance.py:1576
 msgid "<b>enabled</b>"
 msgstr "<b>已启用</b>"
 
@@ -3226,7 +3226,7 @@ msgid "Add apps"
 msgstr "添加应用"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:86
-#: usr/share/archlinux-tweak-tool/performance_gui.py:644
+#: usr/share/archlinux-tweak-tool/performance_gui.py:647
 msgid "Build"
 msgstr "构建"
 
@@ -5714,13 +5714,13 @@ msgid "Tuned service : {tuned}   Tuned-PPD service : {tuned_ppd}"
 msgstr "Tuned 服务：{tuned}   Tuned-PPD 服务：{tuned_ppd}"
 
 #: usr/share/archlinux-tweak-tool/performance.py:69
-#: usr/share/archlinux-tweak-tool/performance_gui.py:686
+#: usr/share/archlinux-tweak-tool/performance_gui.py:689
 #, python-brace-format
 msgid "tuned service : {status}"
 msgstr "tuned 服务：{status}"
 
 #: usr/share/archlinux-tweak-tool/performance.py:74
-#: usr/share/archlinux-tweak-tool/performance_gui.py:689
+#: usr/share/archlinux-tweak-tool/performance_gui.py:692
 #, python-brace-format
 msgid "tuned-ppd service : {status}"
 msgstr "tuned-ppd 服务：{status}"
@@ -5911,8 +5911,8 @@ msgstr "irqbalance 软件包<b>已安装</b>"
 
 #: usr/share/archlinux-tweak-tool/performance.py:811
 #: usr/share/archlinux-tweak-tool/performance_gui.py:22
-#: usr/share/archlinux-tweak-tool/performance_gui.py:340
-#: usr/share/archlinux-tweak-tool/performance_gui.py:341
+#: usr/share/archlinux-tweak-tool/performance_gui.py:343
+#: usr/share/archlinux-tweak-tool/performance_gui.py:344
 msgid "Install irqbalance"
 msgstr "安装 irqbalance"
 
@@ -5933,92 +5933,90 @@ msgstr "正在禁用 zram..."
 msgid "zram disabled"
 msgstr "zram 已禁用"
 
-#: usr/share/archlinux-tweak-tool/performance.py:975
-#: usr/share/archlinux-tweak-tool/performance_gui.py:711
+#: usr/share/archlinux-tweak-tool/performance.py:1000
 #, python-brace-format
-msgid "Create or manage a swapfile at /swapfile - {size} <b>present</b>"
-msgstr "在 /swapfile 创建或管理交换文件 - {size} <b>已存在</b>"
+msgid "Swap file {path} - {size} <b>present</b> - pick a size to resize it"
+msgstr "交换文件 {path} - {size} <b>已存在</b> - 选择大小以调整"
 
-#: usr/share/archlinux-tweak-tool/performance.py:980
+#: usr/share/archlinux-tweak-tool/performance.py:1003
 #: usr/share/archlinux-tweak-tool/performance_gui.py:248
-#: usr/share/archlinux-tweak-tool/performance_gui.py:714
-msgid "Create or manage a swapfile at /swapfile"
-msgstr "在 /swapfile 创建或管理交换文件"
+msgid "Create or resize the swap file"
+msgstr "创建交换文件或调整其大小"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1066
+#: usr/share/archlinux-tweak-tool/performance.py:1038
 msgid "Creating swapfile..."
 msgstr "正在创建交换文件..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1072
+#: usr/share/archlinux-tweak-tool/performance.py:1039
 #, python-brace-format
-msgid "Swapfile ({size}) created at /swapfile"
-msgstr "交换文件（{size}）已创建于 /swapfile"
+msgid "Swap file set to {size}"
+msgstr "交换文件已设为 {size}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1120
+#: usr/share/archlinux-tweak-tool/performance.py:1050
 msgid "Removing swapfile..."
 msgstr "正在移除交换文件..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1126
+#: usr/share/archlinux-tweak-tool/performance.py:1050
 msgid "Swapfile removed"
 msgstr "交换文件已移除"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1150
+#: usr/share/archlinux-tweak-tool/performance.py:1071
 msgid "Enabling fstrim.timer..."
 msgstr "正在启用 fstrim.timer..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1156
+#: usr/share/archlinux-tweak-tool/performance.py:1077
 msgid "fstrim.timer enabled"
 msgstr "fstrim.timer 已启用"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1180
+#: usr/share/archlinux-tweak-tool/performance.py:1101
 msgid "Disabling fstrim.timer..."
 msgstr "正在禁用 fstrim.timer..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1186
+#: usr/share/archlinux-tweak-tool/performance.py:1107
 msgid "fstrim.timer disabled"
 msgstr "fstrim.timer 已禁用"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1198
+#: usr/share/archlinux-tweak-tool/performance.py:1119
 msgid "irqbalance is already installed"
 msgstr "irqbalance 已安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1238
+#: usr/share/archlinux-tweak-tool/performance.py:1159
 msgid "irqbalance has been installed"
 msgstr "irqbalance 已安装完成"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1241
+#: usr/share/archlinux-tweak-tool/performance.py:1162
 msgid "irqbalance installation failed or was cancelled"
 msgstr "irqbalance 安装失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1255
+#: usr/share/archlinux-tweak-tool/performance.py:1176
 msgid "irqbalance is not installed"
 msgstr "irqbalance 未安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1291
+#: usr/share/archlinux-tweak-tool/performance.py:1212
 msgid "irqbalance has been removed"
 msgstr "irqbalance 已移除"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1294
+#: usr/share/archlinux-tweak-tool/performance.py:1215
 msgid "irqbalance removal failed or was cancelled"
 msgstr "irqbalance 移除失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1320
+#: usr/share/archlinux-tweak-tool/performance.py:1241
 msgid "Enabling irqbalance..."
 msgstr "正在启用 irqbalance..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1328
+#: usr/share/archlinux-tweak-tool/performance.py:1249
 msgid "irqbalance has been enabled and started"
 msgstr "irqbalance 已启用并启动"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1352
+#: usr/share/archlinux-tweak-tool/performance.py:1273
 msgid "Disabling irqbalance..."
 msgstr "正在禁用 irqbalance..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1360
+#: usr/share/archlinux-tweak-tool/performance.py:1281
 msgid "irqbalance has been disabled and stopped"
 msgstr "irqbalance 已禁用并停止"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1377
+#: usr/share/archlinux-tweak-tool/performance.py:1298
 #, python-brace-format
 msgid ""
 "Auto nice daemon for CPU and I/O scheduling\n"
@@ -6027,28 +6025,28 @@ msgstr ""
 "用于 CPU 和 I/O 调度的自动 nice 守护进程\n"
 "ananicy-cpp 服务：{status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1402
+#: usr/share/archlinux-tweak-tool/performance.py:1323
 #: usr/share/archlinux-tweak-tool/performance_gui.py:27
 msgid "ananicy-cpp and cachyos-ananicy-rules-git are <b>installed</b>"
 msgstr "ananicy-cpp 和 cachyos-ananicy-rules-git <b>已安装</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1407
+#: usr/share/archlinux-tweak-tool/performance.py:1328
 #: usr/share/archlinux-tweak-tool/performance_gui.py:30
 msgid ""
 "ananicy-cpp is <b>installed</b> (cachyos-ananicy-rules-git not installed)"
 msgstr "ananicy-cpp <b>已安装</b>（cachyos-ananicy-rules-git 未安装）"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1412
+#: usr/share/archlinux-tweak-tool/performance.py:1333
 #: usr/share/archlinux-tweak-tool/performance_gui.py:33
-#: usr/share/archlinux-tweak-tool/performance_gui.py:393
+#: usr/share/archlinux-tweak-tool/performance_gui.py:396
 msgid "Install ananicy-cpp and cachyos-ananicy-rules-git"
 msgstr "安装 ananicy-cpp 和 cachyos-ananicy-rules-git"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1428
+#: usr/share/archlinux-tweak-tool/performance.py:1349
 msgid "ananicy-cpp is already installed"
 msgstr "ananicy-cpp 已安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1435
+#: usr/share/archlinux-tweak-tool/performance.py:1356
 msgid ""
 "Enable Chaotic AUR or Nemesis repo first — cachyos-ananicy-rules-git is not "
 "in standard repos"
@@ -6056,43 +6054,43 @@ msgstr ""
 "请先启用 Chaotic AUR 或 Nemesis 软件源：cachyos-ananicy-rules-git 不在标准软"
 "件源中"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1476
+#: usr/share/archlinux-tweak-tool/performance.py:1397
 msgid "ananicy-cpp has been installed"
 msgstr "ananicy-cpp 已安装完成"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1482
+#: usr/share/archlinux-tweak-tool/performance.py:1403
 msgid "ananicy-cpp installation failed or was cancelled"
 msgstr "ananicy-cpp 安装失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1494
+#: usr/share/archlinux-tweak-tool/performance.py:1415
 msgid "ananicy-cpp is not installed"
 msgstr "ananicy-cpp 未安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1530
+#: usr/share/archlinux-tweak-tool/performance.py:1451
 msgid "ananicy-cpp has been removed"
 msgstr "ananicy-cpp 已移除"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1533
+#: usr/share/archlinux-tweak-tool/performance.py:1454
 msgid "ananicy-cpp removal failed or was cancelled"
 msgstr "ananicy-cpp 移除失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1559
+#: usr/share/archlinux-tweak-tool/performance.py:1480
 msgid "Enabling ananicy-cpp..."
 msgstr "正在启用 ananicy-cpp..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1567
+#: usr/share/archlinux-tweak-tool/performance.py:1488
 msgid "ananicy-cpp has been enabled and started"
 msgstr "ananicy-cpp 已启用并启动"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1591
+#: usr/share/archlinux-tweak-tool/performance.py:1512
 msgid "Disabling ananicy-cpp..."
 msgstr "正在禁用 ananicy-cpp..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1599
+#: usr/share/archlinux-tweak-tool/performance.py:1520
 msgid "ananicy-cpp has been disabled and stopped"
 msgstr "ananicy-cpp 已禁用并停止"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1664
+#: usr/share/archlinux-tweak-tool/performance.py:1585
 #, python-brace-format
 msgid ""
 "Optimize system performance for gaming\n"
@@ -6101,50 +6099,50 @@ msgstr ""
 "为游戏优化系统性能\n"
 "gamemoded 服务：{status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1686
+#: usr/share/archlinux-tweak-tool/performance.py:1607
 #: usr/share/archlinux-tweak-tool/performance_gui.py:38
 msgid "gamemode package is <b>installed</b>"
 msgstr "gamemode 软件包<b>已安装</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1691
+#: usr/share/archlinux-tweak-tool/performance.py:1612
 #: usr/share/archlinux-tweak-tool/performance_gui.py:40
-#: usr/share/archlinux-tweak-tool/performance_gui.py:446
+#: usr/share/archlinux-tweak-tool/performance_gui.py:449
 msgid "Install gamemode"
 msgstr "安装 gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1707
+#: usr/share/archlinux-tweak-tool/performance.py:1628
 msgid "gamemode is already installed"
 msgstr "gamemode 已安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1756
+#: usr/share/archlinux-tweak-tool/performance.py:1677
 msgid "gamemode has been installed"
 msgstr "gamemode 已安装完成"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1759
+#: usr/share/archlinux-tweak-tool/performance.py:1680
 msgid "gamemode installation failed or was cancelled"
 msgstr "gamemode 安装失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1773
+#: usr/share/archlinux-tweak-tool/performance.py:1694
 msgid "gamemode is not installed"
 msgstr "gamemode 未安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1818
+#: usr/share/archlinux-tweak-tool/performance.py:1739
 msgid "gamemode has been removed"
 msgstr "gamemode 已移除"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1821
+#: usr/share/archlinux-tweak-tool/performance.py:1742
 msgid "gamemode removal failed or was cancelled"
 msgstr "gamemode 移除失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1854
+#: usr/share/archlinux-tweak-tool/performance.py:1775
 msgid "Enabling gamemoded..."
 msgstr "正在启用 gamemoded..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1862
+#: usr/share/archlinux-tweak-tool/performance.py:1783
 msgid "gamemode has been enabled and started"
 msgstr "gamemode 已启用并启动"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1879
+#: usr/share/archlinux-tweak-tool/performance.py:1800
 #, python-brace-format
 msgid ""
 "Adaptive readahead daemon — preloads frequently used binaries into RAM\n"
@@ -6153,71 +6151,71 @@ msgstr ""
 "自适应预读守护进程：将常用的二进制文件预加载到内存中\n"
 "preload 服务：{status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1899
+#: usr/share/archlinux-tweak-tool/performance.py:1820
 #: usr/share/archlinux-tweak-tool/performance_gui.py:45
 msgid "preload package is <b>installed</b>"
 msgstr "preload 软件包<b>已安装</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1902
+#: usr/share/archlinux-tweak-tool/performance.py:1823
 #: usr/share/archlinux-tweak-tool/performance_gui.py:47
-#: usr/share/archlinux-tweak-tool/performance_gui.py:499
+#: usr/share/archlinux-tweak-tool/performance_gui.py:502
 msgid "Install preload"
 msgstr "安装 preload"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1917
+#: usr/share/archlinux-tweak-tool/performance.py:1838
 msgid "preload is already installed"
 msgstr "preload 已安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1924
+#: usr/share/archlinux-tweak-tool/performance.py:1845
 msgid ""
 "Enable Chaotic AUR or Nemesis repo first — preload is not in standard repos"
 msgstr "请先启用 Chaotic AUR 或 Nemesis 软件源：preload 不在标准软件源中"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1963
+#: usr/share/archlinux-tweak-tool/performance.py:1884
 msgid "preload has been installed"
 msgstr "preload 已安装完成"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1966
+#: usr/share/archlinux-tweak-tool/performance.py:1887
 msgid "preload installation failed or was cancelled"
 msgstr "preload 安装失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1980
+#: usr/share/archlinux-tweak-tool/performance.py:1901
 msgid "preload is not installed"
 msgstr "preload 未安装"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2014
+#: usr/share/archlinux-tweak-tool/performance.py:1935
 msgid "preload has been removed"
 msgstr "preload 已移除"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2017
+#: usr/share/archlinux-tweak-tool/performance.py:1938
 msgid "preload removal failed or was cancelled"
 msgstr "preload 移除失败或已取消"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2042
+#: usr/share/archlinux-tweak-tool/performance.py:1963
 msgid "Enabling preload..."
 msgstr "正在启用 preload..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2049
+#: usr/share/archlinux-tweak-tool/performance.py:1970
 msgid "preload has been enabled and started"
 msgstr "preload 已启用并启动"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2072
+#: usr/share/archlinux-tweak-tool/performance.py:1993
 msgid "Disabling preload..."
 msgstr "正在禁用 preload..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2079
+#: usr/share/archlinux-tweak-tool/performance.py:2000
 msgid "preload has been disabled and stopped"
 msgstr "preload 已禁用并停止"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2110
+#: usr/share/archlinux-tweak-tool/performance.py:2031
 msgid "Disabling gamemoded..."
 msgstr "正在禁用 gamemoded..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2118
+#: usr/share/archlinux-tweak-tool/performance.py:2039
 msgid "gamemode has been disabled and stopped"
 msgstr "gamemode 已禁用并停止"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2156
+#: usr/share/archlinux-tweak-tool/performance.py:2077
 #, python-brace-format
 msgid ""
 "MAKEFLAGS in /etc/makepkg.conf: <b>{makeflags}</b>   |   Detected CPU cores: "
@@ -6226,24 +6224,24 @@ msgstr ""
 "/etc/makepkg.conf 中的 MAKEFLAGS：<b>{makeflags}</b>   |   检测到的 CPU 核心"
 "数：<b>{cores}</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2168
+#: usr/share/archlinux-tweak-tool/performance.py:2089
 msgid "Restore /etc/makepkg.conf from /etc/makepkg.conf-bak"
 msgstr "从 /etc/makepkg.conf-bak 还原 /etc/makepkg.conf"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2170
+#: usr/share/archlinux-tweak-tool/performance.py:2091
 msgid "No backup file found at /etc/makepkg.conf-bak"
 msgstr "在 /etc/makepkg.conf-bak 未找到备份文件"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2188
+#: usr/share/archlinux-tweak-tool/performance.py:2109
 msgid "Single core detected — parallel builds need ≥2 cores; no change made."
 msgstr "检测到单核：并行构建需要 ≥2 个核心，未做任何更改。"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2230
+#: usr/share/archlinux-tweak-tool/performance.py:2151
 #, python-brace-format
 msgid "MAKEFLAGS=-j{jobs} — {intent}"
 msgstr "MAKEFLAGS=-j{jobs}：{intent}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2234
+#: usr/share/archlinux-tweak-tool/performance.py:2155
 #, python-brace-format
 msgid ""
 "\n"
@@ -6256,12 +6254,12 @@ msgstr ""
 "<tt>-j{jobs}</tt> 为桌面保留 {reserved} 个核心，因此在长时间构建期间，\n"
 "界面和蓝牙鼠标仍能保持响应。\n"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2243
+#: usr/share/archlinux-tweak-tool/performance.py:2164
 #, python-brace-format
 msgid "MAKEFLAGS updated — -j{jobs}"
 msgstr "MAKEFLAGS 已更新：-j{jobs}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2245
+#: usr/share/archlinux-tweak-tool/performance.py:2166
 #, python-brace-format
 msgid ""
 "<b>What changed</b>\n"
@@ -6298,23 +6296,23 @@ msgstr ""
 "备份保存在 <tt>{backup}</tt>。随时点击本页面上的\n"
 "<b>恢复备份</b>即可撤销。"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2274
+#: usr/share/archlinux-tweak-tool/performance.py:2195
 msgid "Tune failed — see ATT log"
 msgstr "调优失败：请查看 ATT 日志"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2286
+#: usr/share/archlinux-tweak-tool/performance.py:2207
 msgid "No backup at /etc/makepkg.conf-bak — nothing to restore."
 msgstr "未找到 /etc/makepkg.conf-bak 备份文件，无需还原。"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2303
+#: usr/share/archlinux-tweak-tool/performance.py:2224
 msgid "MAKEFLAGS restored — back to Arch's single-threaded default"
 msgstr "MAKEFLAGS 已还原：回到 Arch 的单线程默认值"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2307
+#: usr/share/archlinux-tweak-tool/performance.py:2228
 msgid "MAKEFLAGS restored from backup"
 msgstr "MAKEFLAGS 已从备份还原"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2309
+#: usr/share/archlinux-tweak-tool/performance.py:2230
 #, python-brace-format
 msgid ""
 "<b>What changed</b>\n"
@@ -6343,11 +6341,11 @@ msgstr ""
 "<b>如何重新启用并行构建</b>\n"
 "随时点击本页面上的<b>针对 N 个核心优化</b>即可。"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2326
+#: usr/share/archlinux-tweak-tool/performance.py:2247
 msgid "Restore failed — see ATT log"
 msgstr "还原失败：请查看 ATT 日志"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2334
+#: usr/share/archlinux-tweak-tool/performance.py:2255
 #, python-brace-format
 msgid "Opening {makepkg_conf} in terminal"
 msgstr "正在终端中打开 {makepkg_conf}"
@@ -6445,109 +6443,117 @@ msgid "<b>Swap Management</b>"
 msgstr "<b>交换空间管理</b>"
 
 #: usr/share/archlinux-tweak-tool/performance_gui.py:254
-msgid "Create"
-msgstr "创建"
+msgid "Create / resize"
+msgstr "创建 / 调整大小"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:271
+#: usr/share/archlinux-tweak-tool/performance_gui.py:256
+msgid ""
+"Resizes the swap file in use (also the one the installer made), on ext4, xfs "
+"and btrfs, encrypted or not"
+msgstr ""
+"调整正在使用的交换文件(包括安装程序创建的)大小,支持 ext4、xfs 和 btrfs,无论是"
+"否加密"
+
+#: usr/share/archlinux-tweak-tool/performance_gui.py:274
 msgid "zram : …"
 msgstr "zram：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:277
+#: usr/share/archlinux-tweak-tool/performance_gui.py:280
 #: usr/share/archlinux-tweak-tool/system_gui.py:393
 msgid "Enable"
 msgstr "启用"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:279
-#: usr/share/archlinux-tweak-tool/performance_gui.py:314
+#: usr/share/archlinux-tweak-tool/performance_gui.py:282
+#: usr/share/archlinux-tweak-tool/performance_gui.py:317
 #: usr/share/archlinux-tweak-tool/system_gui.py:397
 msgid "Disable"
 msgstr "禁用"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:301
+#: usr/share/archlinux-tweak-tool/performance_gui.py:304
 msgid "<b>SSD/NVMe TRIM</b>"
 msgstr "<b>SSD/NVMe TRIM</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:308
+#: usr/share/archlinux-tweak-tool/performance_gui.py:311
 msgid "fstrim.timer : …"
 msgstr "fstrim.timer：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:312
+#: usr/share/archlinux-tweak-tool/performance_gui.py:315
 msgid "Enable fstrim.timer"
 msgstr "启用 fstrim.timer"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:333
+#: usr/share/archlinux-tweak-tool/performance_gui.py:336
 msgid "<b>IRQ Balancing</b>"
 msgstr "<b>IRQ 均衡</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:343
+#: usr/share/archlinux-tweak-tool/performance_gui.py:346
 msgid "Remove irqbalance"
 msgstr "移除 irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:358
+#: usr/share/archlinux-tweak-tool/performance_gui.py:361
 msgid "irqbalance service : …"
 msgstr "irqbalance 服务：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:362
+#: usr/share/archlinux-tweak-tool/performance_gui.py:365
 msgid "Enable irqbalance"
 msgstr "启用 irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:364
+#: usr/share/archlinux-tweak-tool/performance_gui.py:367
 msgid "Disable irqbalance"
 msgstr "禁用 irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:386
+#: usr/share/archlinux-tweak-tool/performance_gui.py:389
 msgid "<b>Ananicy</b>"
 msgstr "<b>Ananicy</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:411
+#: usr/share/archlinux-tweak-tool/performance_gui.py:414
 msgid "ananicy-cpp service : …"
 msgstr "ananicy-cpp 服务：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:415
+#: usr/share/archlinux-tweak-tool/performance_gui.py:418
 msgid "Enable ananicy-cpp"
 msgstr "启用 ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:417
+#: usr/share/archlinux-tweak-tool/performance_gui.py:420
 msgid "Disable ananicy-cpp"
 msgstr "禁用 ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:439
+#: usr/share/archlinux-tweak-tool/performance_gui.py:442
 msgid "<b>GameMode</b>"
 msgstr "<b>GameMode</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:464
+#: usr/share/archlinux-tweak-tool/performance_gui.py:467
 msgid "gamemode service : …"
 msgstr "gamemode 服务：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:468
+#: usr/share/archlinux-tweak-tool/performance_gui.py:471
 msgid "Enable gamemode"
 msgstr "启用 gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:470
+#: usr/share/archlinux-tweak-tool/performance_gui.py:473
 msgid "Disable gamemode"
 msgstr "禁用 gamemode"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:492
+#: usr/share/archlinux-tweak-tool/performance_gui.py:495
 msgid "<b>Preload</b>"
 msgstr "<b>Preload</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:517
+#: usr/share/archlinux-tweak-tool/performance_gui.py:520
 msgid "preload service : …"
 msgstr "preload 服务：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:521
+#: usr/share/archlinux-tweak-tool/performance_gui.py:524
 msgid "Enable preload"
 msgstr "启用 preload"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:523
+#: usr/share/archlinux-tweak-tool/performance_gui.py:526
 msgid "Disable preload"
 msgstr "禁用 preload"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:545
+#: usr/share/archlinux-tweak-tool/performance_gui.py:548
 msgid "<b>Build Settings (makepkg.conf)</b>"
 msgstr "<b>构建设置 (makepkg.conf)</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:553
+#: usr/share/archlinux-tweak-tool/performance_gui.py:556
 msgid ""
 "Set <b>MAKEFLAGS</b> in <tt>/etc/makepkg.conf</tt> — all cores for max build "
 "speed, or keep 2 free to stay responsive while building.\n"
@@ -6558,43 +6564,43 @@ msgstr ""
 "构建速度，或保留 2 个核心空闲，以便在构建时保持响应。\n"
 "ATT 会在启动时写入 <tt>/etc/makepkg.conf-bak</tt>，点击“恢复备份”即可还原。"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:563
+#: usr/share/archlinux-tweak-tool/performance_gui.py:566
 msgid "MAKEFLAGS : …"
 msgstr "MAKEFLAGS：…"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:570
+#: usr/share/archlinux-tweak-tool/performance_gui.py:573
 #, python-brace-format
 msgid "Optimize for all {ncores_detected} cores"
 msgstr "针对全部 {ncores_detected} 个核心优化"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:575
+#: usr/share/archlinux-tweak-tool/performance_gui.py:578
 #, python-brace-format
 msgid "Keep 2 cores free (-j{value})"
 msgstr "保留 2 个核心空闲（-j{value}）"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:577
+#: usr/share/archlinux-tweak-tool/performance_gui.py:580
 msgid "Build with 2 cores reserved so the desktop and mouse stay responsive"
 msgstr "构建时保留 2 个核心，使桌面和鼠标保持响应"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:580
+#: usr/share/archlinux-tweak-tool/performance_gui.py:583
 msgid "Edit makepkg.conf in terminal"
 msgstr "在终端中编辑 makepkg.conf"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:582
+#: usr/share/archlinux-tweak-tool/performance_gui.py:585
 #: usr/share/archlinux-tweak-tool/software_gui.py:531
 #: usr/share/archlinux-tweak-tool/wallpaper_gui.py:116
 msgid "Restore backup"
 msgstr "恢复备份"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:645
+#: usr/share/archlinux-tweak-tool/performance_gui.py:648
 msgid "Power"
 msgstr "电源"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:646
+#: usr/share/archlinux-tweak-tool/performance_gui.py:649
 msgid "Responsiveness"
 msgstr "响应能力"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:647
+#: usr/share/archlinux-tweak-tool/performance_gui.py:650
 msgid "Storage & Memory"
 msgstr "存储和内存"
 
@@ -10146,7 +10152,7 @@ msgstr "<b>Systemd</b>"
 msgid "Opening Ko-fi in your browser"
 msgstr "正在浏览器中打开 Ko-fi"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:36
+#: usr/share/archlinux-tweak-tool/themer_gui.py:35
 msgid ""
 "Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling "
 "window manager also brings it."
@@ -10154,18 +10160,18 @@ msgstr ""
 "Kiro TWM Tweak Tool 尚未安装。请在这里安装；每个 Kiro 平铺式窗口管理器也会带"
 "上它。"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:38
+#: usr/share/archlinux-tweak-tool/themer_gui.py:37
 msgid ""
 "<i>It installs from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
 msgstr "<i>它从 Nemesis 软件库安装。请先在 Pacman 页面启用该软件库。</i>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:84
-#: usr/share/archlinux-tweak-tool/themer_gui.py:196
+#: usr/share/archlinux-tweak-tool/themer_gui.py:83
+#: usr/share/archlinux-tweak-tool/themer_gui.py:195
 msgid "Get Premium on Ko-fi"
 msgstr "在 Ko-fi 上获取 Premium"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:143
+#: usr/share/archlinux-tweak-tool/themer_gui.py:142
 msgid ""
 "Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
 "Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
@@ -10176,12 +10182,12 @@ msgstr ""
 "b>) 中设置：带有每个主题图片的配色主题、窗口间距、边框宽度、屏幕分辨率和壁"
 "纸。它会在你当前登录的窗口管理器中打开。"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:164
-#: usr/share/archlinux-tweak-tool/themer_gui.py:192
+#: usr/share/archlinux-tweak-tool/themer_gui.py:163
+#: usr/share/archlinux-tweak-tool/themer_gui.py:191
 msgid "Click to see it full size"
 msgstr "点击查看大图"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:181
+#: usr/share/archlinux-tweak-tool/themer_gui.py:180
 msgid ""
 "Everything of the free tool, plus: border colours for every window manager, "
 "polybar in the place of i3bar, and more leftwm themes with the packages they "
@@ -10191,15 +10197,15 @@ msgstr ""
 "i3bar，以及附带所需软件包的更多 leftwm 主题。Kiro TWM Tweak Tool Premium 会不"
 "断扩展；这是你支持 Kiro 的方式。"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:188
+#: usr/share/archlinux-tweak-tool/themer_gui.py:187
 msgid "Border colours"
 msgstr "边框颜色"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:188
+#: usr/share/archlinux-tweak-tool/themer_gui.py:187
 msgid "Polybar on i3"
 msgstr "i3 上的 Polybar"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:189
+#: usr/share/archlinux-tweak-tool/themer_gui.py:188
 msgid "More leftwm themes"
 msgstr "更多 leftwm 主题"
 
@@ -10722,6 +10728,17 @@ msgstr "用于配置和调整 Arch Linux 系统的图形化工具"
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;调整;工具;"
+
+#, python-brace-format
+#~ msgid "Create or manage a swapfile at /swapfile - {size} <b>present</b>"
+#~ msgstr "在 /swapfile 创建或管理交换文件 - {size} <b>已存在</b>"
+
+#, python-brace-format
+#~ msgid "Swapfile ({size}) created at /swapfile"
+#~ msgstr "交换文件（{size}）已创建于 /swapfile"
+
+#~ msgid "Create"
+#~ msgstr "创建"
 
 #~ msgid "<b>Kiro TWM Tweak Tool</b> is not installed yet. Install it now?"
 #~ msgstr "<b>Kiro TWM Tweak Tool</b> 尚未安装。现在安装吗？"

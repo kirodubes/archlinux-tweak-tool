@@ -245,13 +245,16 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
 
     hbox_swapfile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     self.swapfile_label = Gtk.Label(xalign=0)
-    self.swapfile_label.set_text(_("Create or manage a swapfile at /swapfile"))
+    self.swapfile_label.set_text(_("Create or resize the swap file"))
     self.swapfile_label.set_margin_start(10)
     self.swapfile_label.set_margin_end(10)
     self.swapfile_label.set_hexpand(True)
-    self.swapfile_size = Gtk.DropDown.new_from_strings(["1G", "2G", "4G", "8G", "16G", "32G"])
+    self.swapfile_size = Gtk.DropDown.new_from_strings(["1G", "2G", "4G", "8G", "16G", "32G", "64G", "RAM"])
     self.swapfile_size.set_selected(1)
-    btn_create_swapfile = Gtk.Button(label=_("Create"))
+    btn_create_swapfile = Gtk.Button(label=_("Create / resize"))
+    btn_create_swapfile.set_tooltip_text(
+        _("Resizes the swap file in use (also the one the installer made), on ext4, xfs and btrfs, encrypted or not")
+    )
     btn_create_swapfile.connect("clicked", functools.partial(performance.create_swapfile, self))
     btn_remove_swapfile = Gtk.Button(label=_("Remove"))
     btn_remove_swapfile.connect("clicked", functools.partial(performance.remove_swapfile, self))
@@ -705,13 +708,7 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
         if subtab_loaded["storage"]:
             return
         subtab_loaded["storage"] = True
-        _swapfile_size = performance.get_swapfile_size_label()
-        if _swapfile_size:
-            self.swapfile_label.set_markup(
-                _("Create or manage a swapfile at /swapfile - {size} <b>present</b>").format(size=_swapfile_size)
-            )
-        else:
-            self.swapfile_label.set_text(_("Create or manage a swapfile at /swapfile"))
+        self.swapfile_label.set_markup(performance.get_swapfile_label_markup())
         self.zram_status_label.set_markup(performance.get_zram_status_markup())
         self.fstrim_status_label.set_markup(performance.get_fstrim_status_markup())
 
