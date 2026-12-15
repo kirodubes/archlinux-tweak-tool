@@ -14,6 +14,11 @@
   (`if get_root_filesystem_type() != "btrfs"`) still hid it, so the resize couldn't be used from the GUI on btrfs.
   Found by the KiroTux awesome VM test (GRUB/BIOS + btrfs + swap file): with the row shown, resize 8G → 4G → 12G,
   `resume_offset` rewritten everywhere and hibernate + resume all passed. The row now shows on every filesystem.
+- **Fixed: after a resize, hibernate was refused until a reboot** on a swap-file system without `resume_offset=` on
+  the boot line (UEFI, systemd finds the swap file through its EFI variable). Once the system had resumed from
+  hibernation, the running kernel kept the old file's offset in `/sys/power/resume_offset`, and the next hibernate
+  failed with "Specified resume device is missing" (CanHibernate `na`). `att-swapfile` now points the running kernel
+  at the new file in that case too. Found on the KiroTux awesome UEFI VM (Limine + btrfs + LUKS2, systemd-boot + ext4).
 - Works on ext4, xfs and btrfs, plain or LUKS-encrypted (the file lives inside the encrypted volume). New sizes 64G
   and **RAM** (RAM size rounded up, for hibernation).
 - **Fixed:** ATT's own Create put `/swapfile` straight on the btrfs root subvolume `@`, where snapshots include it.

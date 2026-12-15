@@ -271,7 +271,18 @@ do_resize() {
             success "Running kernel now uses resume_offset=$new_offset (hibernation works without a reboot)"
         fi
     else
-        info "No resume_offset= on the kernel line - nothing to update"
+        info "No resume_offset= on the kernel line - no boot file to update"
+        # After a resume through systemd's EFI variable the running kernel still holds the old file's offset,
+        # and hibernation is refused until a reboot ("resume device is missing"); point it at the new file.
+        local live_offset
+        live_offset=$(cat /sys/power/resume_offset 2>/dev/null || true)
+        if [[ -n "$live_offset" && "$live_offset" != "0" ]]; then
+            new_offset=$(swapfile_offset "$file")
+            if [[ -n "$new_offset" && "$new_offset" != "$live_offset" ]]; then
+                echo "$new_offset" > /sys/power/resume_offset
+                success "Running kernel now uses resume_offset=$new_offset (hibernation works without a reboot)"
+            fi
+        fi
         if [[ -d /sys/firmware/efi ]]; then
             info "(systemd finds a swap file for hibernation by itself on UEFI)"
         fi
