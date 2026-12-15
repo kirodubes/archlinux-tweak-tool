@@ -10,6 +10,10 @@
   present"), and **Create / resize** resizes it in place. Calamares writes `/swap/swapfile` on btrfs (its own `@swap`
   subvolume, kept out of snapshots) and `/swapfile` elsewhere; ATT only knew `/swapfile`, so btrfs installs were not
   seen at all.
+- **Fixed: on btrfs the swap file row didn't show at all** (26.12-30). An old guard from May in `performance_gui.py`
+  (`if get_root_filesystem_type() != "btrfs"`) still hid it, so the resize couldn't be used from the GUI on btrfs.
+  Found by the KiroTux awesome VM test (GRUB/BIOS + btrfs + swap file): with the row shown, resize 8G → 4G → 12G,
+  `resume_offset` rewritten everywhere and hibernate + resume all passed. The row now shows on every filesystem.
 - Works on ext4, xfs and btrfs, plain or LUKS-encrypted (the file lives inside the encrypted volume). New sizes 64G
   and **RAM** (RAM size rounded up, for hibernation).
 - **Fixed:** ATT's own Create put `/swapfile` straight on the btrfs root subvolume `@`, where snapshots include it.

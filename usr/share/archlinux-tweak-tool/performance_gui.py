@@ -636,8 +636,8 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
 
     # ── Storage & Memory sub-tab (Swap + zram + TRIM) ──────────────────────
     vboxstack_storage.append(hbox_swap_title)
-    if performance.get_root_filesystem_type() != "btrfs":
-        vboxstack_storage.append(hbox_swapfile)
+    # Shown on every filesystem: att-swapfile handles btrfs (/swap/swapfile, +C, resume_offset) since ba03c18
+    vboxstack_storage.append(hbox_swapfile)
     vboxstack_storage.append(hbox_zram)
     vboxstack_storage.append(hbox_sep_fstrim)
     vboxstack_storage.append(hbox_fstrim_title)
