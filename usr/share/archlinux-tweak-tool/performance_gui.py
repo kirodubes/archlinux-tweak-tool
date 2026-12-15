@@ -709,6 +709,7 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
             return
         subtab_loaded["storage"] = True
         self.swapfile_label.set_markup(performance.get_swapfile_label_markup())
+        performance.select_swapfile_size(self)
         self.zram_status_label.set_markup(performance.get_zram_status_markup())
         self.fstrim_status_label.set_markup(performance.get_fstrim_status_markup())
 

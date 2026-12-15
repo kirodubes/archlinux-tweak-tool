@@ -31,6 +31,10 @@
 - Tested on QEMU VMs: ext4 + Limine, xfs + GRUB (BIOS), and a Calamares LUKS2 + btrfs install with `/swap/swapfile`
   (resize, remove, create, old `/swapfile` on `@` moved); hibernate + resume after a resize on all three, twice in one
   boot on GRUB and Limine; cold boot with the new offset; the button, terminal and label in ATT itself.
+- **Swap file polish after the picard / medion tests:** the size dropdown now starts on the size of the swap file in
+  use (8G for an 8 GB file, **RAM** when it matches the RAM size) instead of always 2G; the resize / remove terminal
+  speaks ATT's language (it was English in a translated session); and the "Swap file … present" row updates as
+  soon as the resize is done, not only after you close the terminal window.
 
 ### Technical Details
 
@@ -45,6 +49,17 @@
   the VMs).
 - `performance.py`: `get_swapfile_path()` (from `/proc/swaps`, else fstab), `get_swapfile_label_markup()`,
   `_run_swapfile_script()` replace the two inline bash scripts. 5 new strings translated in all 13 catalogs.
+- Dropdown: `swapfile_choice_index()` picks an entry within half a GiB, else **RAM** when the file is the RAM size
+  rounded up to whole GiB (as att-swapfile makes it), else the nearest entry; `select_swapfile_size()` runs when the
+  Storage & Memory subtab is first shown. No swap file: the 2G default stays.
+- Terminal text: the msgids live in `performance.py` (`_swapfile_env()`, so `make-mo.sh` extracts them) and reach the
+  script as `ATT_SWAP_T_<KEY>` environment variables; the script's `t KEY "English {name}" name value` helper fills
+  the `{placeholders}` and falls back to English when run on its own. Never through `LANG`/`LANGUAGE`: the script
+  parses English output of `swapon`, `filefrag` and friends. 38 new strings, translated in all 13 catalogs.
+- Label refresh: `_run_swapfile_script()` passes `ATT_SWAP_DONE` (a file in a fresh temp dir); `pause_at_end` touches
+  it before "Press Enter to close...". The waiting thread polls for that file or the process exit every 0.5 s (an
+  event, not a fixed timeout), then refreshes the row and shows the notification; it refreshes once more and
+  removes the temp dir when the window closes.
 
 ### Files Modified
 

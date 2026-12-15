@@ -37,10 +37,28 @@ warn()    { echo "${YELLOW}  ⚠ $1${RESET}"; }
 error()   { echo "${RED}  ✗ $1${RESET}"; }
 trap 'error "Command failed at line $LINENO"' ERR
 
+# ATT passes its translations as ATT_SWAP_T_<KEY> (performance.py _swapfile_env), never through LANG: the
+# commands below must keep their English output. Run on its own, the English default is shown.
+#   t KEY "English {name}" name value ...
+t() {
+    local var="ATT_SWAP_T_$1" msg
+    msg=${!var:-$2}
+    shift 2
+    while (( $# >= 2 )); do
+        msg=${msg//"{$1}"/"$2"}
+        shift 2
+    done
+    printf '%s' "$msg"
+}
+
 pause_at_end() {
+    # Tells ATT the work is done, so its row refreshes before this window is closed
+    if [[ -n "${ATT_SWAP_DONE:-}" ]]; then
+        touch "$ATT_SWAP_DONE"
+    fi
     if [[ -t 0 && -z "${ATT_NO_PAUSE:-}" ]]; then
         echo
-        read -r -p "Press Enter to close..."
+        read -r -p "$(t PRESS_ENTER "Press Enter to close...")"
     fi
 }
 trap pause_at_end EXIT
@@ -128,17 +146,17 @@ update_boot_offset() {
             case "$f" in
                 /etc/default/grub)
                     if [[ -f /boot/grub/grub.cfg ]]; then
-                        info "Regenerating /boot/grub/grub.cfg..."
+                        info "$(t REGENERATING "Regenerating {path}..." path /boot/grub/grub.cfg)"
                         grub-mkconfig -o /boot/grub/grub.cfg
                     fi
                     ;;
                 /etc/kernel/cmdline)
-                    info "Rebuilding the initramfs / UKI..."
+                    info "$(t REBUILDING "Rebuilding the initramfs / UKI...")"
                     mkinitcpio -P
                     ;;
                 /etc/default/limine)
                     if command -v limine-update >/dev/null 2>&1; then
-                        info "Running limine-update..."
+                        info "$(t RUNNING "Running {command}..." command limine-update)"
                         limine-update
                     fi
                     ;;
@@ -146,8 +164,8 @@ update_boot_offset() {
         fi
     done
     if [[ $changed -eq 0 ]]; then
-        warn "resume_offset=${old} is on the kernel line, but no boot file holds it."
-        warn "Set resume_offset=${new} in your bootloader by hand, or hibernate will not resume."
+        warn "$(t NO_BOOT_FILE "resume_offset={offset} is on the kernel line, but no boot file holds it." offset "$old")"
+        warn "$(t SET_BY_HAND "Set resume_offset={offset} in your bootloader by hand, or hibernate will not resume." offset "$new")"
     fi
 }
 
@@ -155,7 +173,7 @@ update_boot_offset() {
 do_resize() {
     local wanted=$1 file fstype root_fs dir old_bytes=0 new_bytes avail needed old_offset new_offset ram_bytes
 
-    header "Swap file: create or resize"
+    header "$(t HEADER_RESIZE "Swap file: create or resize")"
 
     root_fs=$(findmnt -n -o FSTYPE /)
     file=$(find_swapfile)
@@ -165,36 +183,36 @@ do_resize() {
         else
             file=/swapfile
         fi
-        info "No swap file yet - a new one goes to $file"
+        info "$(t NEW_FILE "No swap file yet - a new one goes to {path}" path "$file")"
     else
-        info "Swap file found: $file"
+        info "$(t FOUND "Swap file found: {path}" path "$file")"
     fi
 
     # An older ATT put /swapfile straight on the btrfs root subvolume, where snapshots break it.
     if [[ "$root_fs" == "btrfs" && "$file" == "/swapfile" ]]; then
-        warn "/swapfile sits on the btrfs root subvolume (snapshots include it) - moving it to /swap/swapfile"
+        warn "$(t MOVING "{old} sits on the btrfs root subvolume (snapshots include it) - moving it to {new}" old /swapfile new /swap/swapfile)"
         file=/swap/swapfile
     fi
 
     dir=$(dirname "$file")
     if [[ "$root_fs" == "btrfs" && "$dir" == "/swap" && ! -d /swap ]]; then
-        info "Creating subvolume /swap (kept out of snapshots of /)..."
+        info "$(t SUBVOLUME "Creating subvolume {path} (kept out of snapshots of /)..." path /swap)"
         btrfs subvolume create /swap
     fi
     mkdir -p "$dir"
     fstype=$(findmnt -n -o FSTYPE --target "$dir")
-    info "Filesystem: $fstype"
+    info "$(t FILESYSTEM "Filesystem: {fstype}" fstype "$fstype")"
 
     case "$fstype" in
         ext2|ext3|ext4|xfs|btrfs) ;;
         *)
-            error "A swap file on $fstype is not supported (ext4, xfs and btrfs are)."
+            error "$(t UNSUPPORTED "A swap file on {fstype} is not supported (ext4, xfs and btrfs are)." fstype "$fstype")"
             exit 1
             ;;
     esac
 
     if [[ "$(lsblk -no TYPE "$(findmnt -nvo SOURCE /)" 2>/dev/null | head -1)" == "crypt" ]]; then
-        info "Root is encrypted (LUKS): the swap file is encrypted with it"
+        info "$(t ENCRYPTED "Root is encrypted (LUKS): the swap file is encrypted with it")"
     fi
 
     ram_bytes=$(( $(awk '/^MemTotal:/ {print $2}' /proc/meminfo) * 1024 ))
@@ -209,69 +227,70 @@ do_resize() {
     [[ -f /swapfile && "$file" != "/swapfile" ]] && all_files+=(/swapfile)
     if [[ -f "$file" ]]; then
         old_bytes=$(stat -c %s "$file")
-        info "Current size: $(human "$old_bytes")"
+        info "$(t CURRENT_SIZE "Current size: {size}" size "$(human "$old_bytes")")"
     fi
-    info "New size:     $(human "$new_bytes")"
+    info "$(t NEW_SIZE "New size: {size}" size "$(human "$new_bytes")")"
 
     # ── Free space ───────────────────────────────────────────────────────────
     avail=$(df --output=avail -B1 "$dir" | tail -1 | tr -d ' ')
     needed=$(( new_bytes - old_bytes + 512 * 1024 * 1024 ))
     if (( needed > avail )); then
-        error "Not enough free space on $dir: $(human "$avail") free, $(human "$needed") needed"
+        error "$(t NO_SPACE "Not enough free space on {path}: {free} free, {needed} needed" \
+            path "$dir" free "$(human "$avail")" needed "$(human "$needed")")"
         exit 1
     fi
-    success "Free space OK ($(human "$avail") free)"
+    success "$(t SPACE_OK "Free space OK ({free} free)" free "$(human "$avail")")"
 
     old_offset=$(kernel_resume_offset)
 
     # ── Swap off and delete the old file ─────────────────────────────────────
-    header "Replacing the swap file"
+    header "$(t HEADER_REPLACE "Replacing the swap file")"
     local f
     for f in "${all_files[@]}"; do
         if grep -qx "$f" < <(swapon --show=NAME --noheadings --raw); then
-            info "Turning off $f (pages move back to RAM)..."
+            info "$(t TURNING_OFF "Turning off {path} (pages move back to RAM)..." path "$f")"
             swapoff "$f"
         fi
         if [[ -f "$f" ]]; then
-            info "Deleting $f..."
+            info "$(t DELETING "Deleting {path}..." path "$f")"
             rm -f "$f"
         fi
     done
 
-    info "Writing $(human "$new_bytes") to $file..."
+    info "$(t WRITING "Writing {size} to {path}..." size "$(human "$new_bytes")" path "$file")"
     write_swapfile "$file" "$new_bytes" "$fstype"
     swapon "$file"
-    success "Swap file active: $file"
+    success "$(t ACTIVE "Swap file active: {path}" path "$file")"
 
     # ── fstab ────────────────────────────────────────────────────────────────
     header "fstab"
     cp /etc/fstab /etc/fstab.att-swapfile.bak
     if [[ "$file" != "/swapfile" ]] && grep -qE '^/swapfile[[:space:]]' /etc/fstab; then
         sed -i '\|^/swapfile[[:space:]]|d' /etc/fstab
-        info "Removed the old /swapfile line"
+        info "$(t OLD_LINE "Removed the old {path} line" path /swapfile)"
     fi
     if awk -v f="$file" '$1 == f && $3 == "swap" {found=1} END {exit !found}' /etc/fstab; then
-        success "$file is already in /etc/fstab (kept as it was)"
+        success "$(t IN_FSTAB "{path} is already in /etc/fstab (kept as it was)" path "$file")"
     else
         echo "$file none swap defaults 0 0" >> /etc/fstab
-        success "Added $file to /etc/fstab"
+        success "$(t ADDED "Added {path} to /etc/fstab" path "$file")"
     fi
-    info "Backup: /etc/fstab.att-swapfile.bak"
+    info "$(t BACKUP "Backup: {path}" path /etc/fstab.att-swapfile.bak)"
 
     # ── Hibernation ──────────────────────────────────────────────────────────
-    header "Hibernation"
+    header "$(t HEADER_HIBERNATION "Hibernation")"
     if [[ -n "$old_offset" ]]; then
         new_offset=$(swapfile_offset "$file")
         if [[ "$new_offset" == "$old_offset" ]]; then
-            success "resume_offset=$old_offset is still right"
+            success "$(t OFFSET_OK "resume_offset={offset} is still right" offset "$old_offset")"
         else
             update_boot_offset "$old_offset" "$new_offset"
             # The running kernel keeps the boot-time offset; without this, hibernation fails until a reboot
             echo "$new_offset" > /sys/power/resume_offset
-            success "Running kernel now uses resume_offset=$new_offset (hibernation works without a reboot)"
+            success "$(t LIVE_OFFSET "Running kernel now uses resume_offset={offset} (hibernation works without a reboot)" offset "$new_offset")"
         fi
     else
-        info "No resume_offset= on the kernel line - no boot file to update"
+        info "$(t NO_OFFSET "No resume_offset= on the kernel line - no boot file to update")"
         # After a resume through systemd's EFI variable the running kernel still holds the old file's offset,
         # and hibernation is refused until a reboot ("resume device is missing"); point it at the new file.
         local live_offset
@@ -280,44 +299,45 @@ do_resize() {
             new_offset=$(swapfile_offset "$file")
             if [[ -n "$new_offset" && "$new_offset" != "$live_offset" ]]; then
                 echo "$new_offset" > /sys/power/resume_offset
-                success "Running kernel now uses resume_offset=$new_offset (hibernation works without a reboot)"
+                success "$(t LIVE_OFFSET "Running kernel now uses resume_offset={offset} (hibernation works without a reboot)" offset "$new_offset")"
             fi
         fi
         if [[ -d /sys/firmware/efi ]]; then
-            info "(systemd finds a swap file for hibernation by itself on UEFI)"
+            info "$(t UEFI "(systemd finds a swap file for hibernation by itself on UEFI)")"
         fi
     fi
     if (( new_bytes < ram_bytes )); then
-        warn "The swap file is smaller than RAM ($(human "$ram_bytes")): hibernation may fail when memory is full"
+        warn "$(t SMALLER "The swap file is smaller than RAM ({size}): hibernation may fail when memory is full" \
+            size "$(human "$ram_bytes")")"
     fi
 
-    header "Done"
+    header "$(t HEADER_DONE "Done")"
     swapon --show
 }
 
 # ── Remove ───────────────────────────────────────────────────────────────────
 do_remove() {
     local file
-    header "Swap file: remove"
+    header "$(t HEADER_REMOVE "Swap file: remove")"
     file=$(find_swapfile)
     if [[ -z "$file" ]]; then
-        info "No swap file found - nothing to do"
+        info "$(t NOTHING "No swap file found - nothing to do")"
         return
     fi
-    info "Swap file found: $file"
+    info "$(t FOUND "Swap file found: {path}" path "$file")"
     if grep -qx "$file" < <(swapon --show=NAME --noheadings --raw); then
-        info "Turning off $file (pages move back to RAM)..."
+        info "$(t TURNING_OFF "Turning off {path} (pages move back to RAM)..." path "$file")"
         swapoff "$file"
     fi
     cp /etc/fstab /etc/fstab.att-swapfile.bak
     sed -i "\\|^${file}[[:space:]]|d" /etc/fstab
-    success "Removed $file from /etc/fstab (backup: /etc/fstab.att-swapfile.bak)"
+    success "$(t REMOVED "Removed {path} from /etc/fstab (backup: {backup})" path "$file" backup /etc/fstab.att-swapfile.bak)"
     rm -f "$file"
-    success "Deleted $file"
+    success "$(t DELETED "Deleted {path}" path "$file")"
     if [[ -n "$(kernel_resume_offset)" ]]; then
-        warn "The kernel line still has resume_offset=: hibernation will not work without a swap file"
+        warn "$(t STILL_OFFSET "The kernel line still has resume_offset=: hibernation will not work without a swap file")"
     fi
-    header "Done"
+    header "$(t HEADER_DONE "Done")"
     swapon --show
 }
 

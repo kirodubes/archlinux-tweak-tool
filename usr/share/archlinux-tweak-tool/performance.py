@@ -6,6 +6,9 @@ import os
 from att_i18n import _
 import pwd
 import re
+import shutil
+import tempfile
+import time
 
 import functions as fn
 from functions import GLib
@@ -1003,6 +1006,34 @@ def get_swapfile_label_markup():
     return _("Create or resize the swap file")
 
 
+def swapfile_choice_index(size_bytes, ram_bytes, choices):
+    """Return the index in choices ("1G" ... "RAM") that matches a swap file of size_bytes."""
+    gib = 1024**3
+    sizes = {i: int(c[:-1]) * gib for i, c in enumerate(choices) if c[:-1].isdigit()}
+    for i, choice_bytes in sizes.items():
+        if abs(size_bytes - choice_bytes) < gib // 2:
+            return i
+    # att-swapfile makes "RAM" whole GiB, rounded up
+    if "RAM" in choices and size_bytes == -(-ram_bytes // gib) * gib:
+        return choices.index("RAM")
+    return min(sizes, key=lambda i: abs(size_bytes - sizes[i]))
+
+
+def select_swapfile_size(self):
+    """Preselect the size of the swap file in use; without one the dropdown keeps its default."""
+    swapfile = get_swapfile_path()
+    if not swapfile:
+        return
+    try:
+        model = self.swapfile_size.get_model()
+        choices = [model.get_string(i) for i in range(model.get_n_items())]
+        with open("/proc/meminfo", "r", encoding="utf-8") as f:
+            ram_bytes = int(f.readline().split()[1]) * 1024
+        self.swapfile_size.set_selected(swapfile_choice_index(fn.path.getsize(swapfile), ram_bytes, choices))
+    except Exception as error:
+        fn.debug_print(error)
+
+
 def refresh_swapfile_label(self):
     """Refresh the swapfile label with current path and size."""
     if not hasattr(self, "swapfile_label"):
@@ -1010,17 +1041,74 @@ def refresh_swapfile_label(self):
     GLib.idle_add(self.swapfile_label.set_markup, get_swapfile_label_markup())
 
 
+def _swapfile_env(done_file):
+    """Return the environment for att-swapfile: ATT's translations of its lines and the done-file."""
+    texts = {
+        "ACTIVE": _("Swap file active: {path}"),
+        "ADDED": _("Added {path} to /etc/fstab"),
+        "BACKUP": _("Backup: {path}"),
+        "CURRENT_SIZE": _("Current size: {size}"),
+        "DELETED": _("Deleted {path}"),
+        "DELETING": _("Deleting {path}..."),
+        "ENCRYPTED": _("Root is encrypted (LUKS): the swap file is encrypted with it"),
+        "FILESYSTEM": _("Filesystem: {fstype}"),
+        "FOUND": _("Swap file found: {path}"),
+        "HEADER_DONE": _("Done"),
+        "HEADER_HIBERNATION": _("Hibernation"),
+        "HEADER_REMOVE": _("Swap file: remove"),
+        "HEADER_REPLACE": _("Replacing the swap file"),
+        "HEADER_RESIZE": _("Swap file: create or resize"),
+        "IN_FSTAB": _("{path} is already in /etc/fstab (kept as it was)"),
+        "LIVE_OFFSET": _("Running kernel now uses resume_offset={offset} (hibernation works without a reboot)"),
+        "MOVING": _("{old} sits on the btrfs root subvolume (snapshots include it) - moving it to {new}"),
+        "NEW_FILE": _("No swap file yet - a new one goes to {path}"),
+        "NEW_SIZE": _("New size: {size}"),
+        "NO_BOOT_FILE": _("resume_offset={offset} is on the kernel line, but no boot file holds it."),
+        "NO_OFFSET": _("No resume_offset= on the kernel line - no boot file to update"),
+        "NO_SPACE": _("Not enough free space on {path}: {free} free, {needed} needed"),
+        "NOTHING": _("No swap file found - nothing to do"),
+        "OFFSET_OK": _("resume_offset={offset} is still right"),
+        "OLD_LINE": _("Removed the old {path} line"),
+        "PRESS_ENTER": _("Press Enter to close..."),
+        "REBUILDING": _("Rebuilding the initramfs / UKI..."),
+        "REGENERATING": _("Regenerating {path}..."),
+        "REMOVED": _("Removed {path} from /etc/fstab (backup: {backup})"),
+        "RUNNING": _("Running {command}..."),
+        "SET_BY_HAND": _("Set resume_offset={offset} in your bootloader by hand, or hibernate will not resume."),
+        "SMALLER": _("The swap file is smaller than RAM ({size}): hibernation may fail when memory is full"),
+        "SPACE_OK": _("Free space OK ({free} free)"),
+        "STILL_OFFSET": _("The kernel line still has resume_offset=: hibernation will not work without a swap file"),
+        "SUBVOLUME": _("Creating subvolume {path} (kept out of snapshots of /)..."),
+        "TURNING_OFF": _("Turning off {path} (pages move back to RAM)..."),
+        "UEFI": _("(systemd finds a swap file for hibernation by itself on UEFI)"),
+        "UNSUPPORTED": _("A swap file on {fstype} is not supported (ext4, xfs and btrfs are)."),
+        "WRITING": _("Writing {size} to {path}..."),
+    }
+    env = dict(os.environ, ATT_SWAP_DONE=done_file)
+    env.update({f"ATT_SWAP_T_{key}": text for key, text in texts.items()})
+    return env
+
+
 def _run_swapfile_script(self, args, started, finished):
     cmd = ["alacritty", "-e", SWAPFILE_SCRIPT] + args
     fn.debug_print(f"Terminal cmd: {cmd}")
-    process = fn.subprocess.Popen(cmd, stdout=fn.subprocess.PIPE, stderr=fn.subprocess.PIPE)
+    done_dir = tempfile.mkdtemp(prefix="att-swapfile-")
+    done_file = os.path.join(done_dir, "done")
+    process = fn.subprocess.Popen(
+        cmd, stdout=fn.subprocess.PIPE, stderr=fn.subprocess.PIPE, env=_swapfile_env(done_file)
+    )
     GLib.idle_add(fn.show_in_app_notification, self, started)
 
     def _wait_swapfile():
-        process.wait()
+        # att-swapfile writes done_file before "Press Enter to close": refresh then, not when the window closes
+        while process.poll() is None and not os.path.exists(done_file):
+            time.sleep(0.5)
         found = get_swapfile_size_label()
         fn.log_success(f"Swap file now: {found[0]} {found[1]}" if found else "No swap file")
         GLib.idle_add(fn.show_in_app_notification, self, finished)
+        GLib.idle_add(refresh_swapfile_label, self)
+        process.wait()
+        shutil.rmtree(done_dir, ignore_errors=True)
         GLib.idle_add(refresh_swapfile_label, self)
 
     fn.threading.Thread(target=_wait_swapfile, daemon=True).start()
