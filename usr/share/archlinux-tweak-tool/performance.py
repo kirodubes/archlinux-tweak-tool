@@ -1089,9 +1089,17 @@ def _swapfile_env(done_file):
     return env
 
 
+def _set_swapfile_buttons(self, sensitive):
+    for button in getattr(self, "swapfile_buttons", ()):
+        button.set_sensitive(sensitive)
+    return False
+
+
 def _run_swapfile_script(self, args, started, finished):
     cmd = ["alacritty", "-e", SWAPFILE_SCRIPT] + args
     fn.debug_print(f"Terminal cmd: {cmd}")
+    # one resize at a time: a second click (or a held Enter) would start a second att-swapfile on the same file
+    _set_swapfile_buttons(self, False)
     done_dir = tempfile.mkdtemp(prefix="att-swapfile-")
     done_file = os.path.join(done_dir, "done")
     process = fn.subprocess.Popen(
@@ -1110,6 +1118,7 @@ def _run_swapfile_script(self, args, started, finished):
         process.wait()
         shutil.rmtree(done_dir, ignore_errors=True)
         GLib.idle_add(refresh_swapfile_label, self)
+        GLib.idle_add(_set_swapfile_buttons, self, True)
 
     fn.threading.Thread(target=_wait_swapfile, daemon=True).start()
 
@@ -1128,6 +1137,7 @@ def create_swapfile(self, _widget):
         )
     except Exception as error:
         fn.log_error(f"Failed to create swapfile: {error}")
+        _set_swapfile_buttons(self, True)
 
 
 def remove_swapfile(self, _widget):
@@ -1138,6 +1148,7 @@ def remove_swapfile(self, _widget):
         _run_swapfile_script(self, ["remove"], _("Removing swapfile..."), _("Swapfile removed"))
     except Exception as error:
         fn.log_error(f"Failed to remove swapfile: {error}")
+        _set_swapfile_buttons(self, True)
 
 
 def enable_fstrim_timer(self, _widget):

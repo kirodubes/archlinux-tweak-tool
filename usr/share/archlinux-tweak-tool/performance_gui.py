@@ -258,6 +258,7 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
     btn_create_swapfile.connect("clicked", functools.partial(performance.create_swapfile, self))
     btn_remove_swapfile = Gtk.Button(label=_("Remove"))
     btn_remove_swapfile.connect("clicked", functools.partial(performance.remove_swapfile, self))
+    self.swapfile_buttons = (btn_create_swapfile, btn_remove_swapfile)
     hbox_swapfile.append(self.swapfile_label)
     self.swapfile_size.set_margin_start(10)
     self.swapfile_size.set_margin_end(10)

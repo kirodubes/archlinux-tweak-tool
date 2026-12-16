@@ -1,5 +1,26 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.16
+
+### What Changed
+
+- **One swap-file job at a time:** Create / resize and Remove on Performance → Storage & Memory are greyed out while
+  the terminal runs, and come back when it closes. On the medion test a held Enter key pressed Create / resize again
+  and again, and two `att-swapfile` runs wrote the same file at once for about four minutes. Erik chose the Kiro TWM
+  Tweak Tool's pattern (grey out the button) over a silent flag or a `flock` in the script.
+
+### Technical Details
+
+- `performance_gui.py` keeps both buttons in `self.swapfile_buttons`; `performance._set_swapfile_buttons()` toggles
+  them. `_run_swapfile_script()` disables them before starting the terminal and re-enables them from the wait thread
+  (via `GLib.idle_add`) after the terminal process exits; a failed start re-enables them in the callers' `except`.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/performance.py`
+- `usr/share/archlinux-tweak-tool/performance_gui.py`
+- `CHANGELOG.md`
+
 ## 2026.12.15
 
 ### What Changed
