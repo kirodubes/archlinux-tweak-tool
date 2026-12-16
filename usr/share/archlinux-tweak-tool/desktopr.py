@@ -6,6 +6,7 @@ import datetime
 import tempfile
 from gi.repository import GLib, Gtk  # noqa
 import functions as fn
+import wallpaper
 from att_i18n import _
 default_app = ["nano", "ttf-hack"]
 
@@ -574,6 +575,24 @@ def desktop_needs_nemesis(desktop_name):
 SESSION_FILE_ALIASES = {
     "hlwm": "herbstluftwm",
 }
+
+
+# Sessions that run on another combo entry's packages: removing that entry kills them too.
+RUNNING_SESSION_OWNERS = {
+    "kiro-xfce": "xfce",
+    "xfce-wayland": "xfce",
+}
+
+
+def running_desktop():
+    """Return the combo name of the desktop the real user is logged into, or ''."""
+    env = wallpaper._get_user_env(["DESKTOP_SESSION", "XDG_SESSION_DESKTOP"])
+    session = (env["DESKTOP_SESSION"] or env["XDG_SESSION_DESKTOP"]).rsplit("/", 1)[-1].removesuffix(".desktop")
+    session = session.lower()
+    for name, alias in SESSION_FILE_ALIASES.items():
+        if session == alias:
+            return name
+    return RUNNING_SESSION_OWNERS.get(session, session)
 
 
 def check_desktop(desktop):
@@ -1299,6 +1318,13 @@ def on_uninstall_clicked(self, _widget):
     if not check_desktop(desktop):
         fn.log_info(f"{desktop} is not installed — nothing to remove")
         fn.show_in_app_notification(self, _("{desktop} is not installed").format(desktop=desktop))
+        return
+
+    # Removing the session you are logged into leaves SDDM starting a desktop that no longer exists:
+    # install the new desktop, reboot into it, then remove the old one.
+    if desktop == running_desktop():
+        fn.log_warn(f"Refusing to remove {desktop} — it is the current running session")
+        fn.show_in_app_notification(self, _("Cannot remove {name} — log out of it first").format(name=desktop))
         return
     uninstall_desktop(self, desktop)
 
