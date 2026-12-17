@@ -1193,70 +1193,66 @@ def install_package(self, package):
         GLib.idle_add(show_in_app_notification, self, _("Error installing {package}: {error}").format(package=package, error=error))
 
 
+def _live_session_env(proc):
+    """Return proc's environment when it belongs to the real user and its display still exists, else {}."""
+    try:
+        env = proc.environ()
+    except (psutil.Error, OSError):
+        return {}
+    if env.get("LOGNAME") != sudo_username:
+        return {}
+    wayland = env.get("WAYLAND_DISPLAY")
+    if wayland:
+        runtime = env.get("XDG_RUNTIME_DIR") or f"/run/user/{proc.uids().real}"
+        return env if path.exists(wayland if wayland.startswith("/") else path.join(runtime, wayland)) else {}
+    if not env.get("DISPLAY"):
+        return {}
+    xauth = env.get("XAUTHORITY")
+    return env if not xauth or path.exists(xauth) else {}
+
+
+def _user_session_environ():
+    """Return the environment of the real user's current graphical session, or {} when there is none."""
+    # Processes from an earlier login (gvfsd, dconf-service, at-spi …) outlive the logout and keep its DISPLAY and
+    # an XAUTHORITY file that no longer exists: taking the first match in /proc gave the browser a dead X cookie, so
+    # the Support links opened nothing (2026-12-17, awesome after a re-login). ATT's own launcher chain is in the
+    # current session; otherwise the newest process whose display still exists.
+    try:
+        for proc in psutil.Process().parents():
+            env = _live_session_env(proc)
+            if env:
+                return env
+    except psutil.Error:
+        pass
+    newest, newest_time = {}, 0.0
+    for proc in psutil.process_iter(["create_time"]):
+        created = proc.info["create_time"] or 0.0
+        if created > newest_time:
+            env = _live_session_env(proc)
+            if env:
+                newest, newest_time = env, created
+    return newest
+
+
 def get_terminal_env():
     env = os.environ.copy()
     try:
         uid = pwd.getpwnam(sudo_username).pw_uid
-        xdg_runtime = f"/run/user/{uid}"
-        env["XDG_RUNTIME_DIR"] = xdg_runtime
+        env["XDG_RUNTIME_DIR"] = f"/run/user/{uid}"
         env["HOME"] = home
-
-        session_keys = {
-            b"DISPLAY",
-            b"WAYLAND_DISPLAY",
-            b"DBUS_SESSION_BUS_ADDRESS",
-            b"XDG_SESSION_TYPE",
-            b"XDG_CURRENT_DESKTOP",
-            b"XAUTHORITY",
-        }
-        for pid in os.listdir("/proc"):
-            env_file = f"/proc/{pid}/environ"
-            if not os.path.isfile(env_file):
-                continue
-            try:
-                with open(env_file, "rb") as f:
-                    entries = dict(e.split(b"=", 1) for e in f.read().split(b"\x00") if b"=" in e)
-                if entries.get(b"LOGNAME", b"").decode() != sudo_username:
-                    continue
-                # Only trust a real graphical-session process. Many user-owned
-                # processes (systemd --user, sshd, the pkexec chain) share LOGNAME
-                # but have no DISPLAY/WAYLAND_DISPLAY/XAUTHORITY; matching one of
-                # those first (it varies by /proc order — common on Plasma, rare on
-                # tiling WMs) left the env without the display vars, so a browser
-                # launched as the user had no display to draw on and silently no-opped.
-                if not (entries.get(b"DISPLAY") or entries.get(b"WAYLAND_DISPLAY")):
-                    continue
-                for k in session_keys:
-                    val = entries.get(k, b"").decode()
-                    if val:
-                        env[k.decode()] = val
-                break
-            except (PermissionError, OSError, ValueError):
-                continue
+        session = _user_session_environ()
+        for key in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS", "XDG_SESSION_TYPE",
+                    "XDG_CURRENT_DESKTOP", "XAUTHORITY"):
+            if session.get(key):
+                env[key] = session[key]
     except Exception:
         pass
     return env
 
 
 def is_wayland_session():
-    try:
-        for pid in os.listdir("/proc"):
-            env_file = f"/proc/{pid}/environ"
-            if not os.path.isfile(env_file):
-                continue
-            try:
-                with open(env_file, "rb") as f:
-                    entries = dict(e.split(b"=", 1) for e in f.read().split(b"\x00") if b"=" in e)
-                if entries.get(b"LOGNAME", b"").decode() != sudo_username:
-                    continue
-                session_type = entries.get(b"XDG_SESSION_TYPE", b"").decode().lower()
-                wayland_display = entries.get(b"WAYLAND_DISPLAY", b"").decode()
-                return session_type == "wayland" or bool(wayland_display)
-            except (PermissionError, OSError, ValueError):
-                continue
-    except Exception:
-        pass
-    return False
+    session = _user_session_environ()
+    return session.get("XDG_SESSION_TYPE", "").lower() == "wayland" or bool(session.get("WAYLAND_DISPLAY"))
 
 
 def user_session_env_assignments():

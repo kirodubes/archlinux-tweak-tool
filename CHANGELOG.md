@@ -1,5 +1,29 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.17
+
+### What Changed
+
+- **Support links (and every other link ATT opens) open again after a re-login:** ATT copies DISPLAY and
+  XAUTHORITY from one of the user's processes and took the first it found in /proc. Processes from an earlier
+  login (gvfsd, dconf-service, at-spi …) outlive the logout and keep the old XAUTHORITY, a file that is gone, so
+  the browser started as the user could not reach the X server and nothing opened (seen on awesome).
+  `is_wayland_session()` had the same first-match flaw (an earlier Wayland login could make an X11 session look
+  like Wayland).
+
+### Technical Details
+
+- New `_user_session_environ()` (psutil): ATT's own launcher chain first (always the current session), else the
+  newest process of the user whose display still exists. `_live_session_env()`: a Wayland socket must exist in the
+  runtime dir; on X11 the XAUTHORITY file must exist. `get_terminal_env()` and `is_wayland_session()` use it.
+- Tested as root with `PKEXEC_UID` on an awesome session that had 22 stale processes: launcher chain and newest
+  fallback both give the live cookie; awesome reads as X11.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/functions.py`
+- `CHANGELOG.md`
+
 ## 2026.12.16
 
 ### What Changed
