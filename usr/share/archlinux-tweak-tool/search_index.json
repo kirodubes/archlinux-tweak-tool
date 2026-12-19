@@ -921,6 +921,7 @@
         "connections",
         "console",
         "contacts",
+        "contrib",
         "control",
         "daemon",
         "dconf",
@@ -1085,6 +1086,7 @@
         "xclip",
         "xdg",
         "xfce4",
+        "xmonad",
         "yelp",
         "yourself"
       ]
@@ -3366,6 +3368,7 @@
         "wallpaper",
         "width",
         "window",
+        "xmonad",
         "yet"
       ]
     },
