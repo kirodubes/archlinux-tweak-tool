@@ -73,6 +73,7 @@ desktops = [
     "plasma",
     "qtile",
     "xfce",
+    "xmonad",
 ]
 pkexec = ["pkexec", "pacman", "-S", "--needed", "--noconfirm", "--ask=4"]
 pkexec_reinstall = ["pkexec", "pacman", "-S", "--noconfirm", "--ask=4"]
@@ -265,6 +266,54 @@ if fn.distr:
         "kiro-rofi-themes",
         "kiro-xfce",
         "herbstluftwm",
+        "polybar",
+        "betterlockscreen",
+        "brightnessctl",
+        "dmenu",
+        "feh",
+        "flameshot",
+        "fastcompmgr-git",
+        "lxappearance",
+        "maim",
+        "network-manager-applet",
+        "numlockx",
+        "pamixer",
+        "pavucontrol",
+        "playerctl",
+        "polkit-gnome",
+        "rofi",
+        "thunar",
+        "thunar-archive-plugin",
+        "thunar-volman",
+        "ttf-hack",
+        "ttf-jetbrains-mono-nerd",
+        "xclip",
+        "xfce4-notifyd",
+        "xfce4-power-manager",
+        "xfce4-screenshooter",
+        "xfce4-settings",
+        "xfce4-taskmanager",
+        "xfce4-terminal",
+        "dracula-colors-xfce4-terminal",
+        "tumbler",
+        "ffmpegthumbnailer",
+        "libgepub",
+        "libgsf",
+        "libopenraw",
+        "poppler-glib",
+        "kiro-powermenu",
+    ]
+    xmonad = [
+        "alacritty",
+        "archlinux-logout",
+        "kiro-xmonad",
+        "kiro-keybindings",
+        "ttf-font-awesome",
+        "kiro-rofi",
+        "kiro-rofi-themes",
+        "kiro-xfce",
+        "xmonad",
+        "xmonad-contrib",
         "polybar",
         "betterlockscreen",
         "brightnessctl",
@@ -561,6 +610,7 @@ def _get_desktop_packages():
             "plasma": plasma,
             "qtile": qtile,
             "xfce": xfce,
+            "xmonad": xmonad,
         }
     return _desktop_packages or {}
 
@@ -740,6 +790,10 @@ def install_desktop(self, desktop, on_complete=None):
         command = hlwm + default_app
         src.append("/etc/skel/.config/herbstluftwm")
         src.append("/etc/skel/.config/polybar")
+        twm = True
+    elif desktop == "xmonad":
+        command = xmonad + default_app
+        src.append("/etc/skel/.config/xmonad")
         twm = True
     elif desktop == "cinnamon":
         command = cinnamon
@@ -1356,6 +1410,7 @@ INSTALL_ORDER = [
     "ohmychadwm",
     "dusk",
     "hlwm",
+    "xmonad",
     "xfce",
     "mate",
     "cinnamon",
@@ -1375,6 +1430,7 @@ TWM_INSTALL_ORDER = [
     "ohmychadwm",
     "dusk",
     "hlwm",
+    "xmonad",
 ]
 
 # Remove most exclusive/large DEs first; tiling WMs last (heavily shared packages, protected until final removal).
@@ -1385,6 +1441,7 @@ REMOVE_ORDER = [
     "cinnamon",
     "mate",
     "xfce",
+    "xmonad",
     "dusk",
     "hlwm",
     "qtile",

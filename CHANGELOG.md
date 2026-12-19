@@ -2,6 +2,12 @@
 
 ## 2026.12.19
 
+- **Xmonad on the Desktop page and in the Themer gallery** (Erik: "should be in att too"): the new kiro-xmonad edition
+  installs like the other tiling WMs (`desktopr.py`: package list = the herbstluftwm stack with kiro-xmonad, xmonad and
+  xmonad-contrib in place of kiro-hlwm/herbstluftwm/kiro-polybar; skel `~/.config/xmonad` copied; in INSTALL_ORDER,
+  TWM_INSTALL_ORDER and REMOVE_ORDER), and the Themer gallery has an Xmonad tile (`twm_gallery/xmonad.jpg`, the free
+  TWM tool on Xmonad, 640x360). Files: `desktopr.py`, `themer_gui.py`, `twm_gallery/xmonad.jpg`.
+
 ### What Changed
 
 - **fastfetch now names the window manager:** the default config shows a `wm` line under `desktop`. On awesome,

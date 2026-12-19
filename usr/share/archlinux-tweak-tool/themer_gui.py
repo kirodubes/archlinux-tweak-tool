@@ -16,7 +16,8 @@ GALLERY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "twm_gallery"
 TILE_W, TILE_H = 320, 180
 # (picture, label) per Kiro X11 tiling WM, alphabetical like the tool's own Window managers page
 WMS = [("awesome", "awesome"), ("bspwm", "bspwm"), ("chadwm", "chadwm"), ("dusk", "dusk"),
-       ("herbstluftwm", "herbstluftwm"), ("i3", "i3"), ("leftwm", "leftwm"), ("qtile", "qtile")]
+       ("herbstluftwm", "herbstluftwm"), ("i3", "i3"), ("leftwm", "leftwm"), ("qtile", "qtile"),
+       ("xmonad", "xmonad")]
 # The Ko-fi shop until the Premium app has its own product page (same link as the free tool's PREMIUM_URL).
 PREMIUM_URL = "https://ko-fi.com/erikdubois/shop"
 
