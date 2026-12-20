@@ -591,7 +591,10 @@ class Main(Gtk.ApplicationWindow):
         box.append(lbl_repo)
 
         hbox_bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        # Opened again from the header button, the box shows the saved choice, so unticking it brings the popup back
+        was_hidden = fn.read_att_settings().get("tweak_tools_popup_hidden", False)
         chk_hide = Gtk.CheckButton(label=_("Don't show this again"))
+        chk_hide.set_active(was_hidden)
         chk_hide.set_hexpand(True)
         btn_close = Gtk.Button(label=_("Close"))
         hbox_bottom.append(chk_hide)
@@ -600,10 +603,12 @@ class Main(Gtk.ApplicationWindow):
 
         def on_close_request(_window):
             # Saved on any close (button or window X) so the checkbox is never lost.
-            if chk_hide.get_active():
-                fn.log_info(f"Tweak tools popup hidden — preference saved to {fn.att_settings}")
+            hidden = chk_hide.get_active()
+            if hidden != was_hidden:
+                state = "hidden" if hidden else "shown again"
+                fn.log_info(f"Tweak tools popup {state} at startup — preference saved to {fn.att_settings}")
                 d = fn.read_att_settings()
-                d["tweak_tools_popup_hidden"] = True
+                d["tweak_tools_popup_hidden"] = hidden
                 fn.write_att_settings(d)
             return False
 

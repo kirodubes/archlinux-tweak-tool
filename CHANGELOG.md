@@ -21,6 +21,9 @@
     and the "enable the Nemesis repo" note while that repo is off.
   - Pacman page: one hint under the multilib switch, no popup: "Turning this on for Steam? Gaming Tweak Tool also
     installs the matching 32-bit drivers.", with Install / Launch.
+- **"More Tweak Tools" button in the header bar.** The startup popup can be opened again at any time, so a user
+  who ticked "Don't show this again" can get it back: the box shows the saved choice, and unticking it brings the
+  popup back at startup. Before, nothing in ATT ever undid that choice.
 
 ### Technical Details
 - `_att_already_running()`: with `/tmp/att.lock` present it reads `/tmp/att.pid` and checks `/proc/<pid>/cmdline`
@@ -48,6 +51,10 @@
   / gamemode / 32-bit aliases for Performance and Pacman; `search_index.json` regenerated.
 - Checked off-screen (xvfb, page modules built in a test window): the Performance Responsiveness tab and the Pacman
   page render the new rows. The startup popup was not rendered.
+- `gui.py`: `btn_tools_att` (label reuses the translated popup title "More Tweak Tools") sits before "Report a
+  problem" in the second header bar and calls `self._show_tweak_tools_dialog()`. In that dialog `chk_hide` starts
+  from `tweak_tools_popup_hidden` in `att_settings.json`, and the close handler writes the flag both ways, only when
+  it changed. One new tooltip string, translated in all 13 catalogs (0 fuzzy, 0 untranslated).
 
 ### Files Modified
 - `usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py`

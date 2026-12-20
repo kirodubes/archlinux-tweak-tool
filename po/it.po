@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:47+0100\n"
+"POT-Creation-Date: 2026-12-20 20:45+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -833,6 +833,7 @@ msgstr ""
 "Backup delle configurazioni completato: benvenuto in ArchLinux Tweak Tool!"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:528
+#: usr/share/archlinux-tweak-tool/gui.py:568
 msgid "More Tweak Tools"
 msgstr "Altri strumenti Tweak"
 
@@ -907,22 +908,22 @@ msgstr ""
 "<i>Si installano dal repository Nemesis: abilitalo prima nella pagina Pacman."
 "</i>"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:594
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:596
 msgid "Don't show this again"
 msgstr "Non mostrare più"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:596
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
 #: usr/share/archlinux-tweak-tool/themer_gui.py:94
 msgid "Close"
 msgstr "Chiudi"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:618
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:623
 msgid "Nano Editor Colors"
 msgstr "Colori dell'editor Nano"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:631
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:636
 msgid ""
 "ATT includes a <b>colorful nanorc</b>. Click one to choose — a backup of /"
 "etc/nanorc is always created first."
@@ -930,29 +931,29 @@ msgstr ""
 "ATT include un <b>nanorc colorato</b>. Clicca su uno per sceglierlo: un "
 "backup di /etc/nanorc viene sempre creato prima."
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:656
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:661
 msgid "Keep default"
 msgstr "Mantieni le impostazioni predefinite"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:657
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:662
 msgid "Apply ATT colors"
 msgstr "Applica i colori di ATT"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:671
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:676
 #: usr/share/archlinux-tweak-tool/software.py:1212
 msgid "ATT nanorc applied to /etc/nanorc"
 msgstr "nanorc di ATT applicato a /etc/nanorc"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:674
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:679
 #: usr/share/archlinux-tweak-tool/software.py:1217
 msgid "Failed to apply ATT nanorc"
 msgstr "Applicazione di nanorc di ATT non riuscita"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:792
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:797
 msgid "Kernel Not Supported"
 msgstr "Kernel non supportato"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:796
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:801
 msgid ""
 "Your current kernel does not support basic os function calls. <b>ArchLinux "
 "Tweak Tool</b> requires these to work."
@@ -2704,32 +2705,36 @@ msgstr "♥ Sostieni"
 msgid "Support the project"
 msgstr "Supporta il progetto"
 
-#: usr/share/archlinux-tweak-tool/gui.py:568
+#: usr/share/archlinux-tweak-tool/gui.py:570
+msgid "The other tweak tools ATT can install and launch"
+msgstr "Gli altri tweak tool che ATT può installare e avviare"
+
+#: usr/share/archlinux-tweak-tool/gui.py:572
 msgid "Report a problem"
 msgstr "Segnala un problema"
 
-#: usr/share/archlinux-tweak-tool/gui.py:576
+#: usr/share/archlinux-tweak-tool/gui.py:580
 #: usr/share/archlinux-tweak-tool/locale_gui.py:346
 #, python-brace-format
 msgid "System ({language})"
 msgstr "Sistema ({language})"
 
-#: usr/share/archlinux-tweak-tool/gui.py:579
+#: usr/share/archlinux-tweak-tool/gui.py:583
 #: usr/share/archlinux-tweak-tool/locale_gui.py:342
 #: usr/share/archlinux-tweak-tool/locale_gui.py:396
 msgid "Language"
 msgstr "Lingua"
 
-#: usr/share/archlinux-tweak-tool/gui.py:588
+#: usr/share/archlinux-tweak-tool/gui.py:592
 msgid "Saved. ATT shows the new language when it starts again."
 msgstr "Salvato. ATT mostrerà la nuova lingua al prossimo avvio."
 
-#: usr/share/archlinux-tweak-tool/gui.py:652
+#: usr/share/archlinux-tweak-tool/gui.py:657
 #, python-brace-format
 msgid "No page matches '{text}'"
 msgstr "Nessuna pagina corrisponde a '{text}'"
 
-#: usr/share/archlinux-tweak-tool/gui.py:656
+#: usr/share/archlinux-tweak-tool/gui.py:661
 msgid "Search (Enter)"
 msgstr "Cerca (Invio)"
 
@@ -11197,6 +11202,10 @@ msgstr ""
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;strumento;"
+
+#, fuzzy
+#~ msgid "Tweak Tools"
+#~ msgstr "Altri strumenti Tweak"
 
 #~ msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
 #~ msgstr ""

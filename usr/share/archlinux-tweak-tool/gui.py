@@ -565,6 +565,10 @@ def gui(self, Gtk, Gdk, GdkPixbuf, base_dir, os, Pango, GLib):
     btn_support_att.add_css_class("support-button")
     btn_support_att.set_tooltip_text(_("Support the project"))
     btn_support_att.connect("clicked", lambda _w: funding.show_support_dialog(self))
+    btn_tools_att = Gtk.Button(label=_("More Tweak Tools"))
+    btn_tools_att.set_size_request(100, 30)
+    btn_tools_att.set_tooltip_text(_("The other tweak tools ATT can install and launch"))
+    btn_tools_att.connect("clicked", lambda _w: self._show_tweak_tools_dialog())
     btn_report_att = Gtk.Button(label=_("Report a problem"))
     btn_report_att.set_size_request(100, 30)
     btn_report_att.set_tooltip_text(report_problem.tooltip())
@@ -592,6 +596,7 @@ def gui(self, Gtk, Gdk, GdkPixbuf, base_dir, os, Pango, GLib):
 
     bar_actions.append(dropdown_language)
     bar_actions.append(btn_restart_att)
+    bar_actions.append(btn_tools_att)
     bar_actions.append(btn_report_att)
     bar_actions.append(btn_support_att)
     bar_actions.append(btn_quit_att)
