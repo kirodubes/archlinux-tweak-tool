@@ -106,7 +106,7 @@
 | irqbalance                | spreads IRQs across cores                       | optional                                 |
 | ananicy-cpp               | auto-nice daemon (Kiro ON)                      | enable from the Performance page         |
 | preload                   | old file preloader                              | optional, rarely useful on SSDs          |
-| gamemode / cpupower       | optional perf tools                             | install if you want them                 |
+| gamemode / cpupower       | optional perf tools                             | gamemode: Gaming Tweak Tool; cpupower: install if you want it |
 | fstrim.timer (should be ON)| weekly SSD TRIM                               | `sudo systemctl enable fstrim.timer`     |
 
 ### SDDM

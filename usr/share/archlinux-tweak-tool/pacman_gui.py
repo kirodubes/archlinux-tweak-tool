@@ -8,6 +8,7 @@ import pacman_functions
 import pacman
 import maintenance
 import aur_check
+import themer
 import functions as fn
 
 
@@ -316,8 +317,25 @@ def gui(self, Gtk, vboxstack1, fn):
     hbox_multilib.append(lbl_multilib)
     self.checkbutton8.set_margin_start(10)
     self.checkbutton8.set_margin_end(10)
-    hbox_multilib.set_margin_bottom(10)
     hbox_multilib.append(self.checkbutton8)
+
+    # One hint, no popup (Erik, 2026-12-20): Steam needs more than multilib, Gaming Tweak Tool does the rest.
+    hbox_multilib_gtt = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+    hbox_multilib_gtt.set_margin_bottom(10)
+    lbl_multilib_gtt = Gtk.Label(xalign=0)
+    lbl_multilib_gtt.set_wrap(True)
+    lbl_multilib_gtt.set_markup(
+        _("<i>Turning this on for Steam? Gaming Tweak Tool also installs the matching 32-bit drivers.</i>")
+    )
+    lbl_multilib_gtt.set_margin_start(10)
+    lbl_multilib_gtt.set_margin_end(10)
+    lbl_multilib_gtt.set_hexpand(True)
+    btn_multilib_gtt = themer.make_tool_button(self, themer.GAMING_TOOL, themer.GAMING_TOOL_NAME)
+    btn_multilib_gtt.set_valign(Gtk.Align.CENTER)
+    btn_multilib_gtt.set_margin_start(10)
+    btn_multilib_gtt.set_margin_end(10)
+    hbox_multilib_gtt.append(lbl_multilib_gtt)
+    hbox_multilib_gtt.append(btn_multilib_gtt)
 
     vbox_arch_repos = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     vbox_arch_repos.append(hbox_core_testing)
@@ -326,6 +344,7 @@ def gui(self, Gtk, vboxstack1, fn):
     vbox_arch_repos.append(hbox_extra)
     vbox_arch_repos.append(hbox_multilib_testing)
     vbox_arch_repos.append(hbox_multilib)
+    vbox_arch_repos.append(hbox_multilib_gtt)
     frame.set_child(vbox_arch_repos)
 
     # ── Other repos packing ────────────────────────────────────────────────

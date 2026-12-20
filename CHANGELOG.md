@@ -9,6 +9,16 @@
   the pid file was missing, so the question came back at every start. Only the "Kernel Not Supported" message stays.
 - **Live tests work again:** `tests/live_att.py` and `tests/install_all_desktops.py` switch pages through
   `win.att_stack`, which was dropped on 2026-12-13 with the Themer jump; they timed out. It is back, for the tests.
+- **ATT points to Gaming Tweak Tool; GameMode moved there.** Gaming Tweak Tool (package `gaming-tweak-tool`, Nemesis
+  repo) gets Steam working: the 32-bit repository, the matching 32-bit drivers and Steam, plus GameMode (gamemode and
+  lib32-gamemode, the gamemode group, the gamemoded user service, and ananicy-cpp off while GameMode is used).
+  - Startup popup "More Tweak Tools": a Gaming Tweak Tool row (page: Performance) with its own Install / Launch button,
+    like Kiro TWM Tweak Tool.
+  - Performance page, Responsiveness tab: the GameMode install / enable / disable rows are gone. In their place one
+    line says GameMode moved to Gaming Tweak Tool (which also handles the ananicy-cpp clash), with Install / Launch
+    and the "enable the Nemesis repo" note while that repo is off.
+  - Pacman page: one hint under the multilib switch, no popup: "Turning this on for Steam? Gaming Tweak Tool also
+    installs the matching 32-bit drivers.", with Install / Launch.
 
 ### Technical Details
 - `_att_already_running()`: with `/tmp/att.lock` present it reads `/tmp/att.pid` and checks `/proc/<pid>/cmdline`
@@ -20,10 +30,34 @@
   stale lock with a dead pid → starts, "Stale ATT lock file removed"; second start while open → exits at once, one
   ATT left; after `kill -9` (lock left behind) → starts without a question, window shown.
 - The same change is in the twin archlinux-tweak-tool-nemesis.
+- `themer.py`: the Kiro TWM Tweak Tool helpers are generalised to `(package, name)`: `tool_installed`,
+  `tool_installable`, `launch_tool` (as the real user: `sudo -E -u <user> env HOME=...`, never root), `install_tool`,
+  `tool_button`, plus `make_tool_button(self, package, name, note=None)`, which builds the Install / Launch button and
+  re-checks its state on every `map` and after the install terminal closes. The `twm_*` functions stay as thin
+  wrappers, so `themer_gui.py` is unchanged. Constants `GAMING_TOOL` / `GAMING_TOOL_NAME` next to `TWM_TOOL`.
+- The popup, the Performance page and the Pacman page all use `make_tool_button`; the popup row for Kiro TWM Tweak
+  Tool uses it too (same behaviour as before).
+- Removed from `performance.py`: `get_real_user`, `get_gamemoded_user_status`, `get_gamemode_status_markup`,
+  `refresh_gamemode_status_label`, `refresh_gamemode_package_label`, `refresh_gamemode_service_buttons`,
+  `install_gamemode`, `remove_gamemode`, `enable_gamemode_service`, `disable_gamemode_service`, `GAMEMODE_PACKAGE`
+  and the now-unused `import pwd`. From `performance_gui.py`: the gamemode widgets and their lines in `_refresh` and
+  the Responsiveness refresh. The Dev page keeps `_pkg("gamemode")`: it is a generic package check.
+- 4 new strings translated in all 13 catalogs (0 fuzzy, 0 untranslated); `search_synonyms.json` gets steam / gaming
+  / gamemode / 32-bit aliases for Performance and Pacman; `search_index.json` regenerated.
+- Checked off-screen (xvfb, page modules built in a test window): the Performance Responsiveness tab and the Pacman
+  page render the new rows. The startup popup was not rendered.
 
 ### Files Modified
 - `usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py`
 - `usr/share/archlinux-tweak-tool/gui.py`
+- `usr/share/archlinux-tweak-tool/themer.py`
+- `usr/share/archlinux-tweak-tool/performance.py`
+- `usr/share/archlinux-tweak-tool/performance_gui.py`
+- `usr/share/archlinux-tweak-tool/pacman_gui.py`
+- `usr/share/archlinux-tweak-tool/search_index.json`
+- `search_synonyms.json`
+- `usr/share/doc/archlinux-tweak-tool/DEV_PAGE_GLOSSARY.md`
+- `po/*.po`, `po/archlinux-tweak-tool.pot`, `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`
 
 ## 2026.12.19
 

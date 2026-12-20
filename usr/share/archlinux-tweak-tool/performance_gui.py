@@ -4,6 +4,7 @@
 
 import functools
 from att_i18n import _
+import themer
 
 
 def _refresh(self, fn):
@@ -11,11 +12,10 @@ def _refresh(self, fn):
         irq_ok = fn.check_package_installed("irqbalance")
         ananicy_ok = fn.check_package_installed("ananicy-cpp")
         rules_ok = fn.check_package_installed("cachyos-ananicy-rules-git")
-        gm_ok = fn.check_package_installed("gamemode")
         pl_ok = fn.check_package_installed("preload")
-        fn.GLib.idle_add(_apply, irq_ok, ananicy_ok, rules_ok, gm_ok, pl_ok)
+        fn.GLib.idle_add(_apply, irq_ok, ananicy_ok, rules_ok, pl_ok)
 
-    def _apply(irq_ok, ananicy_ok, rules_ok, gm_ok, pl_ok):
+    def _apply(irq_ok, ananicy_ok, rules_ok, pl_ok):
         if irq_ok:
             self.irqbalance_package_label.set_markup(_("irqbalance package is <b>installed</b>"))
         else:
@@ -33,13 +33,6 @@ def _refresh(self, fn):
             self.ananicy_package_label.set_text(_("Install ananicy-cpp and cachyos-ananicy-rules-git"))
         self.enable_ananicy.set_sensitive(ananicy_ok)
         self.disable_ananicy.set_sensitive(ananicy_ok)
-
-        if gm_ok:
-            self.gamemode_package_label.set_markup(_("gamemode package is <b>installed</b>"))
-        else:
-            self.gamemode_package_label.set_text(_("Install gamemode"))
-        self.enable_gamemode.set_sensitive(gm_ok)
-        self.disable_gamemode.set_sensitive(gm_ok)
 
         if pl_ok:
             self.preload_package_label.set_markup(_("preload package is <b>installed</b>"))
@@ -445,44 +438,35 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
     hbox_gamemode_title_label.set_margin_end(10)
     hbox_gamemode_title.append(hbox_gamemode_title_label)
 
-    hbox_gamemode_install = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-    self.gamemode_package_label = Gtk.Label(xalign=0)
-    self.gamemode_package_label.set_text(_("Install gamemode"))
-    btn_install_gamemode = Gtk.Button(label=_("Install"))
-    btn_install_gamemode.connect("clicked", functools.partial(performance.install_gamemode, self))
-    btn_remove_gamemode = Gtk.Button(label=_("Remove"))
-    btn_remove_gamemode.connect("clicked", functools.partial(performance.remove_gamemode, self))
-    self.gamemode_package_label.set_margin_start(10)
-    self.gamemode_package_label.set_margin_end(10)
-    self.gamemode_package_label.set_hexpand(True)
-    hbox_gamemode_install.append(self.gamemode_package_label)
-    btn_install_gamemode.set_margin_start(10)
-    btn_install_gamemode.set_margin_end(10)
-    hbox_gamemode_install.append(btn_install_gamemode)
-    btn_remove_gamemode.set_margin_start(10)
-    btn_remove_gamemode.set_margin_end(10)
-    hbox_gamemode_install.append(btn_remove_gamemode)
+    # GameMode moved to Gaming Tweak Tool (Erik, 2026-12-20): it installs gamemode + lib32-gamemode, adds the
+    # user to the gamemode group, enables gamemoded and turns ananicy-cpp off while GameMode runs.
+    hbox_gamemode_gtt = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+    gamemode_gtt_label = Gtk.Label(xalign=0)
+    gamemode_gtt_label.set_wrap(True)
+    gamemode_gtt_label.set_text(
+        _(
+            "GameMode moved to Gaming Tweak Tool. It installs and enables GameMode for you"
+            " and turns ananicy-cpp off while GameMode is used, so the two do not clash."
+        )
+    )
+    gamemode_gtt_label.set_margin_start(10)
+    gamemode_gtt_label.set_margin_end(10)
+    gamemode_gtt_label.set_hexpand(True)
+    gamemode_repo_note_lbl = Gtk.Label(xalign=0)
+    gamemode_repo_note_lbl.set_markup(
+        _("<i>Enable the Nemesis repo (Pacman page) to install {name}</i>").format(name=themer.GAMING_TOOL)
+    )
+    gamemode_repo_note_lbl.set_margin_start(10)
+    gamemode_repo_note_lbl.set_margin_end(10)
+    btn_gamemode_gtt = themer.make_tool_button(self, themer.GAMING_TOOL, themer.GAMING_TOOL_NAME, gamemode_repo_note_lbl)
+    btn_gamemode_gtt.set_valign(Gtk.Align.CENTER)
+    btn_gamemode_gtt.set_margin_start(10)
+    btn_gamemode_gtt.set_margin_end(10)
+    hbox_gamemode_gtt.append(gamemode_gtt_label)
+    hbox_gamemode_gtt.append(btn_gamemode_gtt)
 
-    hbox_gamemode_service = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-    self.gamemode_status_label = Gtk.Label(xalign=0)
-    self.gamemode_status_label.set_markup(_("gamemode service : …"))
-    self.gamemode_status_label.set_margin_start(10)
-    self.gamemode_status_label.set_margin_end(10)
-    self.gamemode_status_label.set_hexpand(True)
-    self.enable_gamemode = Gtk.Button(label=_("Enable gamemode"))
-    self.enable_gamemode.connect("clicked", functools.partial(performance.enable_gamemode_service, self))
-    self.disable_gamemode = Gtk.Button(label=_("Disable gamemode"))
-    self.disable_gamemode.connect("clicked", functools.partial(performance.disable_gamemode_service, self))
-    hbox_gamemode_service.append(self.gamemode_status_label)
-    self.enable_gamemode.set_margin_start(10)
-    self.enable_gamemode.set_margin_end(10)
-    hbox_gamemode_service.append(self.enable_gamemode)
-    self.disable_gamemode.set_margin_start(10)
-    self.disable_gamemode.set_margin_end(10)
-    hbox_gamemode_service.append(self.disable_gamemode)
-
-    self.enable_gamemode.set_sensitive(False)
-    self.disable_gamemode.set_sensitive(False)
+    hbox_gamemode_repo_note = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
+    hbox_gamemode_repo_note.append(gamemode_repo_note_lbl)
 
     # ── Preload ────────────────────────────────────────────────────────────
 
@@ -622,14 +606,14 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
     vboxstack_power.append(hbox_irqbalance_install)
     vboxstack_power.append(hbox_irqbalance_service)
 
-    # ── Responsiveness sub-tab (Ananicy + GameMode + Preload) ──────────────
+    # ── Responsiveness sub-tab (Ananicy + GameMode pointer + Preload) ──────
     vboxstack_responsiveness.append(hbox_ananicy_title)
     vboxstack_responsiveness.append(hbox_ananicy_install)
     vboxstack_responsiveness.append(hbox_ananicy_service)
     vboxstack_responsiveness.append(hbox_sep_gamemode)
     vboxstack_responsiveness.append(hbox_gamemode_title)
-    vboxstack_responsiveness.append(hbox_gamemode_install)
-    vboxstack_responsiveness.append(hbox_gamemode_service)
+    vboxstack_responsiveness.append(hbox_gamemode_gtt)
+    vboxstack_responsiveness.append(hbox_gamemode_repo_note)
     vboxstack_responsiveness.append(hbox_sep_preload)
     vboxstack_responsiveness.append(hbox_preload_title)
     vboxstack_responsiveness.append(hbox_preload_install)
@@ -702,7 +686,6 @@ def gui(self, Gtk, vboxstack_performance, performance, fn):
         subtab_loaded["responsiveness"] = True
         _refresh(self, fn)
         self.ananicy_status_label.set_markup(performance.get_ananicy_status_markup())
-        self.gamemode_status_label.set_markup(performance.get_gamemode_status_markup())
         self.preload_status_label.set_markup(performance.get_preload_status_markup())
 
     def _refresh_storage_subtab():

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 21:54+0100\n"
+"POT-Creation-Date: 2026-12-20 16:36+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -67,7 +67,7 @@ msgstr "{name} <b>instalat</b>"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:673
 #: usr/share/archlinux-tweak-tool/iso.py:86
 #: usr/share/archlinux-tweak-tool/office.py:100
-#: usr/share/archlinux-tweak-tool/themer.py:31
+#: usr/share/archlinux-tweak-tool/themer.py:42
 #: usr/share/archlinux-tweak-tool/wallpaper.py:147
 #, python-brace-format
 msgid "{name} launched"
@@ -77,7 +77,7 @@ msgstr "{name} a fost lansat"
 #: usr/share/archlinux-tweak-tool/backup.py:51
 #: usr/share/archlinux-tweak-tool/celestial.py:332
 #: usr/share/archlinux-tweak-tool/office.py:113
-#: usr/share/archlinux-tweak-tool/themer.py:57
+#: usr/share/archlinux-tweak-tool/themer.py:56
 #, python-brace-format
 msgid "{name} installation started"
 msgstr "Instalarea {name} a început"
@@ -90,7 +90,7 @@ msgstr "Instalarea {name} a început"
 #: usr/share/archlinux-tweak-tool/fastfetch.py:632
 #: usr/share/archlinux-tweak-tool/iso.py:42
 #: usr/share/archlinux-tweak-tool/office.py:125
-#: usr/share/archlinux-tweak-tool/themer.py:65
+#: usr/share/archlinux-tweak-tool/themer.py:64
 #, python-brace-format
 msgid "{name} installed"
 msgstr "{name} instalat"
@@ -152,7 +152,7 @@ msgid "{name} disabled (current session)"
 msgstr "{name} dezactivat (sesiunea curentă)"
 
 #: usr/share/archlinux-tweak-tool/accessibility_gui.py:81
-#: usr/share/archlinux-tweak-tool/gui.py:452
+#: usr/share/archlinux-tweak-tool/gui.py:454
 msgid "Accessibility"
 msgstr "Accesibilitate"
 
@@ -214,10 +214,9 @@ msgstr "Lansează/Instalează"
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:119
 #: usr/share/archlinux-tweak-tool/office_gui.py:34
 #: usr/share/archlinux-tweak-tool/packages_gui.py:253
-#: usr/share/archlinux-tweak-tool/performance_gui.py:259
-#: usr/share/archlinux-tweak-tool/performance_gui.py:399
-#: usr/share/archlinux-tweak-tool/performance_gui.py:452
-#: usr/share/archlinux-tweak-tool/performance_gui.py:505
+#: usr/share/archlinux-tweak-tool/performance_gui.py:252
+#: usr/share/archlinux-tweak-tool/performance_gui.py:393
+#: usr/share/archlinux-tweak-tool/performance_gui.py:490
 #: usr/share/archlinux-tweak-tool/privacy.py:102
 #: usr/share/archlinux-tweak-tool/services_gui.py:408
 #: usr/share/archlinux-tweak-tool/software_gui.py:43
@@ -287,10 +286,8 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/ai_gui.py:289
 #: usr/share/archlinux-tweak-tool/ai_gui.py:316
 #: usr/share/archlinux-tweak-tool/ai_gui.py:342
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
-#: usr/share/archlinux-tweak-tool/performance_gui.py:397
-#: usr/share/archlinux-tweak-tool/performance_gui.py:450
-#: usr/share/archlinux-tweak-tool/performance_gui.py:503
+#: usr/share/archlinux-tweak-tool/performance_gui.py:391
+#: usr/share/archlinux-tweak-tool/performance_gui.py:488
 #: usr/share/archlinux-tweak-tool/services_gui.py:406
 #: usr/share/archlinux-tweak-tool/software_gui.py:222
 #: usr/share/archlinux-tweak-tool/software_gui.py:243
@@ -298,6 +295,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
+#: usr/share/archlinux-tweak-tool/themer.py:90
 msgid "Install"
 msgstr "Instalează"
 
@@ -737,7 +735,7 @@ msgstr "Instalarea openclaw a început"
 
 #: usr/share/archlinux-tweak-tool/ai_gui.py:13
 #: usr/share/archlinux-tweak-tool/dev_gui.py:532
-#: usr/share/archlinux-tweak-tool/gui.py:454
+#: usr/share/archlinux-tweak-tool/gui.py:456
 msgid "AI Tools"
 msgstr "Instrumente IA"
 
@@ -859,20 +857,20 @@ msgstr "alege dintre peste 300 de teme Alacritty sau creează altele noi"
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:551
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:554
 #: usr/share/archlinux-tweak-tool/dev_gui.py:777
-#: usr/share/archlinux-tweak-tool/gui.py:517
+#: usr/share/archlinux-tweak-tool/gui.py:519
 #: usr/share/archlinux-tweak-tool/shell_gui.py:227
 msgid "Shells"
 msgstr "Shell-uri"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:551
 #: usr/share/archlinux-tweak-tool/dev_gui.py:785
-#: usr/share/archlinux-tweak-tool/gui.py:519
+#: usr/share/archlinux-tweak-tool/gui.py:521
 msgid "Software"
 msgstr "Software"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:553
 #: usr/share/archlinux-tweak-tool/dev_gui.py:573
-#: usr/share/archlinux-tweak-tool/gui.py:475
+#: usr/share/archlinux-tweak-tool/gui.py:477
 msgid "Fastfetch"
 msgstr "Fastfetch"
 
@@ -885,25 +883,32 @@ msgid "configure the fish shell"
 msgstr "configurează shell-ul fish"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
+msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
+msgstr ""
+"configurează Steam: depozit pe 32 de biți, drivere pe 32 de biți potrivite, "
+"GameMode"
+
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
+#: usr/share/archlinux-tweak-tool/dev_gui.py:717
+#: usr/share/archlinux-tweak-tool/gui.py:510
+#: usr/share/archlinux-tweak-tool/performance_gui.py:51
+msgid "Performance"
+msgstr "Performanță"
+
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:562
 msgid "set screens, wallpaper and look of the Kiro X11 tiling WMs"
 msgstr ""
 "setează ecranele, imaginea de fundal și aspectul managerelor de ferestre "
 "tiling X11 Kiro"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:563
 #: usr/share/archlinux-tweak-tool/dev_gui.py:804
-#: usr/share/archlinux-tweak-tool/gui.py:527
-#: usr/share/archlinux-tweak-tool/themer_gui.py:120
+#: usr/share/archlinux-tweak-tool/gui.py:529
+#: usr/share/archlinux-tweak-tool/themer_gui.py:121
 msgid "Themer"
 msgstr "Themer"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:583
-#: usr/share/archlinux-tweak-tool/iso_gui.py:114
-#: usr/share/archlinux-tweak-tool/software_gui.py:556
-msgid "Launch"
-msgstr "Lansează"
-
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:593
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:590
 msgid ""
 "<i>They install from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
@@ -911,22 +916,22 @@ msgstr ""
 "<i>Se instalează din depozitul Nemesis: activează-l mai întâi în pagina "
 "Pacman.</i>"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:597
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:594
 msgid "Don't show this again"
 msgstr "Nu mai afișa acest mesaj"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:599
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:596
 #: usr/share/archlinux-tweak-tool/functions.py:917
 #: usr/share/archlinux-tweak-tool/funding.py:75
-#: usr/share/archlinux-tweak-tool/themer_gui.py:93
+#: usr/share/archlinux-tweak-tool/themer_gui.py:94
 msgid "Close"
 msgstr "Închide"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:621
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:618
 msgid "Nano Editor Colors"
 msgstr "Culorile editorului Nano"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:634
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:631
 msgid ""
 "ATT includes a <b>colorful nanorc</b>. Click one to choose — a backup of /"
 "etc/nanorc is always created first."
@@ -934,57 +939,35 @@ msgstr ""
 "ATT include un <b>nanorc colorat</b>. Fă clic pe unul pentru a-l alege: o "
 "copie de rezervă a /etc/nanorc este creată întotdeauna mai întâi."
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:659
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:656
 msgid "Keep default"
 msgstr "Păstrează setarea implicită"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:660
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:657
 msgid "Apply ATT colors"
 msgstr "Aplică culorile ATT"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:674
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:671
 #: usr/share/archlinux-tweak-tool/software.py:1212
 msgid "ATT nanorc applied to /etc/nanorc"
 msgstr "nanorc ATT aplicat în /etc/nanorc"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:677
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:674
 #: usr/share/archlinux-tweak-tool/software.py:1217
 msgid "Failed to apply ATT nanorc"
 msgstr "Aplicarea nanorc ATT a eșuat"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:768
-#: usr/share/archlinux-tweak-tool/desktopr.py:647
-msgid "Lock File Found"
-msgstr "Fișier de blocare găsit"
-
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:772
-msgid ""
-"The lock file has been found. This indicates there is already an instance of "
-"<b>ArchLinux Tweak Tool</b> running.\n"
-"Click yes to remove the lock file\n"
-"and try running ATT again"
-msgstr ""
-"Fișierul de blocare a fost găsit. Aceasta indică faptul că rulează deja o "
-"instanță a <b>ArchLinux Tweak Tool</b>.\n"
-"Apasă Da pentru a elimina fișierul de blocare\n"
-"și încearcă să pornești din nou ATT"
-
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:783
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:792
 msgid "Kernel Not Supported"
 msgstr "Kernel neacceptat"
 
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:787
+#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:796
 msgid ""
 "Your current kernel does not support basic os function calls. <b>ArchLinux "
 "Tweak Tool</b> requires these to work."
 msgstr ""
 "Kernelul tău actual nu acceptă apelurile de bază ale funcțiilor sistemului "
 "de operare. <b>ArchLinux Tweak Tool</b> are nevoie de ele pentru a funcționa."
-
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:816
-#: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:819
-msgid "You first need to close the existing application"
-msgstr "Mai întâi trebuie să închizi aplicația existentă"
 
 #: usr/share/archlinux-tweak-tool/att_i18n.py:133
 msgid "ATT is already open."
@@ -1042,7 +1025,7 @@ msgstr "_Deschide"
 
 #: usr/share/archlinux-tweak-tool/autostart.py:245
 #: usr/share/archlinux-tweak-tool/dev_gui.py:540
-#: usr/share/archlinux-tweak-tool/gui.py:458
+#: usr/share/archlinux-tweak-tool/gui.py:460
 msgid "Autostart"
 msgstr "Pornire automată"
 
@@ -1071,7 +1054,7 @@ msgid "Add"
 msgstr "Adaugă"
 
 #: usr/share/archlinux-tweak-tool/backup_gui.py:55
-#: usr/share/archlinux-tweak-tool/gui.py:460
+#: usr/share/archlinux-tweak-tool/gui.py:462
 msgid "Backup"
 msgstr "Copie de rezervă"
 
@@ -1240,7 +1223,7 @@ msgstr "<b>{pkg}</b> <small>: {blurb}</small>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:36
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:30
-#: usr/share/archlinux-tweak-tool/performance.py:773
+#: usr/share/archlinux-tweak-tool/performance.py:772
 msgid "unknown"
 msgstr "necunoscut"
 
@@ -1305,11 +1288,9 @@ msgstr "Temporizator de curățare (elimină perechile snap-pac): {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:82
 #: usr/share/archlinux-tweak-tool/functions.py:611
-#: usr/share/archlinux-tweak-tool/performance.py:55
-#: usr/share/archlinux-tweak-tool/performance.py:730
-#: usr/share/archlinux-tweak-tool/performance.py:771
-#: usr/share/archlinux-tweak-tool/performance.py:1653
-#: usr/share/archlinux-tweak-tool/performance.py:1667
+#: usr/share/archlinux-tweak-tool/performance.py:54
+#: usr/share/archlinux-tweak-tool/performance.py:729
+#: usr/share/archlinux-tweak-tool/performance.py:770
 msgid "disabled"
 msgstr "dezactivat"
 
@@ -1339,14 +1320,14 @@ msgstr "Instantaneele nu sunt încă configurate"
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:277
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:51
 #: usr/share/archlinux-tweak-tool/privacy_gui.py:85
-#: usr/share/archlinux-tweak-tool/themer_gui.py:31
-#: usr/share/archlinux-tweak-tool/themer_gui.py:89
+#: usr/share/archlinux-tweak-tool/themer_gui.py:32
+#: usr/share/archlinux-tweak-tool/themer_gui.py:90
 #, python-brace-format
 msgid "Install {name}"
 msgstr "Instalează {name}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:126
-#: usr/share/archlinux-tweak-tool/gui.py:464
+#: usr/share/archlinux-tweak-tool/gui.py:466
 msgid "Btrfs"
 msgstr "Btrfs"
 
@@ -1541,9 +1522,9 @@ msgstr "Instalează generatorul"
 
 #: usr/share/archlinux-tweak-tool/celestial.py:295
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:294
-#: usr/share/archlinux-tweak-tool/themer_gui.py:30
-#: usr/share/archlinux-tweak-tool/themer_gui.py:89
-#: usr/share/archlinux-tweak-tool/themer_gui.py:147
+#: usr/share/archlinux-tweak-tool/themer_gui.py:31
+#: usr/share/archlinux-tweak-tool/themer_gui.py:90
+#: usr/share/archlinux-tweak-tool/themer_gui.py:148
 #, python-brace-format
 msgid "Launch {name}"
 msgstr "Lansează {name}"
@@ -1563,7 +1544,7 @@ msgstr "Generatorul nu este instalat"
 #: usr/share/archlinux-tweak-tool/privacy.py:218
 #: usr/share/archlinux-tweak-tool/privacy.py:264
 #: usr/share/archlinux-tweak-tool/privacy.py:356
-#: usr/share/archlinux-tweak-tool/themer.py:22
+#: usr/share/archlinux-tweak-tool/themer.py:33
 #: usr/share/archlinux-tweak-tool/wallpaper.py:189
 #: usr/share/archlinux-tweak-tool/wallpaper.py:220
 #: usr/share/archlinux-tweak-tool/wallpaper.py:234
@@ -1577,7 +1558,7 @@ msgstr ""
 "Activează nemesis_repo în pagina Pacman pentru a instala temele celestial"
 
 #: usr/share/archlinux-tweak-tool/celestial_gui.py:31
-#: usr/share/archlinux-tweak-tool/gui.py:466
+#: usr/share/archlinux-tweak-tool/gui.py:468
 msgid "Celestial themes"
 msgstr "Teme celestial"
 
@@ -1696,7 +1677,7 @@ msgstr "Elimină generatorul"
 msgid "Uninstall the selected themes"
 msgstr "Dezinstalează temele selectate"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:34
+#: usr/share/archlinux-tweak-tool/desktopr.py:35
 #, python-brace-format
 msgid ""
 "Tip: install {package} from {repo} for extra {name} features and Kiro "
@@ -1705,12 +1686,12 @@ msgstr ""
 "Sfat: instalează {package} din {repo} pentru funcții {name} suplimentare și "
 "temele Kiro, pe calea cea mai simplă"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:610
+#: usr/share/archlinux-tweak-tool/desktopr.py:679
 #, python-brace-format
 msgid "{name} installed — one more step for correct theming"
 msgstr "{name} instalat: mai este un pas pentru o tematizare corectă"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:614
+#: usr/share/archlinux-tweak-tool/desktopr.py:683
 #, python-brace-format
 msgid ""
 "Your /etc/environment sets variables that override {name}'s own theme. Left "
@@ -1728,63 +1709,67 @@ msgstr ""
 "deconectează-te și conectează-te din nou:\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:628
-#: usr/share/archlinux-tweak-tool/desktopr.py:877
+#: usr/share/archlinux-tweak-tool/desktopr.py:697
+#: usr/share/archlinux-tweak-tool/desktopr.py:950
 #, python-brace-format
 msgid "{desktop} has been installed"
 msgstr "{desktop} a fost instalat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:650
+#: usr/share/archlinux-tweak-tool/desktopr.py:716
+msgid "Lock File Found"
+msgstr "Fișier de blocare găsit"
+
+#: usr/share/archlinux-tweak-tool/desktopr.py:719
 #, python-brace-format
 msgid "{name} lock file found, do you want to remove it and continue?"
 msgstr ""
 "Fișierul de blocare {name} a fost găsit, vrei să îl elimini și să continui?"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:692
+#: usr/share/archlinux-tweak-tool/desktopr.py:761
 #, python-brace-format
 msgid "Opening terminal for {desktop} installation..."
 msgstr "Se deschide terminalul pentru instalarea {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:864
-#: usr/share/archlinux-tweak-tool/desktopr.py:1207
+#: usr/share/archlinux-tweak-tool/desktopr.py:937
+#: usr/share/archlinux-tweak-tool/desktopr.py:1280
 msgid "This desktop is installed"
 msgstr "Acest desktop este instalat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:908
+#: usr/share/archlinux-tweak-tool/desktopr.py:981
 #, python-brace-format
 msgid "{desktop} failed — not found: {packages} — enable {repo} in Pacman tab"
 msgstr ""
 "Instalarea {desktop} a eșuat: pachetele {packages} nu au fost găsite: "
 "activează {repo} în fila Pacman"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:912
+#: usr/share/archlinux-tweak-tool/desktopr.py:985
 #, python-brace-format
 msgid "{desktop} installation failed — check console for details"
 msgstr "Instalarea {desktop} a eșuat: verifică consola pentru detalii"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:916
-#: usr/share/archlinux-tweak-tool/desktopr.py:1161
-#: usr/share/archlinux-tweak-tool/desktopr.py:1210
+#: usr/share/archlinux-tweak-tool/desktopr.py:989
+#: usr/share/archlinux-tweak-tool/desktopr.py:1234
+#: usr/share/archlinux-tweak-tool/desktopr.py:1283
 msgid "This desktop is NOT installed"
 msgstr "Acest desktop NU este instalat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:938
+#: usr/share/archlinux-tweak-tool/desktopr.py:1011
 #, python-brace-format
 msgid "Starting removal of {desktop}..."
 msgstr "Începe eliminarea {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1047
+#: usr/share/archlinux-tweak-tool/desktopr.py:1120
 #, python-brace-format
 msgid "No packages to safely remove for {desktop}"
 msgstr "Nu există pachete de eliminat în siguranță pentru {desktop}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1138
-#: usr/share/archlinux-tweak-tool/desktopr.py:1153
+#: usr/share/archlinux-tweak-tool/desktopr.py:1211
+#: usr/share/archlinux-tweak-tool/desktopr.py:1226
 #, python-brace-format
 msgid "{desktop} has been removed"
 msgstr "{desktop} a fost eliminat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1139
+#: usr/share/archlinux-tweak-tool/desktopr.py:1212
 msgid ""
 "We do not remove code from your home directory,\n"
 "only packages without dependencies"
@@ -1792,36 +1777,36 @@ msgstr ""
 "Nu eliminăm cod din dosarul tău home,\n"
 "doar pachetele fără dependențe"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1187
+#: usr/share/archlinux-tweak-tool/desktopr.py:1260
 #, python-brace-format
 msgid "Installed: {desktops}"
 msgstr "Instalate: {desktops}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1187
+#: usr/share/archlinux-tweak-tool/desktopr.py:1260
 msgid "No desktops installed"
 msgstr "Niciun desktop instalat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1219
+#: usr/share/archlinux-tweak-tool/desktopr.py:1292
 #, python-brace-format
 msgid "Enable {repos} before installing a desktop"
 msgstr "Activează {repos} înainte de a instala un desktop"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1231
+#: usr/share/archlinux-tweak-tool/desktopr.py:1304
 #, python-brace-format
 msgid "Installing {name} is a one-way operation"
 msgstr "Instalarea {name} este ireversibilă"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1235
+#: usr/share/archlinux-tweak-tool/desktopr.py:1308
 #, python-brace-format
 msgid "{name} cannot be removed through {app} once installed."
 msgstr "{name} nu poate fi eliminat prin {app} după instalare."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1237
+#: usr/share/archlinux-tweak-tool/desktopr.py:1310
 msgid "A fresh system reinstall is required to completely remove it."
 msgstr ""
 "Este necesară o reinstalare completă a sistemului pentru a-l elimina complet."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1246
+#: usr/share/archlinux-tweak-tool/desktopr.py:1319
 #, python-brace-format
 msgid ""
 "IMPORTANT — {name} theming:\n"
@@ -1839,7 +1824,7 @@ msgstr ""
 "conectează-te din nou:\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1261
+#: usr/share/archlinux-tweak-tool/desktopr.py:1334
 #, python-brace-format
 msgid ""
 "{name}: comment out the QT_*/GTK_THEME lines in /etc/environment to avoid "
@@ -1848,52 +1833,58 @@ msgstr ""
 "{name}: comentează liniile QT_*/GTK_THEME din /etc/environment pentru a "
 "evita probleme de tematizare"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1265
+#: usr/share/archlinux-tweak-tool/desktopr.py:1338
 msgid "Do you want to continue?"
 msgstr "Vrei să continui?"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1295
+#: usr/share/archlinux-tweak-tool/desktopr.py:1368
 #, python-brace-format
 msgid "{name} cannot be removed — reinstall system to switch DEs"
 msgstr ""
 "{name} nu poate fi eliminat: reinstalează sistemul pentru a schimba mediul "
 "desktop"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1301
+#: usr/share/archlinux-tweak-tool/desktopr.py:1374
 #, python-brace-format
 msgid "{desktop} is not installed"
 msgstr "{desktop} nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1319
+#: usr/share/archlinux-tweak-tool/desktopr.py:1381
+#: usr/share/archlinux-tweak-tool/wayland.py:200
+#, python-brace-format
+msgid "Cannot remove {name} — log out of it first"
+msgstr "Nu se poate elimina {name}: deconectează-te mai întâi din el"
+
+#: usr/share/archlinux-tweak-tool/desktopr.py:1399
 msgid "That desktop is not installed"
 msgstr "Acel desktop nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1384
-#: usr/share/archlinux-tweak-tool/desktopr.py:1405
+#: usr/share/archlinux-tweak-tool/desktopr.py:1467
+#: usr/share/archlinux-tweak-tool/desktopr.py:1488
 #, python-brace-format
 msgid "Starting {desktop} installation..."
 msgstr "Începe instalarea {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1390
+#: usr/share/archlinux-tweak-tool/desktopr.py:1473
 msgid "All desktops install sequence complete"
 msgstr "Secvența de instalare a tuturor desktopurilor s-a încheiat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1411
+#: usr/share/archlinux-tweak-tool/desktopr.py:1494
 msgid "All TWMs install sequence complete"
 msgstr "Secvența de instalare a tuturor TWM-urilor s-a încheiat"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1426
+#: usr/share/archlinux-tweak-tool/desktopr.py:1509
 #, python-brace-format
 msgid "Starting {desktop} removal..."
 msgstr "Începe eliminarea {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1432
+#: usr/share/archlinux-tweak-tool/desktopr.py:1515
 msgid "All desktops removed"
 msgstr "Toate desktopurile au fost eliminate"
 
 #: usr/share/archlinux-tweak-tool/desktopr_gui.py:30
 #: usr/share/archlinux-tweak-tool/dev_gui.py:550
-#: usr/share/archlinux-tweak-tool/gui.py:472
+#: usr/share/archlinux-tweak-tool/gui.py:474
 msgid "Desktop"
 msgstr "Desktop"
 
@@ -2026,7 +2017,7 @@ msgid "Session"
 msgstr "Sesiune"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:498
-#: usr/share/archlinux-tweak-tool/gui.py:525
+#: usr/share/archlinux-tweak-tool/gui.py:527
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:509
 msgid "System"
 msgstr "Sistem"
@@ -2040,56 +2031,50 @@ msgid "Icons"
 msgstr "Pictograme"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:593
-#: usr/share/archlinux-tweak-tool/gui.py:488
+#: usr/share/archlinux-tweak-tool/gui.py:490
 msgid "Kernels"
 msgstr "Kerneli"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:615
-#: usr/share/archlinux-tweak-tool/gui.py:490
+#: usr/share/archlinux-tweak-tool/gui.py:492
 msgid "Locale"
 msgstr "Setări regionale"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:622
-#: usr/share/archlinux-tweak-tool/gui.py:494
+#: usr/share/archlinux-tweak-tool/gui.py:496
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:54
 msgid "Maintenance"
 msgstr "Întreținere"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:629
-#: usr/share/archlinux-tweak-tool/gui.py:496
+#: usr/share/archlinux-tweak-tool/gui.py:498
 #: usr/share/archlinux-tweak-tool/network_gui.py:65
 #: usr/share/archlinux-tweak-tool/network_gui.py:436
 msgid "Network"
 msgstr "Rețea"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:643
-#: usr/share/archlinux-tweak-tool/gui.py:500
+#: usr/share/archlinux-tweak-tool/gui.py:502
 #: usr/share/archlinux-tweak-tool/iso_gui.py:84
 #: usr/share/archlinux-tweak-tool/packages_gui.py:20
 msgid "Packages"
 msgstr "Pachete"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:649
-#: usr/share/archlinux-tweak-tool/gui.py:502
+#: usr/share/archlinux-tweak-tool/gui.py:504
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:512
 msgid "Pacman"
 msgstr "Pacman"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:656
-#: usr/share/archlinux-tweak-tool/gui.py:504
+#: usr/share/archlinux-tweak-tool/gui.py:506
 msgid "Plymouth"
 msgstr "Plymouth"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:710
-#: usr/share/archlinux-tweak-tool/gui.py:506
+#: usr/share/archlinux-tweak-tool/gui.py:508
 msgid "Privacy"
 msgstr "Confidențialitate"
-
-#: usr/share/archlinux-tweak-tool/dev_gui.py:717
-#: usr/share/archlinux-tweak-tool/gui.py:508
-#: usr/share/archlinux-tweak-tool/performance_gui.py:58
-msgid "Performance"
-msgstr "Performanță"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:741
 msgid "<span foreground='orange'>&#9888; mismatch with tuned</span>"
@@ -2100,7 +2085,7 @@ msgid "SDDM"
 msgstr "SDDM"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:768
-#: usr/share/archlinux-tweak-tool/gui.py:515
+#: usr/share/archlinux-tweak-tool/gui.py:517
 #: usr/share/archlinux-tweak-tool/services_gui.py:77
 msgid "Services"
 msgstr "Servicii"
@@ -2111,12 +2096,12 @@ msgid "Themes"
 msgstr "Teme"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:817
-#: usr/share/archlinux-tweak-tool/gui.py:529
+#: usr/share/archlinux-tweak-tool/gui.py:531
 msgid "User"
 msgstr "Utilizator"
 
 #: usr/share/archlinux-tweak-tool/dev_gui.py:823
-#: usr/share/archlinux-tweak-tool/gui.py:531
+#: usr/share/archlinux-tweak-tool/gui.py:533
 #: usr/share/archlinux-tweak-tool/wallpaper_gui.py:34
 msgid "Wallpaper"
 msgstr "Fundal"
@@ -2252,7 +2237,7 @@ msgid "{name} is already installed"
 msgstr "{name} este deja instalat"
 
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:41
-#: usr/share/archlinux-tweak-tool/gui.py:306
+#: usr/share/archlinux-tweak-tool/gui.py:308
 msgid "Fastfetch Editor"
 msgstr "Editor Fastfetch"
 
@@ -2426,6 +2411,7 @@ msgid "Remove {name}"
 msgstr "Elimină {name}"
 
 #: usr/share/archlinux-tweak-tool/fastfetch_gui.py:287
+#: usr/share/archlinux-tweak-tool/performance_gui.py:457
 #, python-brace-format
 msgid "<i>Enable the Nemesis repo (Pacman page) to install {name}</i>"
 msgstr ""
@@ -2464,11 +2450,10 @@ msgstr ""
 "salvare.</i>"
 
 #: usr/share/archlinux-tweak-tool/functions.py:611
-#: usr/share/archlinux-tweak-tool/performance.py:37
-#: usr/share/archlinux-tweak-tool/performance.py:49
-#: usr/share/archlinux-tweak-tool/performance.py:730
-#: usr/share/archlinux-tweak-tool/performance.py:769
-#: usr/share/archlinux-tweak-tool/performance.py:1664
+#: usr/share/archlinux-tweak-tool/performance.py:36
+#: usr/share/archlinux-tweak-tool/performance.py:48
+#: usr/share/archlinux-tweak-tool/performance.py:729
+#: usr/share/archlinux-tweak-tool/performance.py:768
 msgid "<b>enabled</b>"
 msgstr "<b>activat</b>"
 
@@ -2526,78 +2511,78 @@ msgstr "{package} instalat"
 msgid "Error installing {package}: {error}"
 msgstr "Eroare la instalarea {package}: {error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1425
+#: usr/share/archlinux-tweak-tool/functions.py:1421
 #, python-brace-format
 msgid "File not found: {package}"
 msgstr "Fișierul nu a fost găsit: {package}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:1440
+#: usr/share/archlinux-tweak-tool/functions.py:1436
 #: usr/share/archlinux-tweak-tool/maintenance.py:604
 msgid "Installation started..."
 msgstr "Instalarea a început..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:1488
+#: usr/share/archlinux-tweak-tool/functions.py:1484
 #, python-brace-format
 msgid "Error removing {package}: {error}"
 msgstr "Eroare la eliminarea {package}: {error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2300
+#: usr/share/archlinux-tweak-tool/functions.py:2296
 msgid "Installing network discovery..."
 msgstr "Se instalează descoperirea în rețea..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2334
+#: usr/share/archlinux-tweak-tool/functions.py:2330
 msgid "Disabling network discovery..."
 msgstr "Se dezactivează descoperirea în rețea..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2365
+#: usr/share/archlinux-tweak-tool/functions.py:2361
 msgid "Installing samba..."
 msgstr "Se instalează samba..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2400
+#: usr/share/archlinux-tweak-tool/functions.py:2396
 msgid "Uninstalling samba..."
 msgstr "Se dezinstalează samba..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2443
+#: usr/share/archlinux-tweak-tool/functions.py:2439
 #, python-brace-format
 msgid "Allowing {label}..."
 msgstr "Se permite {label}..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2445
+#: usr/share/archlinux-tweak-tool/functions.py:2441
 #, python-brace-format
 msgid "Blocking {label}..."
 msgstr "Se blochează {label}..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2589
+#: usr/share/archlinux-tweak-tool/functions.py:2585
 msgid "Smb.conf has been saved"
 msgstr "Smb.conf a fost salvat"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2594
+#: usr/share/archlinux-tweak-tool/functions.py:2590
 msgid "Choose or create your own smb.conf"
 msgstr "Alege sau creează propriul smb.conf"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2664
+#: usr/share/archlinux-tweak-tool/functions.py:2660
 #, python-brace-format
 msgid "Shell changed to {shell} for user - logout"
 msgstr "Shell-ul a fost schimbat în {shell} pentru utilizator: deconectează-te"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3165
+#: usr/share/archlinux-tweak-tool/functions.py:3161
 msgid "URL copied to clipboard"
 msgstr "URL copiat în clipboard"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3168
+#: usr/share/archlinux-tweak-tool/functions.py:3164
 msgid "Install xclip to enable copy"
 msgstr "Instalează xclip pentru a activa copierea"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3199
+#: usr/share/archlinux-tweak-tool/functions.py:3195
 #, python-brace-format
 msgid "Open with {name}"
 msgstr "Deschide cu {name}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3204
+#: usr/share/archlinux-tweak-tool/functions.py:3200
 msgid "No browsers detected"
 msgstr "Nu s-a detectat niciun browser"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3211
+#: usr/share/archlinux-tweak-tool/functions.py:3207
 msgid "Copy URL"
 msgstr "Copiază URL"
 
@@ -2655,7 +2640,7 @@ msgstr ""
 msgid "on {distro}"
 msgstr "pe {distro}"
 
-#: usr/share/archlinux-tweak-tool/gui.py:318
+#: usr/share/archlinux-tweak-tool/gui.py:320
 msgid ""
 "fastfetch configuration file not found.\n"
 "Install <b>fastfetch</b> and enable it to use this tab."
@@ -2663,102 +2648,102 @@ msgstr ""
 "Fișierul de configurare fastfetch nu a fost găsit.\n"
 "Instalează <b>fastfetch</b> și activează-l pentru a folosi această filă."
 
-#: usr/share/archlinux-tweak-tool/gui.py:450
+#: usr/share/archlinux-tweak-tool/gui.py:452
 msgid "Dev"
 msgstr "Dezvoltare"
 
-#: usr/share/archlinux-tweak-tool/gui.py:456
+#: usr/share/archlinux-tweak-tool/gui.py:458
 #: usr/share/archlinux-tweak-tool/themes_gui.py:118
 msgid "Arc themes"
 msgstr "Teme Arc"
 
-#: usr/share/archlinux-tweak-tool/gui.py:473
+#: usr/share/archlinux-tweak-tool/gui.py:475
 #: usr/share/archlinux-tweak-tool/wayland_gui.py:154
 msgid "Desktop - Wayland"
 msgstr "Desktop - Wayland"
 
-#: usr/share/archlinux-tweak-tool/gui.py:479
+#: usr/share/archlinux-tweak-tool/gui.py:481
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:187
 msgid "Hybrid graphics"
 msgstr "Grafică hibridă"
 
-#: usr/share/archlinux-tweak-tool/gui.py:481
+#: usr/share/archlinux-tweak-tool/gui.py:483
 msgid "Icons Horst"
 msgstr "Pictograme Horst"
 
-#: usr/share/archlinux-tweak-tool/gui.py:482
+#: usr/share/archlinux-tweak-tool/gui.py:484
 msgid "Icons Neo Candy"
 msgstr "Pictograme Neo Candy"
 
-#: usr/share/archlinux-tweak-tool/gui.py:483
+#: usr/share/archlinux-tweak-tool/gui.py:485
 msgid "Icons Surfn"
 msgstr "Pictograme Surfn"
 
-#: usr/share/archlinux-tweak-tool/gui.py:486
+#: usr/share/archlinux-tweak-tool/gui.py:488
 #: usr/share/archlinux-tweak-tool/iso_gui.py:31
 msgid "ISO"
 msgstr "ISO"
 
-#: usr/share/archlinux-tweak-tool/gui.py:492
+#: usr/share/archlinux-tweak-tool/gui.py:494
 msgid "Logging"
 msgstr "Jurnalizare"
 
-#: usr/share/archlinux-tweak-tool/gui.py:498
+#: usr/share/archlinux-tweak-tool/gui.py:500
 #: usr/share/archlinux-tweak-tool/office_gui.py:49
 msgid "Office"
 msgstr "Birou"
 
-#: usr/share/archlinux-tweak-tool/gui.py:513
+#: usr/share/archlinux-tweak-tool/gui.py:515
 msgid "Sddm"
 msgstr "SDDM"
 
-#: usr/share/archlinux-tweak-tool/gui.py:523
+#: usr/share/archlinux-tweak-tool/gui.py:525
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:18
 msgid "Streamline"
 msgstr "Streamline"
 
-#: usr/share/archlinux-tweak-tool/gui.py:554
+#: usr/share/archlinux-tweak-tool/gui.py:556
 msgid "Restart ATT"
 msgstr "Repornește ATT"
 
-#: usr/share/archlinux-tweak-tool/gui.py:558
+#: usr/share/archlinux-tweak-tool/gui.py:560
 msgid "Quit ATT"
 msgstr "Ieși din ATT"
 
-#: usr/share/archlinux-tweak-tool/gui.py:561
+#: usr/share/archlinux-tweak-tool/gui.py:563
 msgid "♥ Support"
 msgstr "♥ Susține"
 
-#: usr/share/archlinux-tweak-tool/gui.py:564
+#: usr/share/archlinux-tweak-tool/gui.py:566
 msgid "Support the project"
 msgstr "Susține proiectul"
 
-#: usr/share/archlinux-tweak-tool/gui.py:566
+#: usr/share/archlinux-tweak-tool/gui.py:568
 msgid "Report a problem"
 msgstr "Raportează o problemă"
 
-#: usr/share/archlinux-tweak-tool/gui.py:574
+#: usr/share/archlinux-tweak-tool/gui.py:576
 #: usr/share/archlinux-tweak-tool/locale_gui.py:346
 #, python-brace-format
 msgid "System ({language})"
 msgstr "Sistem ({language})"
 
-#: usr/share/archlinux-tweak-tool/gui.py:577
+#: usr/share/archlinux-tweak-tool/gui.py:579
 #: usr/share/archlinux-tweak-tool/locale_gui.py:342
 #: usr/share/archlinux-tweak-tool/locale_gui.py:396
 msgid "Language"
 msgstr "Limbă"
 
-#: usr/share/archlinux-tweak-tool/gui.py:586
+#: usr/share/archlinux-tweak-tool/gui.py:588
 msgid "Saved. ATT shows the new language when it starts again."
 msgstr "Salvat. ATT va afișa noua limbă la următoarea pornire."
 
-#: usr/share/archlinux-tweak-tool/gui.py:650
+#: usr/share/archlinux-tweak-tool/gui.py:652
 #, python-brace-format
 msgid "No page matches '{text}'"
 msgstr "Nicio pagină nu se potrivește cu „{text}”"
 
-#: usr/share/archlinux-tweak-tool/gui.py:654
+#: usr/share/archlinux-tweak-tool/gui.py:656
 msgid "Search (Enter)"
 msgstr "Caută (Enter)"
 
@@ -3386,12 +3371,12 @@ msgid "Add apps"
 msgstr "Adaugă aplicații"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:86
-#: usr/share/archlinux-tweak-tool/performance_gui.py:647
+#: usr/share/archlinux-tweak-tool/performance_gui.py:632
 msgid "Build"
 msgstr "Construiește"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:87
-#: usr/share/archlinux-tweak-tool/performance.py:1056
+#: usr/share/archlinux-tweak-tool/performance.py:1055
 msgid "Done"
 msgstr "Gata"
 
@@ -3399,6 +3384,12 @@ msgstr "Gata"
 #, python-brace-format
 msgid "{label} — screenshot coming soon"
 msgstr "{label}: captură de ecran în curând"
+
+#: usr/share/archlinux-tweak-tool/iso_gui.py:114
+#: usr/share/archlinux-tweak-tool/software_gui.py:556
+#: usr/share/archlinux-tweak-tool/themer.py:90
+msgid "Launch"
+msgstr "Lansează"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:118
 msgid "Launch Kiro ISO Builder"
@@ -5412,7 +5403,8 @@ msgid "Scanning"
 msgstr "Scanare"
 
 #: usr/share/archlinux-tweak-tool/office.py:107
-#: usr/share/archlinux-tweak-tool/themer.py:52
+#: usr/share/archlinux-tweak-tool/themer.py:51
+#: usr/share/archlinux-tweak-tool/themer.py:95
 #, python-brace-format
 msgid "{name} needs the {repo} repo — enable it on the Pacman page"
 msgstr "{name} are nevoie de depozitul {repo}: activează-l în pagina Pacman"
@@ -5744,35 +5736,35 @@ msgstr "Nu s-a găsit un pachet instalat pentru {binary}"
 msgid "Opening terminal to remove {pkg}"
 msgstr "Se deschide terminalul pentru a elimina {pkg}"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:69
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:70
 msgid "<b>AUR check</b>"
 msgstr "<b>Verificare AUR</b>"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:74
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:75
 msgid "Check AUR packages before paru or yay builds them"
 msgstr "Verifică pachetele AUR înainte ca paru sau yay să le compileze"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:87
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:88
 msgid "Install cachyos-pi-scan"
 msgstr "Instalează cachyos-pi-scan"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:104
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:105
 msgid "Neither paru nor yay is installed."
 msgstr "Nici paru, nici yay nu este instalat."
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:106
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:107
 msgid ""
 "Your paru.conf already runs another PreBuildCommand; ATT leaves it alone."
 msgstr "paru.conf rulează deja alt PreBuildCommand; ATT nu îl modifică."
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:108
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:109
 msgid ""
 "cachyos-pi-scan is not installed, so paru and yay build without the check."
 msgstr ""
 "cachyos-pi-scan nu este instalat, așa că paru și yay compilează fără "
 "verificare."
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:112
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:113
 msgid ""
 "Shows the risky lines of a PKGBUILD (download-and-run, reading ~/.ssh, "
 "unverified sources) and asks before building when something is dangerous. A "
@@ -5782,326 +5774,334 @@ msgstr ""
 "~/.ssh, surse neverificate) și întreabă înainte de compilare când ceva este "
 "periculos. Un ajutor la citire, nu o garanție."
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:126
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:127
 #, python-brace-format
 msgid "Another PreBuildCommand is set in {files}; left alone."
 msgstr "În {files} este deja setat alt PreBuildCommand; lăsat neschimbat."
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:128
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:129
 msgid "AUR check switched on"
 msgstr "Verificarea AUR a fost pornită"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:130
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:131
 msgid "AUR check switched off"
 msgstr "Verificarea AUR a fost oprită"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:162
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:163
 msgid "Pacman Config Editor"
 msgstr "Editor de configurare Pacman"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:173
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:174
 msgid "Update pacman databases"
 msgstr "Actualizează bazele de date pacman"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:178
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:179
 #, python-brace-format
 msgid "ParallelDownloads: {value}"
 msgstr "ParallelDownloads: {value}"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:183
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:184
 msgid "Apply custom repo"
 msgstr "Aplică depozitul personalizat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:185
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:186
 msgid "Reset your pacman local"
 msgstr "Resetează configurația locală pacman"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:187
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:188
 msgid "Reset pacman ATT"
 msgstr "Resetează pacman ATT"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:189
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:190
 msgid "Blank pacman (auto reboot) and select"
 msgstr "Golește configurația pacman (repornire automată) și selectează una"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:191
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:192
 msgid "Edit pacman.conf in terminal"
 msgstr "Editează pacman.conf în terminal"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:198
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:199
 msgid "<b>Arch Linux repos</b>"
 msgstr "<b>Depozite Arch Linux</b>"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:203
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:204
 msgid "# Enable Arch Linux core testing repo"
 msgstr "# Activează depozitul core-testing Arch Linux"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:208
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:209
 msgid "Enable Arch Linux core repo"
 msgstr "Activează depozitul core Arch Linux"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:213
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:214
 msgid "# Enable Arch Linux extra-testing repo"
 msgstr "# Activează depozitul extra-testing Arch Linux"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:218
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:219
 msgid "Enable Arch Linux extra repo"
 msgstr "Activează depozitul extra Arch Linux"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:223
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:224
 msgid "# Enable Arch Linux multilib testing repo"
 msgstr "# Activează depozitul multilib-testing Arch Linux"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:228
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:229
 msgid "Enable Arch Linux multilib repo"
 msgstr "Activează depozitul multilib Arch Linux"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:234
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:235
 msgid "<b>Other repos</b>"
 msgstr "<b>Alte depozite</b>"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:239
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:240
 msgid "Enable Nemesis repo"
 msgstr "Activează depozitul Nemesis"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:244
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:245
 msgid "Enable Chaotic-Aur repo"
 msgstr "Activează depozitul Chaotic-AUR"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:249
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:250
 msgid "Enable CachyOS repo"
 msgstr "Activează depozitul CachyOS"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:254
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:255
 msgid "<b>Add custom repo to pacman.conf</b>"
 msgstr "<b>Adaugă un depozit personalizat în pacman.conf</b>"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:421
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:328
+msgid ""
+"<i>Turning this on for Steam? Gaming Tweak Tool also installs the matching "
+"32-bit drivers.</i>"
+msgstr ""
+"<i>Îl activezi pentru Steam? Gaming Tweak Tool instalează și driverele pe 32 "
+"de biți potrivite.</i>"
+
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:440
 msgid "<b>AUR Helper</b>"
 msgstr "<b>Asistent AUR</b>"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:442
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:461
 msgid "Chaotic-Aur repo: disabled"
 msgstr "Depozitul Chaotic-AUR: dezactivat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:442
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:461
 msgid "Chaotic-Aur repo: enabled"
 msgstr "Depozitul Chaotic-AUR: activat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:446
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:465
 msgid "Nemesis repo: disabled"
 msgstr "Depozitul Nemesis: dezactivat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:446
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:465
 msgid "Nemesis repo: enabled"
 msgstr "Depozitul Nemesis: activat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:464
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:483
 msgid "Remove yay-git"
 msgstr "Elimină yay-git"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:469
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:488
 msgid "yay-git removed"
 msgstr "yay-git eliminat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:474
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:493
 msgid "Install yay-git"
 msgstr "Instalează yay-git"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:480
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:489
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:499
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:508
 #: usr/share/archlinux-tweak-tool/software.py:441
 msgid "yay-git installed"
 msgstr "yay-git instalat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:495
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:514
 msgid "Remove paru-git"
 msgstr "Elimină paru-git"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:500
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:519
 msgid "paru-git removed"
 msgstr "paru-git eliminat"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:505
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:524
 msgid "Install paru-git"
 msgstr "Instalează paru-git"
 
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:511
-#: usr/share/archlinux-tweak-tool/pacman_gui.py:520
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:530
+#: usr/share/archlinux-tweak-tool/pacman_gui.py:539
 #: usr/share/archlinux-tweak-tool/software.py:476
 msgid "paru-git installed"
 msgstr "paru-git instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:62
+#: usr/share/archlinux-tweak-tool/performance.py:61
 #, python-brace-format
 msgid "Tuned service : {tuned}   Tuned-PPD service : {tuned_ppd}"
 msgstr "Serviciul Tuned: {tuned}   Serviciul Tuned-PPD: {tuned_ppd}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:72
-#: usr/share/archlinux-tweak-tool/performance_gui.py:689
+#: usr/share/archlinux-tweak-tool/performance.py:71
+#: usr/share/archlinux-tweak-tool/performance_gui.py:674
 #, python-brace-format
 msgid "tuned service : {status}"
 msgstr "Serviciul tuned: {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:77
-#: usr/share/archlinux-tweak-tool/performance_gui.py:692
+#: usr/share/archlinux-tweak-tool/performance.py:76
+#: usr/share/archlinux-tweak-tool/performance_gui.py:677
 #, python-brace-format
 msgid "tuned-ppd service : {status}"
 msgstr "Serviciul tuned-ppd: {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:96
+#: usr/share/archlinux-tweak-tool/performance.py:95
 #, python-brace-format
 msgid "{tuned_package} is already installed"
 msgstr "{tuned_package} este deja instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:139
+#: usr/share/archlinux-tweak-tool/performance.py:138
 #, python-brace-format
 msgid "{tuned_package} installed"
 msgstr "{tuned_package} instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:145
-#: usr/share/archlinux-tweak-tool/performance.py:273
+#: usr/share/archlinux-tweak-tool/performance.py:144
+#: usr/share/archlinux-tweak-tool/performance.py:272
 #, python-brace-format
 msgid "{package} installation failed or was cancelled"
 msgstr "Instalarea {package} a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:161
-#: usr/share/archlinux-tweak-tool/performance.py:342
+#: usr/share/archlinux-tweak-tool/performance.py:160
+#: usr/share/archlinux-tweak-tool/performance.py:341
 #, python-brace-format
 msgid "{tuned_package} is not installed"
 msgstr "{tuned_package} nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:168
+#: usr/share/archlinux-tweak-tool/performance.py:167
 #, python-brace-format
 msgid "{ppd} depends on {tuned} — remove {ppd} first"
 msgstr "{ppd} depinde de {tuned}: elimină mai întâi {ppd}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:200
+#: usr/share/archlinux-tweak-tool/performance.py:199
 #, python-brace-format
 msgid "{tuned_package} has been removed"
 msgstr "{tuned_package} a fost eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:206
-#: usr/share/archlinux-tweak-tool/performance.py:325
+#: usr/share/archlinux-tweak-tool/performance.py:205
+#: usr/share/archlinux-tweak-tool/performance.py:324
 #, python-brace-format
 msgid "{package} removal failed or was cancelled"
 msgstr "Eliminarea {package} a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:225
+#: usr/share/archlinux-tweak-tool/performance.py:224
 #, python-brace-format
 msgid "{tuned_ppd_package} is already installed"
 msgstr "{tuned_ppd_package} este deja instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:237
+#: usr/share/archlinux-tweak-tool/performance.py:236
 msgid "power-profiles-daemon removed"
 msgstr "power-profiles-daemon eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:267
+#: usr/share/archlinux-tweak-tool/performance.py:266
 #, python-brace-format
 msgid "{tuned_ppd_package} installed"
 msgstr "{tuned_ppd_package} instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:288
-#: usr/share/archlinux-tweak-tool/performance.py:347
+#: usr/share/archlinux-tweak-tool/performance.py:287
+#: usr/share/archlinux-tweak-tool/performance.py:346
 #, python-brace-format
 msgid "{tuned_ppd_package} is not installed"
 msgstr "{tuned_ppd_package} nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:319
+#: usr/share/archlinux-tweak-tool/performance.py:318
 #, python-brace-format
 msgid "{tuned_ppd_package} has been removed"
 msgstr "{tuned_ppd_package} a fost eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:340
+#: usr/share/archlinux-tweak-tool/performance.py:339
 #, python-brace-format
 msgid "{tuned_package} is <b>installed</b>"
 msgstr "{tuned_package} este <b>instalat</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:345
+#: usr/share/archlinux-tweak-tool/performance.py:344
 #, python-brace-format
 msgid "{tuned_ppd_package} is <b>installed</b>"
 msgstr "{tuned_ppd_package} este <b>instalat</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:392
+#: usr/share/archlinux-tweak-tool/performance.py:391
 msgid "Enabling tuned..."
 msgstr "Se activează tuned..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:397
+#: usr/share/archlinux-tweak-tool/performance.py:396
 msgid "tuned has been enabled and started"
 msgstr "tuned a fost activat și pornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:419
+#: usr/share/archlinux-tweak-tool/performance.py:418
 msgid "Disabling tuned..."
 msgstr "Se dezactivează tuned..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:424
+#: usr/share/archlinux-tweak-tool/performance.py:423
 msgid "tuned has been disabled and stopped"
 msgstr "tuned a fost dezactivat și oprit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:449
+#: usr/share/archlinux-tweak-tool/performance.py:448
 msgid "Enabling tuned-ppd..."
 msgstr "Se activează tuned-ppd..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:454
+#: usr/share/archlinux-tweak-tool/performance.py:453
 msgid "tuned-ppd has been enabled and started"
 msgstr "tuned-ppd a fost activat și pornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:476
+#: usr/share/archlinux-tweak-tool/performance.py:475
 msgid "Disabling tuned-ppd..."
 msgstr "Se dezactivează tuned-ppd..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:481
+#: usr/share/archlinux-tweak-tool/performance.py:480
 msgid "tuned-ppd has been disabled and stopped"
 msgstr "tuned-ppd a fost dezactivat și oprit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:504
+#: usr/share/archlinux-tweak-tool/performance.py:503
 msgid "Restarting Tuned..."
 msgstr "Se repornește Tuned..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:510
+#: usr/share/archlinux-tweak-tool/performance.py:509
 msgid "Tuned has been restarted"
 msgstr "Tuned a fost repornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:533
+#: usr/share/archlinux-tweak-tool/performance.py:532
 msgid "Restarting Tuned-PPD..."
 msgstr "Se repornește Tuned-PPD..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:539
+#: usr/share/archlinux-tweak-tool/performance.py:538
 msgid "Tuned-PPD has been restarted"
 msgstr "Tuned-PPD a fost repornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:619
+#: usr/share/archlinux-tweak-tool/performance.py:618
 #, python-brace-format
 msgid "Active profile: <b>{profile}</b> ({status})"
 msgstr "Profil activ: <b>{profile}</b> ({status})"
 
-#: usr/share/archlinux-tweak-tool/performance.py:623
+#: usr/share/archlinux-tweak-tool/performance.py:622
 msgid "No active profile"
 msgstr "Niciun profil activ"
 
-#: usr/share/archlinux-tweak-tool/performance.py:664
+#: usr/share/archlinux-tweak-tool/performance.py:663
 msgid "No profile selected"
 msgstr "Niciun profil selectat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:680
+#: usr/share/archlinux-tweak-tool/performance.py:679
 msgid "tuned-adm is not installed"
 msgstr "tuned-adm nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:697
+#: usr/share/archlinux-tweak-tool/performance.py:696
 #, python-brace-format
 msgid "Could not set tuned profile to {profile_name}"
 msgstr "Nu s-a putut seta profilul tuned la {profile_name}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:703
+#: usr/share/archlinux-tweak-tool/performance.py:702
 #, python-brace-format
 msgid "Tuned profile set to {profile_name}"
 msgstr "Profilul tuned a fost setat la {profile_name}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:706
+#: usr/share/archlinux-tweak-tool/performance.py:705
 msgid "Could not set tuned profile"
 msgstr "Nu s-a putut seta profilul tuned"
 
-#: usr/share/archlinux-tweak-tool/performance.py:734
+#: usr/share/archlinux-tweak-tool/performance.py:733
 #, python-brace-format
 msgid ""
 "Enable zram compressed RAM swap - installs zram-generator\n"
@@ -6110,7 +6110,7 @@ msgstr ""
 "Activează swap-ul RAM comprimat zram: instalează zram-generator\n"
 "Serviciul ZRAM : {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:775
+#: usr/share/archlinux-tweak-tool/performance.py:774
 #, python-brace-format
 msgid ""
 "Enable weekly TRIM for SSD/NVMe drives with fstrim.timer\n"
@@ -6119,7 +6119,7 @@ msgstr ""
 "Activează TRIM săptămânal pentru unitățile SSD/NVMe cu fstrim.timer\n"
 "fstrim.timer : {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:789
+#: usr/share/archlinux-tweak-tool/performance.py:788
 #, python-brace-format
 msgid ""
 "Balance hardware interrupts across CPUs\n"
@@ -6128,113 +6128,113 @@ msgstr ""
 "Echilibrează întreruperile hardware între procesoare\n"
 "Serviciul irqbalance : {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:811
+#: usr/share/archlinux-tweak-tool/performance.py:810
 #: usr/share/archlinux-tweak-tool/performance_gui.py:20
 msgid "irqbalance package is <b>installed</b>"
 msgstr "Pachetul irqbalance este <b>instalat</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:814
+#: usr/share/archlinux-tweak-tool/performance.py:813
 #: usr/share/archlinux-tweak-tool/performance_gui.py:22
-#: usr/share/archlinux-tweak-tool/performance_gui.py:343
-#: usr/share/archlinux-tweak-tool/performance_gui.py:344
+#: usr/share/archlinux-tweak-tool/performance_gui.py:337
+#: usr/share/archlinux-tweak-tool/performance_gui.py:338
 msgid "Install irqbalance"
 msgstr "Instalează irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance.py:875
+#: usr/share/archlinux-tweak-tool/performance.py:874
 msgid "Enabling zram..."
 msgstr "Se activează zram..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:881
+#: usr/share/archlinux-tweak-tool/performance.py:880
 #, python-brace-format
 msgid "zram enabled ({size})"
 msgstr "zram activat ({size})"
 
-#: usr/share/archlinux-tweak-tool/performance.py:932
+#: usr/share/archlinux-tweak-tool/performance.py:931
 msgid "Disabling zram..."
 msgstr "Se dezactivează zram..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:938
+#: usr/share/archlinux-tweak-tool/performance.py:937
 msgid "zram disabled"
 msgstr "zram dezactivat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1003
+#: usr/share/archlinux-tweak-tool/performance.py:1002
 #, python-brace-format
 msgid "Swap file {path} - {size} <b>present</b> - pick a size to resize it"
 msgstr ""
 "Fișier swap {path} - {size} <b>prezent</b> - alege o dimensiune pentru a-l "
 "redimensiona"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1006
-#: usr/share/archlinux-tweak-tool/performance_gui.py:248
+#: usr/share/archlinux-tweak-tool/performance.py:1005
+#: usr/share/archlinux-tweak-tool/performance_gui.py:241
 msgid "Create or resize the swap file"
 msgstr "Creează sau redimensionează fișierul swap"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1047
+#: usr/share/archlinux-tweak-tool/performance.py:1046
 #, python-brace-format
 msgid "Swap file active: {path}"
 msgstr "Fișier swap activ: {path}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1048
+#: usr/share/archlinux-tweak-tool/performance.py:1047
 #, python-brace-format
 msgid "Added {path} to /etc/fstab"
 msgstr "{path} adăugat în /etc/fstab"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1049
+#: usr/share/archlinux-tweak-tool/performance.py:1048
 #, python-brace-format
 msgid "Backup: {path}"
 msgstr "Copie de rezervă: {path}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1050
+#: usr/share/archlinux-tweak-tool/performance.py:1049
 #, python-brace-format
 msgid "Current size: {size}"
 msgstr "Dimensiune actuală: {size}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1051
+#: usr/share/archlinux-tweak-tool/performance.py:1050
 #, python-brace-format
 msgid "Deleted {path}"
 msgstr "{path} șters"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1052
+#: usr/share/archlinux-tweak-tool/performance.py:1051
 #, python-brace-format
 msgid "Deleting {path}..."
 msgstr "Se șterge {path}..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1053
+#: usr/share/archlinux-tweak-tool/performance.py:1052
 msgid "Root is encrypted (LUKS): the swap file is encrypted with it"
 msgstr "Rădăcina este criptată (LUKS): fișierul swap este criptat odată cu ea"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1054
+#: usr/share/archlinux-tweak-tool/performance.py:1053
 #, python-brace-format
 msgid "Filesystem: {fstype}"
 msgstr "Sistem de fișiere: {fstype}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1055
+#: usr/share/archlinux-tweak-tool/performance.py:1054
 #, python-brace-format
 msgid "Swap file found: {path}"
 msgstr "Fișier swap găsit: {path}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1057
+#: usr/share/archlinux-tweak-tool/performance.py:1056
 msgid "Hibernation"
 msgstr "Hibernare"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1058
+#: usr/share/archlinux-tweak-tool/performance.py:1057
 msgid "Swap file: remove"
 msgstr "Fișier swap: eliminare"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1059
+#: usr/share/archlinux-tweak-tool/performance.py:1058
 msgid "Replacing the swap file"
 msgstr "Se înlocuiește fișierul swap"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1060
+#: usr/share/archlinux-tweak-tool/performance.py:1059
 msgid "Swap file: create or resize"
 msgstr "Fișier swap: creare sau redimensionare"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1061
+#: usr/share/archlinux-tweak-tool/performance.py:1060
 #, python-brace-format
 msgid "{path} is already in /etc/fstab (kept as it was)"
 msgstr "{path} este deja în /etc/fstab (lăsat neschimbat)"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1062
+#: usr/share/archlinux-tweak-tool/performance.py:1061
 #, python-brace-format
 msgid ""
 "Running kernel now uses resume_offset={offset} (hibernation works without a "
@@ -6243,7 +6243,7 @@ msgstr ""
 "Kernelul care rulează folosește acum resume_offset={offset} (hibernarea "
 "funcționează fără repornire)"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1063
+#: usr/share/archlinux-tweak-tool/performance.py:1062
 #, python-brace-format
 msgid ""
 "{old} sits on the btrfs root subvolume (snapshots include it) - moving it to "
@@ -6252,17 +6252,17 @@ msgstr ""
 "{old} se află pe subvolumul rădăcină btrfs (instantaneele îl includ) - se "
 "mută în {new}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1064
+#: usr/share/archlinux-tweak-tool/performance.py:1063
 #, python-brace-format
 msgid "No swap file yet - a new one goes to {path}"
 msgstr "Încă nu există fișier swap - unul nou va fi creat în {path}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1065
+#: usr/share/archlinux-tweak-tool/performance.py:1064
 #, python-brace-format
 msgid "New size: {size}"
 msgstr "Dimensiune nouă: {size}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1066
+#: usr/share/archlinux-tweak-tool/performance.py:1065
 #, python-brace-format
 msgid ""
 "resume_offset={offset} is on the kernel line, but no boot file holds it."
@@ -6270,55 +6270,55 @@ msgstr ""
 "resume_offset={offset} este pe linia kernelului, dar niciun fișier de "
 "pornire nu îl conține."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1067
+#: usr/share/archlinux-tweak-tool/performance.py:1066
 msgid "No resume_offset= on the kernel line - no boot file to update"
 msgstr ""
 "Nu există resume_offset= pe linia kernelului - niciun fișier de pornire de "
 "actualizat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1068
+#: usr/share/archlinux-tweak-tool/performance.py:1067
 #, python-brace-format
 msgid "Not enough free space on {path}: {free} free, {needed} needed"
 msgstr "Spațiu liber insuficient pe {path}: {free} liber, {needed} necesar"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1069
+#: usr/share/archlinux-tweak-tool/performance.py:1068
 msgid "No swap file found - nothing to do"
 msgstr "Nu s-a găsit niciun fișier swap - nimic de făcut"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1070
+#: usr/share/archlinux-tweak-tool/performance.py:1069
 #, python-brace-format
 msgid "resume_offset={offset} is still right"
 msgstr "resume_offset={offset} este încă corect"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1071
+#: usr/share/archlinux-tweak-tool/performance.py:1070
 #, python-brace-format
 msgid "Removed the old {path} line"
 msgstr "Linia veche {path} a fost eliminată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1072
+#: usr/share/archlinux-tweak-tool/performance.py:1071
 msgid "Press Enter to close..."
 msgstr "Apasă Enter pentru a închide..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1073
+#: usr/share/archlinux-tweak-tool/performance.py:1072
 msgid "Rebuilding the initramfs / UKI..."
 msgstr "Se reconstruiește initramfs / UKI..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1074
+#: usr/share/archlinux-tweak-tool/performance.py:1073
 #, python-brace-format
 msgid "Regenerating {path}..."
 msgstr "Se regenerează {path}..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1075
+#: usr/share/archlinux-tweak-tool/performance.py:1074
 #, python-brace-format
 msgid "Removed {path} from /etc/fstab (backup: {backup})"
 msgstr "{path} eliminat din /etc/fstab (copie de rezervă: {backup})"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1076
+#: usr/share/archlinux-tweak-tool/performance.py:1075
 #, python-brace-format
 msgid "Running {command}..."
 msgstr "Se rulează {command}..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1077
+#: usr/share/archlinux-tweak-tool/performance.py:1076
 #, python-brace-format
 msgid ""
 "Set resume_offset={offset} in your bootloader by hand, or hibernate will not "
@@ -6327,7 +6327,7 @@ msgstr ""
 "Setează manual resume_offset={offset} în bootloader, altfel revenirea din "
 "hibernare nu va funcționa."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1078
+#: usr/share/archlinux-tweak-tool/performance.py:1077
 #, python-brace-format
 msgid ""
 "The swap file is smaller than RAM ({size}): hibernation may fail when memory "
@@ -6336,12 +6336,12 @@ msgstr ""
 "Fișierul swap este mai mic decât RAM-ul ({size}): hibernarea poate eșua când "
 "memoria este plină"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1079
+#: usr/share/archlinux-tweak-tool/performance.py:1078
 #, python-brace-format
 msgid "Free space OK ({free} free)"
 msgstr "Spațiu liber OK ({free} liber)"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1080
+#: usr/share/archlinux-tweak-tool/performance.py:1079
 msgid ""
 "The kernel line still has resume_offset=: hibernation will not work without "
 "a swap file"
@@ -6349,104 +6349,104 @@ msgstr ""
 "Linia kernelului are încă resume_offset=: fără fișier swap hibernarea nu va "
 "funcționa"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1081
+#: usr/share/archlinux-tweak-tool/performance.py:1080
 #, python-brace-format
 msgid "Creating subvolume {path} (kept out of snapshots of /)..."
 msgstr "Se creează subvolumul {path} (exclus din instantaneele lui /)..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1082
+#: usr/share/archlinux-tweak-tool/performance.py:1081
 #, python-brace-format
 msgid "Turning off {path} (pages move back to RAM)..."
 msgstr "Se dezactivează {path} (paginile revin în RAM)..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1083
+#: usr/share/archlinux-tweak-tool/performance.py:1082
 msgid "(systemd finds a swap file for hibernation by itself on UEFI)"
 msgstr "(pe UEFI, systemd găsește singur un fișier swap pentru hibernare)"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1084
+#: usr/share/archlinux-tweak-tool/performance.py:1083
 #, python-brace-format
 msgid "A swap file on {fstype} is not supported (ext4, xfs and btrfs are)."
 msgstr "Un fișier swap pe {fstype} nu este acceptat (ext4, xfs și btrfs sunt)."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1085
+#: usr/share/archlinux-tweak-tool/performance.py:1084
 #, python-brace-format
 msgid "Writing {size} to {path}..."
 msgstr "Se scrie {size} în {path}..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1126
+#: usr/share/archlinux-tweak-tool/performance.py:1134
 msgid "Creating swapfile..."
 msgstr "Se creează swapfile..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1127
+#: usr/share/archlinux-tweak-tool/performance.py:1135
 #, python-brace-format
 msgid "Swap file set to {size}"
 msgstr "Fișierul swap setat la {size}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1138
+#: usr/share/archlinux-tweak-tool/performance.py:1147
 msgid "Removing swapfile..."
 msgstr "Se elimină swapfile..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1138
+#: usr/share/archlinux-tweak-tool/performance.py:1147
 msgid "Swapfile removed"
 msgstr "Swapfile eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1159
+#: usr/share/archlinux-tweak-tool/performance.py:1169
 msgid "Enabling fstrim.timer..."
 msgstr "Se activează fstrim.timer..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1165
+#: usr/share/archlinux-tweak-tool/performance.py:1175
 msgid "fstrim.timer enabled"
 msgstr "fstrim.timer activat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1189
+#: usr/share/archlinux-tweak-tool/performance.py:1199
 msgid "Disabling fstrim.timer..."
 msgstr "Se dezactivează fstrim.timer..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1195
+#: usr/share/archlinux-tweak-tool/performance.py:1205
 msgid "fstrim.timer disabled"
 msgstr "fstrim.timer dezactivat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1207
+#: usr/share/archlinux-tweak-tool/performance.py:1217
 msgid "irqbalance is already installed"
 msgstr "irqbalance este deja instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1247
+#: usr/share/archlinux-tweak-tool/performance.py:1257
 msgid "irqbalance has been installed"
 msgstr "irqbalance a fost instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1250
+#: usr/share/archlinux-tweak-tool/performance.py:1260
 msgid "irqbalance installation failed or was cancelled"
 msgstr "Instalarea irqbalance a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1264
+#: usr/share/archlinux-tweak-tool/performance.py:1274
 msgid "irqbalance is not installed"
 msgstr "irqbalance nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1300
+#: usr/share/archlinux-tweak-tool/performance.py:1310
 msgid "irqbalance has been removed"
 msgstr "irqbalance a fost eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1303
+#: usr/share/archlinux-tweak-tool/performance.py:1313
 msgid "irqbalance removal failed or was cancelled"
 msgstr "Eliminarea irqbalance a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1329
+#: usr/share/archlinux-tweak-tool/performance.py:1339
 msgid "Enabling irqbalance..."
 msgstr "Se activează irqbalance..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1337
+#: usr/share/archlinux-tweak-tool/performance.py:1347
 msgid "irqbalance has been enabled and started"
 msgstr "irqbalance a fost activat și pornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1361
+#: usr/share/archlinux-tweak-tool/performance.py:1371
 msgid "Disabling irqbalance..."
 msgstr "Se dezactivează irqbalance..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1369
+#: usr/share/archlinux-tweak-tool/performance.py:1379
 msgid "irqbalance has been disabled and stopped"
 msgstr "irqbalance a fost dezactivat și oprit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1386
+#: usr/share/archlinux-tweak-tool/performance.py:1396
 #, python-brace-format
 msgid ""
 "Auto nice daemon for CPU and I/O scheduling\n"
@@ -6455,29 +6455,29 @@ msgstr ""
 "Daemon de prioritizare automată (nice) pentru planificarea CPU și I/O\n"
 "Serviciul ananicy-cpp : {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1411
+#: usr/share/archlinux-tweak-tool/performance.py:1421
 #: usr/share/archlinux-tweak-tool/performance_gui.py:27
 msgid "ananicy-cpp and cachyos-ananicy-rules-git are <b>installed</b>"
 msgstr "ananicy-cpp și cachyos-ananicy-rules-git sunt <b>instalate</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1416
+#: usr/share/archlinux-tweak-tool/performance.py:1426
 #: usr/share/archlinux-tweak-tool/performance_gui.py:30
 msgid ""
 "ananicy-cpp is <b>installed</b> (cachyos-ananicy-rules-git not installed)"
 msgstr ""
 "ananicy-cpp este <b>instalat</b> (cachyos-ananicy-rules-git nu este instalat)"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1421
+#: usr/share/archlinux-tweak-tool/performance.py:1431
 #: usr/share/archlinux-tweak-tool/performance_gui.py:33
-#: usr/share/archlinux-tweak-tool/performance_gui.py:396
+#: usr/share/archlinux-tweak-tool/performance_gui.py:390
 msgid "Install ananicy-cpp and cachyos-ananicy-rules-git"
 msgstr "Instalează ananicy-cpp și cachyos-ananicy-rules-git"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1437
+#: usr/share/archlinux-tweak-tool/performance.py:1447
 msgid "ananicy-cpp is already installed"
 msgstr "ananicy-cpp este deja instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1444
+#: usr/share/archlinux-tweak-tool/performance.py:1454
 msgid ""
 "Enable Chaotic AUR or Nemesis repo first — cachyos-ananicy-rules-git is not "
 "in standard repos"
@@ -6485,95 +6485,43 @@ msgstr ""
 "Activează mai întâi depozitul Chaotic-AUR sau Nemesis: cachyos-ananicy-rules-"
 "git nu se află în depozitele standard"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1485
+#: usr/share/archlinux-tweak-tool/performance.py:1495
 msgid "ananicy-cpp has been installed"
 msgstr "ananicy-cpp a fost instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1491
+#: usr/share/archlinux-tweak-tool/performance.py:1501
 msgid "ananicy-cpp installation failed or was cancelled"
 msgstr "Instalarea ananicy-cpp a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1503
+#: usr/share/archlinux-tweak-tool/performance.py:1513
 msgid "ananicy-cpp is not installed"
 msgstr "ananicy-cpp nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1539
+#: usr/share/archlinux-tweak-tool/performance.py:1549
 msgid "ananicy-cpp has been removed"
 msgstr "ananicy-cpp a fost eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1542
+#: usr/share/archlinux-tweak-tool/performance.py:1552
 msgid "ananicy-cpp removal failed or was cancelled"
 msgstr "Eliminarea ananicy-cpp a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1568
+#: usr/share/archlinux-tweak-tool/performance.py:1578
 msgid "Enabling ananicy-cpp..."
 msgstr "Se activează ananicy-cpp..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1576
+#: usr/share/archlinux-tweak-tool/performance.py:1586
 msgid "ananicy-cpp has been enabled and started"
 msgstr "ananicy-cpp a fost activat și pornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1600
+#: usr/share/archlinux-tweak-tool/performance.py:1610
 msgid "Disabling ananicy-cpp..."
 msgstr "Se dezactivează ananicy-cpp..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:1608
+#: usr/share/archlinux-tweak-tool/performance.py:1618
 msgid "ananicy-cpp has been disabled and stopped"
 msgstr "ananicy-cpp a fost dezactivat și oprit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1673
-#, python-brace-format
-msgid ""
-"Optimize system performance for gaming\n"
-"gamemoded service : {status}"
-msgstr ""
-"Optimizează performanța sistemului pentru jocuri\n"
-"Serviciul gamemoded : {status}"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1695
-#: usr/share/archlinux-tweak-tool/performance_gui.py:38
-msgid "gamemode package is <b>installed</b>"
-msgstr "Pachetul gamemode este <b>instalat</b>"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1700
-#: usr/share/archlinux-tweak-tool/performance_gui.py:40
-#: usr/share/archlinux-tweak-tool/performance_gui.py:449
-msgid "Install gamemode"
-msgstr "Instalează gamemode"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1716
-msgid "gamemode is already installed"
-msgstr "gamemode este deja instalat"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1765
-msgid "gamemode has been installed"
-msgstr "gamemode a fost instalat"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1768
-msgid "gamemode installation failed or was cancelled"
-msgstr "Instalarea gamemode a eșuat sau a fost anulată"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1782
-msgid "gamemode is not installed"
-msgstr "gamemode nu este instalat"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1827
-msgid "gamemode has been removed"
-msgstr "gamemode a fost eliminat"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1830
-msgid "gamemode removal failed or was cancelled"
-msgstr "Eliminarea gamemode a eșuat sau a fost anulată"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1863
-msgid "Enabling gamemoded..."
-msgstr "Se activează gamemoded..."
-
-#: usr/share/archlinux-tweak-tool/performance.py:1871
-msgid "gamemode has been enabled and started"
-msgstr "gamemode a fost activat și pornit"
-
-#: usr/share/archlinux-tweak-tool/performance.py:1888
+#: usr/share/archlinux-tweak-tool/performance.py:1635
 #, python-brace-format
 msgid ""
 "Adaptive readahead daemon — preloads frequently used binaries into RAM\n"
@@ -6583,73 +6531,65 @@ msgstr ""
 "frecvent\n"
 "Serviciul preload : {status}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1908
-#: usr/share/archlinux-tweak-tool/performance_gui.py:45
+#: usr/share/archlinux-tweak-tool/performance.py:1655
+#: usr/share/archlinux-tweak-tool/performance_gui.py:38
 msgid "preload package is <b>installed</b>"
 msgstr "Pachetul preload este <b>instalat</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1911
-#: usr/share/archlinux-tweak-tool/performance_gui.py:47
-#: usr/share/archlinux-tweak-tool/performance_gui.py:502
+#: usr/share/archlinux-tweak-tool/performance.py:1658
+#: usr/share/archlinux-tweak-tool/performance_gui.py:40
+#: usr/share/archlinux-tweak-tool/performance_gui.py:487
 msgid "Install preload"
 msgstr "Instalează preload"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1926
+#: usr/share/archlinux-tweak-tool/performance.py:1673
 msgid "preload is already installed"
 msgstr "preload este deja instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1933
+#: usr/share/archlinux-tweak-tool/performance.py:1680
 msgid ""
 "Enable Chaotic AUR or Nemesis repo first — preload is not in standard repos"
 msgstr ""
 "Activează mai întâi depozitul Chaotic-AUR sau Nemesis: preload nu se află în "
 "depozitele standard"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1972
+#: usr/share/archlinux-tweak-tool/performance.py:1719
 msgid "preload has been installed"
 msgstr "preload a fost instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1975
+#: usr/share/archlinux-tweak-tool/performance.py:1722
 msgid "preload installation failed or was cancelled"
 msgstr "Instalarea preload a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:1989
+#: usr/share/archlinux-tweak-tool/performance.py:1736
 msgid "preload is not installed"
 msgstr "preload nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2023
+#: usr/share/archlinux-tweak-tool/performance.py:1770
 msgid "preload has been removed"
 msgstr "preload a fost eliminat"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2026
+#: usr/share/archlinux-tweak-tool/performance.py:1773
 msgid "preload removal failed or was cancelled"
 msgstr "Eliminarea preload a eșuat sau a fost anulată"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2051
+#: usr/share/archlinux-tweak-tool/performance.py:1798
 msgid "Enabling preload..."
 msgstr "Se activează preload..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2058
+#: usr/share/archlinux-tweak-tool/performance.py:1805
 msgid "preload has been enabled and started"
 msgstr "preload a fost activat și pornit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2081
+#: usr/share/archlinux-tweak-tool/performance.py:1828
 msgid "Disabling preload..."
 msgstr "Se dezactivează preload..."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2088
+#: usr/share/archlinux-tweak-tool/performance.py:1835
 msgid "preload has been disabled and stopped"
 msgstr "preload a fost dezactivat și oprit"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2119
-msgid "Disabling gamemoded..."
-msgstr "Se dezactivează gamemoded..."
-
-#: usr/share/archlinux-tweak-tool/performance.py:2127
-msgid "gamemode has been disabled and stopped"
-msgstr "gamemode a fost dezactivat și oprit"
-
-#: usr/share/archlinux-tweak-tool/performance.py:2165
+#: usr/share/archlinux-tweak-tool/performance.py:1873
 #, python-brace-format
 msgid ""
 "MAKEFLAGS in /etc/makepkg.conf: <b>{makeflags}</b>   |   Detected CPU cores: "
@@ -6658,26 +6598,26 @@ msgstr ""
 "MAKEFLAGS în /etc/makepkg.conf: <b>{makeflags}</b>   |   Nuclee CPU "
 "detectate: <b>{cores}</b>"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2177
+#: usr/share/archlinux-tweak-tool/performance.py:1885
 msgid "Restore /etc/makepkg.conf from /etc/makepkg.conf-bak"
 msgstr "Restaurează /etc/makepkg.conf din /etc/makepkg.conf-bak"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2179
+#: usr/share/archlinux-tweak-tool/performance.py:1887
 msgid "No backup file found at /etc/makepkg.conf-bak"
 msgstr "Nu s-a găsit niciun fișier de rezervă la /etc/makepkg.conf-bak"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2197
+#: usr/share/archlinux-tweak-tool/performance.py:1905
 msgid "Single core detected — parallel builds need ≥2 cores; no change made."
 msgstr ""
 "S-a detectat un singur nucleu: construirile paralele necesită ≥2 nuclee; nu "
 "s-a făcut nicio modificare."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2239
+#: usr/share/archlinux-tweak-tool/performance.py:1947
 #, python-brace-format
 msgid "MAKEFLAGS=-j{jobs} — {intent}"
 msgstr "MAKEFLAGS=-j{jobs}: {intent}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2243
+#: usr/share/archlinux-tweak-tool/performance.py:1951
 #, python-brace-format
 msgid ""
 "\n"
@@ -6691,12 +6631,12 @@ msgstr ""
 "interfața și un\n"
 "mouse Bluetooth rămân reactive cât timp rulează o construire lungă.\n"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2252
+#: usr/share/archlinux-tweak-tool/performance.py:1960
 #, python-brace-format
 msgid "MAKEFLAGS updated — -j{jobs}"
 msgstr "MAKEFLAGS actualizat: -j{jobs}"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2254
+#: usr/share/archlinux-tweak-tool/performance.py:1962
 #, python-brace-format
 msgid ""
 "<b>What changed</b>\n"
@@ -6734,25 +6674,25 @@ msgstr ""
 "O copie de rezervă este păstrată în <tt>{backup}</tt>. Apasă\n"
 "<b>Restaurează copia</b> în această pagină pentru a anula oricând."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2283
+#: usr/share/archlinux-tweak-tool/performance.py:1991
 msgid "Tune failed — see ATT log"
 msgstr "Reglarea a eșuat: vezi jurnalul ATT"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2295
+#: usr/share/archlinux-tweak-tool/performance.py:2003
 msgid "No backup at /etc/makepkg.conf-bak — nothing to restore."
 msgstr ""
 "Nu există copie de rezervă în /etc/makepkg.conf-bak: nimic de restaurat."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2312
+#: usr/share/archlinux-tweak-tool/performance.py:2020
 msgid "MAKEFLAGS restored — back to Arch's single-threaded default"
 msgstr ""
 "MAKEFLAGS restaurat: revenire la valoarea implicită Arch cu un singur fir"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2316
+#: usr/share/archlinux-tweak-tool/performance.py:2024
 msgid "MAKEFLAGS restored from backup"
 msgstr "MAKEFLAGS restaurat din copia de rezervă"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2318
+#: usr/share/archlinux-tweak-tool/performance.py:2026
 #, python-brace-format
 msgid ""
 "<b>What changed</b>\n"
@@ -6781,20 +6721,20 @@ msgstr ""
 "<b>Cum reactivezi construirile paralele</b>\n"
 "Apasă <b>Optimizează pentru N nuclee</b> în această pagină oricând."
 
-#: usr/share/archlinux-tweak-tool/performance.py:2335
+#: usr/share/archlinux-tweak-tool/performance.py:2043
 msgid "Restore failed — see ATT log"
 msgstr "Restaurarea a eșuat: vezi jurnalul ATT"
 
-#: usr/share/archlinux-tweak-tool/performance.py:2343
+#: usr/share/archlinux-tweak-tool/performance.py:2051
 #, python-brace-format
 msgid "Opening {makepkg_conf} in terminal"
 msgstr "Se deschide {makepkg_conf} în terminal"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:96
+#: usr/share/archlinux-tweak-tool/performance_gui.py:89
 msgid "<b>Tuned</b>"
 msgstr "<b>Tuned</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:104
+#: usr/share/archlinux-tweak-tool/performance_gui.py:97
 msgid ""
 "<b>Tuned</b> - Dynamic system tuning for power management\n"
 "<b>Tuned-PPD</b> - Power Profiles Daemon integration for desktop "
@@ -6811,83 +6751,83 @@ msgstr ""
 "Dacă <b>power-profiles-daemon</b> este instalat, va fi eliminat înainte de "
 "instalarea Tuned-PPD (intră în conflict)."
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:116
+#: usr/share/archlinux-tweak-tool/performance_gui.py:109
 msgid "tuned is not installed"
 msgstr "tuned nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:121
+#: usr/share/archlinux-tweak-tool/performance_gui.py:114
 msgid "Install tuned"
 msgstr "Instalează tuned"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:126
+#: usr/share/archlinux-tweak-tool/performance_gui.py:119
 msgid "Remove tuned"
 msgstr "Elimină tuned"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:135
+#: usr/share/archlinux-tweak-tool/performance_gui.py:128
 msgid "tuned service : …"
 msgstr "serviciul tuned: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:140
+#: usr/share/archlinux-tweak-tool/performance_gui.py:133
 msgid "Enable tuned"
 msgstr "Activează tuned"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:145
+#: usr/share/archlinux-tweak-tool/performance_gui.py:138
 msgid "Disable tuned"
 msgstr "Dezactivează tuned"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:150
+#: usr/share/archlinux-tweak-tool/performance_gui.py:143
 msgid "Restart tuned"
 msgstr "Repornește tuned"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:159
+#: usr/share/archlinux-tweak-tool/performance_gui.py:152
 msgid "tuned-ppd is not installed"
 msgstr "tuned-ppd nu este instalat"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:164
+#: usr/share/archlinux-tweak-tool/performance_gui.py:157
 msgid "Install tuned-ppd"
 msgstr "Instalează tuned-ppd"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:169
+#: usr/share/archlinux-tweak-tool/performance_gui.py:162
 msgid "Remove tuned-ppd"
 msgstr "Elimină tuned-ppd"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:178
+#: usr/share/archlinux-tweak-tool/performance_gui.py:171
 msgid "tuned-ppd service : …"
 msgstr "serviciul tuned-ppd: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:183
+#: usr/share/archlinux-tweak-tool/performance_gui.py:176
 msgid "Enable tuned-ppd"
 msgstr "Activează tuned-ppd"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:188
+#: usr/share/archlinux-tweak-tool/performance_gui.py:181
 msgid "Disable tuned-ppd"
 msgstr "Dezactivează tuned-ppd"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:193
+#: usr/share/archlinux-tweak-tool/performance_gui.py:186
 msgid "Restart tuned-ppd"
 msgstr "Repornește tuned-ppd"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:201
+#: usr/share/archlinux-tweak-tool/performance_gui.py:194
 msgid "Active tuned profile : …"
 msgstr "Profil tuned activ: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:209
+#: usr/share/archlinux-tweak-tool/performance_gui.py:202
 msgid "Apply Profile"
 msgstr "Aplică profilul"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:212
+#: usr/share/archlinux-tweak-tool/performance_gui.py:205
 msgid "Select profile:"
 msgstr "Selectează profilul:"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:241
+#: usr/share/archlinux-tweak-tool/performance_gui.py:234
 msgid "<b>Swap Management</b>"
 msgstr "<b>Gestionarea swap-ului</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:254
+#: usr/share/archlinux-tweak-tool/performance_gui.py:247
 msgid "Create / resize"
 msgstr "Creează / redimensionează"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:256
+#: usr/share/archlinux-tweak-tool/performance_gui.py:249
 msgid ""
 "Resizes the swap file in use (also the one the installer made), on ext4, xfs "
 "and btrfs, encrypted or not"
@@ -6895,106 +6835,104 @@ msgstr ""
 "Redimensionează fișierul swap folosit (și cel creat de instalator), pe ext4, "
 "xfs și btrfs, criptat sau nu"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:274
+#: usr/share/archlinux-tweak-tool/performance_gui.py:268
 msgid "zram : …"
 msgstr "zram: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:280
+#: usr/share/archlinux-tweak-tool/performance_gui.py:274
 #: usr/share/archlinux-tweak-tool/system_gui.py:393
 msgid "Enable"
 msgstr "Activează"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:282
-#: usr/share/archlinux-tweak-tool/performance_gui.py:317
+#: usr/share/archlinux-tweak-tool/performance_gui.py:276
+#: usr/share/archlinux-tweak-tool/performance_gui.py:311
 #: usr/share/archlinux-tweak-tool/system_gui.py:397
 msgid "Disable"
 msgstr "Dezactivează"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:304
+#: usr/share/archlinux-tweak-tool/performance_gui.py:298
 msgid "<b>SSD/NVMe TRIM</b>"
 msgstr "<b>TRIM SSD/NVMe</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:311
+#: usr/share/archlinux-tweak-tool/performance_gui.py:305
 msgid "fstrim.timer : …"
 msgstr "fstrim.timer: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:315
+#: usr/share/archlinux-tweak-tool/performance_gui.py:309
 msgid "Enable fstrim.timer"
 msgstr "Activează fstrim.timer"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:336
+#: usr/share/archlinux-tweak-tool/performance_gui.py:330
 msgid "<b>IRQ Balancing</b>"
 msgstr "<b>Echilibrarea IRQ</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:346
+#: usr/share/archlinux-tweak-tool/performance_gui.py:340
 msgid "Remove irqbalance"
 msgstr "Elimină irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:361
+#: usr/share/archlinux-tweak-tool/performance_gui.py:355
 msgid "irqbalance service : …"
 msgstr "Serviciul irqbalance: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:365
+#: usr/share/archlinux-tweak-tool/performance_gui.py:359
 msgid "Enable irqbalance"
 msgstr "Activează irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:367
+#: usr/share/archlinux-tweak-tool/performance_gui.py:361
 msgid "Disable irqbalance"
 msgstr "Dezactivează irqbalance"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:389
+#: usr/share/archlinux-tweak-tool/performance_gui.py:383
 msgid "<b>Ananicy</b>"
 msgstr "<b>Ananicy</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:414
+#: usr/share/archlinux-tweak-tool/performance_gui.py:408
 msgid "ananicy-cpp service : …"
 msgstr "Serviciul ananicy-cpp: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:418
+#: usr/share/archlinux-tweak-tool/performance_gui.py:412
 msgid "Enable ananicy-cpp"
 msgstr "Activează ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:420
+#: usr/share/archlinux-tweak-tool/performance_gui.py:414
 msgid "Disable ananicy-cpp"
 msgstr "Dezactivează ananicy-cpp"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:442
+#: usr/share/archlinux-tweak-tool/performance_gui.py:436
 msgid "<b>GameMode</b>"
 msgstr "<b>GameMode</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:467
-msgid "gamemode service : …"
-msgstr "Serviciul gamemode: …"
+#: usr/share/archlinux-tweak-tool/performance_gui.py:448
+msgid ""
+"GameMode moved to Gaming Tweak Tool. It installs and enables GameMode for "
+"you and turns ananicy-cpp off while GameMode is used, so the two do not "
+"clash."
+msgstr ""
+"GameMode s-a mutat în Gaming Tweak Tool. Acesta instalează și activează "
+"GameMode pentru tine și oprește ananicy-cpp cât timp este folosit GameMode, "
+"ca cele două să nu intre în conflict."
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:471
-msgid "Enable gamemode"
-msgstr "Activează gamemode"
-
-#: usr/share/archlinux-tweak-tool/performance_gui.py:473
-msgid "Disable gamemode"
-msgstr "Dezactivează gamemode"
-
-#: usr/share/archlinux-tweak-tool/performance_gui.py:495
+#: usr/share/archlinux-tweak-tool/performance_gui.py:480
 msgid "<b>Preload</b>"
 msgstr "<b>Preload</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:520
+#: usr/share/archlinux-tweak-tool/performance_gui.py:505
 msgid "preload service : …"
 msgstr "Serviciul preload: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:524
+#: usr/share/archlinux-tweak-tool/performance_gui.py:509
 msgid "Enable preload"
 msgstr "Activează preload"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:526
+#: usr/share/archlinux-tweak-tool/performance_gui.py:511
 msgid "Disable preload"
 msgstr "Dezactivează preload"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:548
+#: usr/share/archlinux-tweak-tool/performance_gui.py:533
 msgid "<b>Build Settings (makepkg.conf)</b>"
 msgstr "<b>Setări de construire (makepkg.conf)</b>"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:556
+#: usr/share/archlinux-tweak-tool/performance_gui.py:541
 msgid ""
 "Set <b>MAKEFLAGS</b> in <tt>/etc/makepkg.conf</tt> — all cores for max build "
 "speed, or keep 2 free to stay responsive while building.\n"
@@ -7006,45 +6944,45 @@ msgstr ""
 "timpul construirii.\n"
 "ATT scrie <tt>/etc/makepkg.conf-bak</tt> la pornire: Restaurează îl readuce."
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:566
+#: usr/share/archlinux-tweak-tool/performance_gui.py:551
 msgid "MAKEFLAGS : …"
 msgstr "MAKEFLAGS: …"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:573
+#: usr/share/archlinux-tweak-tool/performance_gui.py:558
 #, python-brace-format
 msgid "Optimize for all {ncores_detected} cores"
 msgstr "Optimizează pentru toate cele {ncores_detected} nuclee"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:578
+#: usr/share/archlinux-tweak-tool/performance_gui.py:563
 #, python-brace-format
 msgid "Keep 2 cores free (-j{value})"
 msgstr "Păstrează 2 nuclee libere (-j{value})"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:580
+#: usr/share/archlinux-tweak-tool/performance_gui.py:565
 msgid "Build with 2 cores reserved so the desktop and mouse stay responsive"
 msgstr ""
 "Construiește cu 2 nuclee rezervate, astfel încât desktopul să rămână "
 "receptiv și mouse-ul să răspundă prompt"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:583
+#: usr/share/archlinux-tweak-tool/performance_gui.py:568
 msgid "Edit makepkg.conf in terminal"
 msgstr "Editează makepkg.conf în terminal"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:585
+#: usr/share/archlinux-tweak-tool/performance_gui.py:570
 #: usr/share/archlinux-tweak-tool/software_gui.py:531
 #: usr/share/archlinux-tweak-tool/wallpaper_gui.py:116
 msgid "Restore backup"
 msgstr "Restaurează copia de siguranță"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:648
+#: usr/share/archlinux-tweak-tool/performance_gui.py:633
 msgid "Power"
 msgstr "Alimentare"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:649
+#: usr/share/archlinux-tweak-tool/performance_gui.py:634
 msgid "Responsiveness"
 msgstr "Reactivitate"
 
-#: usr/share/archlinux-tweak-tool/performance_gui.py:650
+#: usr/share/archlinux-tweak-tool/performance_gui.py:635
 msgid "Storage & Memory"
 msgstr "Stocare și memorie"
 
@@ -10715,11 +10653,11 @@ msgstr "<b>Sistem</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer.py:38
+#: usr/share/archlinux-tweak-tool/themer.py:123
 msgid "Opening Ko-fi in your browser"
 msgstr "Se deschide Ko-fi în browser"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:35
+#: usr/share/archlinux-tweak-tool/themer_gui.py:36
 msgid ""
 "Kiro TWM Tweak Tool is not installed yet. Install it here; every Kiro tiling "
 "window manager also brings it."
@@ -10727,7 +10665,7 @@ msgstr ""
 "Kiro TWM Tweak Tool nu este instalat încă. Instalează-l aici; fiecare "
 "manager de ferestre în mozaic Kiro îl aduce și el."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:37
+#: usr/share/archlinux-tweak-tool/themer_gui.py:38
 msgid ""
 "<i>It installs from the Nemesis repo — enable it on the Pacman page first.</"
 "i>"
@@ -10735,12 +10673,12 @@ msgstr ""
 "<i>Se instalează din depozitul Nemesis. Activează-l mai întâi pe pagina "
 "Pacman.</i>"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:83
-#: usr/share/archlinux-tweak-tool/themer_gui.py:195
+#: usr/share/archlinux-tweak-tool/themer_gui.py:84
+#: usr/share/archlinux-tweak-tool/themer_gui.py:196
 msgid "Get Premium on Ko-fi"
 msgstr "Ia Premium de pe Ko-fi"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:142
+#: usr/share/archlinux-tweak-tool/themer_gui.py:143
 msgid ""
 "Themes for the Kiro tiling window managers are set in <b>Kiro TWM Tweak "
 "Tool</b> (<b>Ctrl + Alt + H</b>): colour theme with a picture of each theme, "
@@ -10752,12 +10690,12 @@ msgstr ""
 "fiecărei teme, spațiu între ferestre, lățimea marginii, rezoluția ecranului "
 "și fundal. Se deschide pe managerul de ferestre în care ești autentificat."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:163
-#: usr/share/archlinux-tweak-tool/themer_gui.py:191
+#: usr/share/archlinux-tweak-tool/themer_gui.py:164
+#: usr/share/archlinux-tweak-tool/themer_gui.py:192
 msgid "Click to see it full size"
 msgstr "Dă clic ca să o vezi în mărime completă"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:180
+#: usr/share/archlinux-tweak-tool/themer_gui.py:181
 msgid ""
 "Everything of the free tool, plus: border colours for every window manager, "
 "polybar in the place of i3bar, and more leftwm themes with the packages they "
@@ -10768,15 +10706,15 @@ msgstr ""
 "care au nevoie. Kiro TWM Tweak Tool Premium continuă să crească; așa susții "
 "Kiro."
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:187
+#: usr/share/archlinux-tweak-tool/themer_gui.py:188
 msgid "Border colours"
 msgstr "Culorile marginii"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:187
+#: usr/share/archlinux-tweak-tool/themer_gui.py:188
 msgid "Polybar on i3"
 msgstr "Polybar pe i3"
 
-#: usr/share/archlinux-tweak-tool/themer_gui.py:188
+#: usr/share/archlinux-tweak-tool/themer_gui.py:189
 msgid "More leftwm themes"
 msgstr "Mai multe teme leftwm"
 
@@ -11180,11 +11118,6 @@ msgstr ""
 msgid "Opening terminal for: {names}"
 msgstr "Se deschide terminalul pentru: {names}"
 
-#: usr/share/archlinux-tweak-tool/wayland.py:200
-#, python-brace-format
-msgid "Cannot remove {name} — log out of it first"
-msgstr "Nu se poate elimina {name}: deconectează-te mai întâi din el"
-
 #: usr/share/archlinux-tweak-tool/wayland.py:206
 #, python-brace-format
 msgid "Opening terminal to remove: {names}"
@@ -11323,6 +11256,73 @@ msgstr ""
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;ajustări;instrument;"
+
+#~ msgid ""
+#~ "The lock file has been found. This indicates there is already an instance "
+#~ "of <b>ArchLinux Tweak Tool</b> running.\n"
+#~ "Click yes to remove the lock file\n"
+#~ "and try running ATT again"
+#~ msgstr ""
+#~ "Fișierul de blocare a fost găsit. Aceasta indică faptul că rulează deja o "
+#~ "instanță a <b>ArchLinux Tweak Tool</b>.\n"
+#~ "Apasă Da pentru a elimina fișierul de blocare\n"
+#~ "și încearcă să pornești din nou ATT"
+
+#~ msgid "You first need to close the existing application"
+#~ msgstr "Mai întâi trebuie să închizi aplicația existentă"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Optimize system performance for gaming\n"
+#~ "gamemoded service : {status}"
+#~ msgstr ""
+#~ "Optimizează performanța sistemului pentru jocuri\n"
+#~ "Serviciul gamemoded : {status}"
+
+#~ msgid "gamemode package is <b>installed</b>"
+#~ msgstr "Pachetul gamemode este <b>instalat</b>"
+
+#~ msgid "Install gamemode"
+#~ msgstr "Instalează gamemode"
+
+#~ msgid "gamemode is already installed"
+#~ msgstr "gamemode este deja instalat"
+
+#~ msgid "gamemode has been installed"
+#~ msgstr "gamemode a fost instalat"
+
+#~ msgid "gamemode installation failed or was cancelled"
+#~ msgstr "Instalarea gamemode a eșuat sau a fost anulată"
+
+#~ msgid "gamemode is not installed"
+#~ msgstr "gamemode nu este instalat"
+
+#~ msgid "gamemode has been removed"
+#~ msgstr "gamemode a fost eliminat"
+
+#~ msgid "gamemode removal failed or was cancelled"
+#~ msgstr "Eliminarea gamemode a eșuat sau a fost anulată"
+
+#~ msgid "Enabling gamemoded..."
+#~ msgstr "Se activează gamemoded..."
+
+#~ msgid "gamemode has been enabled and started"
+#~ msgstr "gamemode a fost activat și pornit"
+
+#~ msgid "Disabling gamemoded..."
+#~ msgstr "Se dezactivează gamemoded..."
+
+#~ msgid "gamemode has been disabled and stopped"
+#~ msgstr "gamemode a fost dezactivat și oprit"
+
+#~ msgid "gamemode service : …"
+#~ msgstr "Serviciul gamemode: …"
+
+#~ msgid "Enable gamemode"
+#~ msgstr "Activează gamemode"
+
+#~ msgid "Disable gamemode"
+#~ msgstr "Dezactivează gamemode"
 
 #, python-brace-format
 #~ msgid "Create or manage a swapfile at /swapfile - {size} <b>present</b>"

@@ -553,11 +553,19 @@ class Main(Gtk.ApplicationWindow):
             ("Fastfetch Tweak Tool", _("configure what Fastfetch shows and how"), _("Fastfetch")),
             ("Fish Tweak Tool", _("configure the fish shell"), _("Shells")),
             (
+                "Gaming Tweak Tool",
+                _("set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"),
+                _("Performance"),
+            ),
+            (
                 "Kiro TWM Tweak Tool",
                 _("set screens, wallpaper and look of the Kiro X11 tiling WMs"),
                 _("Themer"),
             ),
         ]
+        import themer  # noqa: PLC0415  (lazy-loaded module, cheap)
+
+        tool_packages = {themer.TWM_TOOL_NAME: themer.TWM_TOOL, themer.GAMING_TOOL_NAME: themer.GAMING_TOOL}
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         grid.set_margin_start(10)
         for row, (name, what, page) in enumerate(tools):
@@ -571,21 +579,10 @@ class Main(Gtk.ApplicationWindow):
             grid.attach(lbl_name, 0, row, 1, 1)
             grid.attach(lbl_what, 1, row, 1, 1)
             grid.attach(lbl_page, 2, row, 1, 1)
-            if name == "Kiro TWM Tweak Tool":
-                # Kiro TWM Tweak Tool has no ATT page of its own to install it from (the Themer page points to it), so
-                # its row gets the Install / Launch button itself (Erik, 2026-12-13).
-                import themer  # noqa: PLC0415  (lazy-loaded module, cheap)
-
-                btn_twm = Gtk.Button()
-
-                def refresh_twm_button(btn=btn_twm):
-                    installed = themer.twm_tool_installed()
-                    btn.set_label(_("Launch") if installed else _("Install"))
-                    btn.set_sensitive(installed or themer.twm_tool_installable())
-
-                btn_twm.connect("clicked", lambda _w: themer.twm_tool_button(self, refresh_twm_button))
-                refresh_twm_button()
-                grid.attach(btn_twm, 3, row, 1, 1)
+            if name in tool_packages:
+                # These rows get their own Install / Launch button (Erik: Kiro TWM Tweak Tool 2026-12-13,
+                # Gaming Tweak Tool 2026-12-20).
+                grid.attach(themer.make_tool_button(self, tool_packages[name], name), 3, row, 1, 1)
         box.append(grid)
 
         lbl_repo = Gtk.Label(xalign=0)
