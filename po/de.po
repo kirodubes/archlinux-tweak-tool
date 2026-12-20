@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:36+0100\n"
+"POT-Creation-Date: 2026-12-20 16:47+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -293,7 +293,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
-#: usr/share/archlinux-tweak-tool/themer.py:90
+#: usr/share/archlinux-tweak-tool/themer.py:92
 msgid "Install"
 msgstr "Installieren"
 
@@ -878,8 +878,8 @@ msgid "configure the fish shell"
 msgstr "konfiguriere die fish-Shell"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
-msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
-msgstr "Steam einrichten: 32-Bit-Repo, passende 32-Bit-Treiber, GameMode"
+msgid "set up Steam and GameMode"
+msgstr "richte Steam und GameMode ein"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/dev_gui.py:717
@@ -3371,7 +3371,7 @@ msgstr "{label}: Screenshot folgt bald"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:114
 #: usr/share/archlinux-tweak-tool/software_gui.py:556
-#: usr/share/archlinux-tweak-tool/themer.py:90
+#: usr/share/archlinux-tweak-tool/themer.py:92
 msgid "Launch"
 msgstr "Starten"
 
@@ -5380,7 +5380,7 @@ msgstr "Scannen"
 
 #: usr/share/archlinux-tweak-tool/office.py:107
 #: usr/share/archlinux-tweak-tool/themer.py:51
-#: usr/share/archlinux-tweak-tool/themer.py:95
+#: usr/share/archlinux-tweak-tool/themer.py:97
 #, python-brace-format
 msgid "{name} needs the {repo} repo — enable it on the Pacman page"
 msgstr "{name} benötigt das Repo {repo}: Aktiviere es auf der Seite Pacman"
@@ -10622,7 +10622,7 @@ msgstr "<b>System</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer.py:123
+#: usr/share/archlinux-tweak-tool/themer.py:125
 msgid "Opening Ko-fi in your browser"
 msgstr "Ko-fi wird in deinem Browser geöffnet"
 
@@ -11228,6 +11228,9 @@ msgstr ""
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;anpassen;einstellungen;"
+
+#~ msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
+#~ msgstr "Steam einrichten: 32-Bit-Repo, passende 32-Bit-Treiber, GameMode"
 
 #~ msgid ""
 #~ "The lock file has been found. This indicates there is already an instance "

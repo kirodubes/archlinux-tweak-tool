@@ -14,6 +14,8 @@
   lib32-gamemode, the gamemode group, the gamemoded user service, and ananicy-cpp off while GameMode is used).
   - Startup popup "More Tweak Tools": a Gaming Tweak Tool row (page: Performance) with its own Install / Launch button,
     like Kiro TWM Tweak Tool.
+    Its text is one short line ("set up Steam and GameMode") and the Install / Launch button is centred vertically:
+    the longer text wrapped and stretched the button taller than the others.
   - Performance page, Responsiveness tab: the GameMode install / enable / disable rows are gone. In their place one
     line says GameMode moved to Gaming Tweak Tool (which also handles the ananicy-cpp clash), with Install / Launch
     and the "enable the Nemesis repo" note while that repo is off.

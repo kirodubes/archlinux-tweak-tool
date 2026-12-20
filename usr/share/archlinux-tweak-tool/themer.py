@@ -83,6 +83,8 @@ def make_tool_button(self, package, name, note=None):
     """Return an Install / Launch button for a tweak tool; it re-checks its state each time it is shown."""
     # note: optional "enable the Nemesis repo" label, visible only while the tool cannot be installed
     btn = fn.Gtk.Button()
+    # A row whose text wraps would otherwise stretch the button taller than the other buttons
+    btn.set_valign(fn.Gtk.Align.CENTER)
 
     def refresh(*_args):
         installed = tool_installed(package)

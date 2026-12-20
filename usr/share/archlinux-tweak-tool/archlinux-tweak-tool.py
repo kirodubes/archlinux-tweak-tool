@@ -554,7 +554,7 @@ class Main(Gtk.ApplicationWindow):
             ("Fish Tweak Tool", _("configure the fish shell"), _("Shells")),
             (
                 "Gaming Tweak Tool",
-                _("set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"),
+                _("set up Steam and GameMode"),
                 _("Performance"),
             ),
             (

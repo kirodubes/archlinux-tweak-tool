@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:36+0100\n"
+"POT-Creation-Date: 2026-12-20 16:47+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -294,7 +294,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
-#: usr/share/archlinux-tweak-tool/themer.py:90
+#: usr/share/archlinux-tweak-tool/themer.py:92
 msgid "Install"
 msgstr "インストール"
 
@@ -877,10 +877,8 @@ msgid "configure the fish shell"
 msgstr "fish シェルを設定します"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
-msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
-msgstr ""
-"Steam をセットアップ：32 ビットリポジトリ、対応する 32 ビットドライバー、"
-"GameMode"
+msgid "set up Steam and GameMode"
+msgstr "Steam と GameMode をセットアップします"
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
 #: usr/share/archlinux-tweak-tool/dev_gui.py:717
@@ -3348,7 +3346,7 @@ msgstr "{label}: スクリーンショットは近日公開予定です"
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:114
 #: usr/share/archlinux-tweak-tool/software_gui.py:556
-#: usr/share/archlinux-tweak-tool/themer.py:90
+#: usr/share/archlinux-tweak-tool/themer.py:92
 msgid "Launch"
 msgstr "起動"
 
@@ -5351,7 +5349,7 @@ msgstr "スキャン"
 
 #: usr/share/archlinux-tweak-tool/office.py:107
 #: usr/share/archlinux-tweak-tool/themer.py:51
-#: usr/share/archlinux-tweak-tool/themer.py:95
+#: usr/share/archlinux-tweak-tool/themer.py:97
 #, python-brace-format
 msgid "{name} needs the {repo} repo — enable it on the Pacman page"
 msgstr ""
@@ -10580,7 +10578,7 @@ msgstr "<b>システム</b>"
 msgid "<b>Systemd</b>"
 msgstr "<b>Systemd</b>"
 
-#: usr/share/archlinux-tweak-tool/themer.py:123
+#: usr/share/archlinux-tweak-tool/themer.py:125
 msgid "Opening Ko-fi in your browser"
 msgstr "ブラウザーで Ko-fi を開いています"
 
@@ -11182,6 +11180,11 @@ msgstr "Arch Linux システムを設定・調整するグラフィカルツー�
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;設定;ツール;調整;"
+
+#~ msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
+#~ msgstr ""
+#~ "Steam をセットアップ：32 ビットリポジトリ、対応する 32 ビットドライバー、"
+#~ "GameMode"
 
 #~ msgid ""
 #~ "The lock file has been found. This indicates there is already an instance "

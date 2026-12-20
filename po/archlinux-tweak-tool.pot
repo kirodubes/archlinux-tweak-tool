@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:37+0100\n"
+"POT-Creation-Date: 2026-12-20 16:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -289,7 +289,7 @@ msgstr ""
 #: usr/share/archlinux-tweak-tool/software_gui.py:298
 #: usr/share/archlinux-tweak-tool/software_gui.py:463
 #: usr/share/archlinux-tweak-tool/software_gui.py:490
-#: usr/share/archlinux-tweak-tool/themer.py:90
+#: usr/share/archlinux-tweak-tool/themer.py:92
 msgid "Install"
 msgstr ""
 
@@ -857,7 +857,7 @@ msgid "configure the fish shell"
 msgstr ""
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:557
-msgid "set up Steam: 32-bit repository, matching 32-bit drivers, GameMode"
+msgid "set up Steam and GameMode"
 msgstr ""
 
 #: usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py:558
@@ -3087,7 +3087,7 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/iso_gui.py:114
 #: usr/share/archlinux-tweak-tool/software_gui.py:556
-#: usr/share/archlinux-tweak-tool/themer.py:90
+#: usr/share/archlinux-tweak-tool/themer.py:92
 msgid "Launch"
 msgstr ""
 
@@ -4987,7 +4987,7 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/office.py:107
 #: usr/share/archlinux-tweak-tool/themer.py:51
-#: usr/share/archlinux-tweak-tool/themer.py:95
+#: usr/share/archlinux-tweak-tool/themer.py:97
 #, python-brace-format
 msgid "{name} needs the {repo} repo — enable it on the Pacman page"
 msgstr ""
@@ -9841,7 +9841,7 @@ msgstr ""
 msgid "<b>Systemd</b>"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/themer.py:123
+#: usr/share/archlinux-tweak-tool/themer.py:125
 msgid "Opening Ko-fi in your browser"
 msgstr ""
 
