@@ -1,5 +1,30 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.20
+
+### What Changed
+- **No more "Lock File Found" question.** ATT works like the other Kiro apps: if it is already open, starting it again
+  does nothing (the launcher brings the open window to the front). A lock file left by a crash or a hard kill is now
+  removed silently and ATT starts, instead of asking "remove the lock file?". The old dialog's Yes also failed when
+  the pid file was missing, so the question came back at every start. Only the "Kernel Not Supported" message stays.
+- **Live tests work again:** `tests/live_att.py` and `tests/install_all_desktops.py` switch pages through
+  `win.att_stack`, which was dropped on 2026-12-13 with the Themer jump; they timed out. It is back, for the tests.
+
+### Technical Details
+- `_att_already_running()`: with `/tmp/att.lock` present it reads `/tmp/att.pid` and checks `/proc/<pid>/cmdline`
+  for `archlinux-tweak-tool.py` (a reused pid of another program no longer counts as ATT); another live ATT →
+  `on_activate` logs "ATT is already open - this start does nothing" and quits. Anything else (no pid file, bad pid,
+  dead process) → the lock is removed and ATT starts. `_show_lock_or_unsupported_dialog` became
+  `_show_unsupported_dialog`. The lock file itself stays: `fn.restart_program()` (Restart ATT) relies on it.
+- Tested on a Kiro 26.12.13 XFCE VM (ATT 26.12-37 plus the two changed files, started as root like pkexec does):
+  stale lock with a dead pid → starts, "Stale ATT lock file removed"; second start while open → exits at once, one
+  ATT left; after `kill -9` (lock left behind) → starts without a question, window shown.
+- The same change is in the twin archlinux-tweak-tool-nemesis.
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/archlinux-tweak-tool.py`
+- `usr/share/archlinux-tweak-tool/gui.py`
+
 ## 2026.12.19
 
 - **Xmonad on the Desktop page and in the Themer gallery** (Erik: "should be in att too"): the new kiro-xmonad edition

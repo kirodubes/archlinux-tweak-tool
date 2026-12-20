@@ -720,6 +720,28 @@ def signal_handler(_sig, frame):
         _app_ref.quit()
 
 
+def _att_already_running():
+    """Return True when /tmp/att.lock belongs to another ATT that still runs; clear a stale lock."""
+    if not fn.path.isfile("/tmp/att.lock"):
+        return False
+    try:
+        with open("/tmp/att.pid", "r", encoding="utf-8") as f:
+            pid = int(f.read().strip())
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            cmdline = f.read()
+        if pid != fn.getpid() and b"archlinux-tweak-tool.py" in cmdline:
+            return True
+    except (OSError, ValueError):
+        pass
+    # Left by a crash or a kill: no question, just start
+    fn.log_info("Stale ATT lock file removed")
+    try:
+        fn.unlink("/tmp/att.lock")
+    except FileNotFoundError:
+        pass
+    return False
+
+
 class ATTApplication(Gtk.Application):
     def __init__(self):
         super().__init__(application_id="org.kiro.archlinux-tweak-tool")
@@ -742,7 +764,13 @@ class ATTApplication(Gtk.Application):
         except Exception:
             os_function_support = False
 
-        if not fn.path.isfile("/tmp/att.lock") and os_function_support:
+        if os_function_support and _att_already_running():
+            # Another ATT (another session, or the launcher's pgrep missed it): nothing happens, like the launcher
+            fn.log_info("ATT is already open - this start does nothing")
+            app.quit()
+            return
+
+        if os_function_support:
             with open("/tmp/att.pid", "w", encoding="utf-8") as f:
                 f.write(str(fn.getpid()))
 
@@ -757,83 +785,31 @@ class ATTApplication(Gtk.Application):
                 )
             Main(app)
         else:
-            self._show_lock_or_unsupported_dialog(app, os_function_support)
+            self._show_unsupported_dialog(app)
 
-    def _show_lock_or_unsupported_dialog(self, app, os_function_support):
-        if os_function_support:
-            md = Gtk.MessageDialog(
-                transient_for=None,
-                message_type=Gtk.MessageType.INFO,
-                buttons=Gtk.ButtonsType.NONE,
-                text=_("Lock File Found"),
-            )
-            fn.add_dialog_buttons(md, "yes_no")
-            md.props.secondary_text = _(
-                "The lock file has been found. This indicates there is already an instance of"
-                " <b>ArchLinux Tweak Tool</b> running.\n"
-                "Click yes to remove the lock file\n"
-                "and try running ATT again"
-            )
-            md.props.secondary_use_markup = True
-        else:
-            md = Gtk.MessageDialog(
-                transient_for=None,
-                message_type=Gtk.MessageType.INFO,
-                buttons=Gtk.ButtonsType.NONE,
-                text=_("Kernel Not Supported"),
-            )
-            fn.add_dialog_buttons(md, "close")
-            md.props.secondary_text = _(
-                "Your current kernel does not support basic os function calls. <b>ArchLinux Tweak Tool</b> "
-                "requires these to work."
-            )
-            md.props.secondary_use_markup = True
+    def _show_unsupported_dialog(self, app):
+        md = Gtk.MessageDialog(
+            transient_for=None,
+            message_type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.NONE,
+            text=_("Kernel Not Supported"),
+        )
+        fn.add_dialog_buttons(md, "close")
+        md.props.secondary_text = _(
+            "Your current kernel does not support basic os function calls. <b>ArchLinux Tweak Tool</b> "
+            "requires these to work."
+        )
+        md.props.secondary_use_markup = True
 
-        result_holder = [None]
         loop = GLib.MainLoop()
 
-        def on_lock_response(d, response_id):
-            result_holder[0] = response_id
+        def on_response(d, _response_id):
             loop.quit()
             d.destroy()
 
-        md.set_default_response(Gtk.ResponseType.YES)
-        md.connect("response", on_lock_response)
+        md.connect("response", on_response)
         md.present()
         loop.run()
-
-        if result_holder[0] in (Gtk.ResponseType.OK, Gtk.ResponseType.YES):
-            pid = ""
-            try:
-                with open("/tmp/att.pid", "r", encoding="utf-8") as f:
-                    pid = f.read().strip()
-
-                if fn.check_pid_is_running(int(pid)):
-                    md2 = Gtk.MessageDialog(
-                        transient_for=None,
-                        message_type=Gtk.MessageType.INFO,
-                        buttons=Gtk.ButtonsType.NONE,
-                        text=_("You first need to close the existing application"),
-                    )
-                    fn.add_dialog_buttons(md2, "close")
-                    md2.props.secondary_text = _("You first need to close the existing application")
-
-                    md2.props.secondary_use_markup = True
-                    loop2 = GLib.MainLoop()
-
-                    def on_close_response(d, response_id):
-                        loop2.quit()
-                        d.destroy()
-
-                    md2.connect("response", on_close_response)
-                    md2.present()
-                    loop2.run()
-                else:
-                    fn.unlink("/tmp/att.lock")
-            except Exception:
-                fn.debug_print("Make sure there is just one instance of ArchLinux Tweak Tool running")
-                fn.debug_print("Then you can restart the application")
-
         app.quit()
 
 
