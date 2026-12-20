@@ -178,6 +178,12 @@ kiro-mango
 kiro-mate
 kiro-mate-keybindings
 kiro-mirrorlist
+kiro-nemo-actions
+kiro-nemo-actions-dev
+kiro-nemo-actions-images
+kiro-nemo-actions-iso
+kiro-nemo-actions-tools
+kiro-nemo-actions-wallpaper
 kiro-neo-candy-arc
 kiro-neo-candy-arc-mint-grey
 kiro-neo-candy-arc-mint-red
@@ -217,6 +223,7 @@ kiro-shells
 kiro-starship
 kiro-sway
 kiro-system-files
+kiro-system-files-nemesis
 kiro-thunar
 kiro-twm-tweak-tool
 kiro-variety-config
@@ -479,6 +486,7 @@ surfn-tela-yellow-icons-git
 surfn-vertexed-icons-git
 surfn-vimix-black-icons-git
 tinty-git
+velocitty-kiro
 vimix-cursors
 vimix-icon-theme-git
 volctl-kiro
