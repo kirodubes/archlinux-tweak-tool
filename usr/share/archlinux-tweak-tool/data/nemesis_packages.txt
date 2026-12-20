@@ -79,6 +79,7 @@ chaotic-mirrorlist
 fastfetch-tweak-tool
 fish-tweak-tool
 flameshot-git
+gaming-tweak-tool
 hardcode-fixer-git
 hypr-dynamic-cursors
 hyprglass
