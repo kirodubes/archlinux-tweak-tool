@@ -1,5 +1,20 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.23
+
+### What Changed
+- **Desktop page: the X11 tiling window managers install pasystray** as their volume icon, instead of volctl plus snixembed.
+  The same for the ohmychadwm installer.
+
+### Technical Details
+- `volctl-kiro` + `snixembed-kiro` → `pasystray` in the eight lists of `desktopr.py` (awesome, bspwm, chadwm, dusk, i3,
+  leftwm, ohmychadwm, qtile). `get-ohmychadwm-on-att` no longer needs `--ask=4`: it was there only for the
+  snixembed / snixembed-kiro conflict.
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/desktopr.py`
+- `usr/bin/get-ohmychadwm-on-att`
+
 ## 2026.12.20
 
 ### What Changed
