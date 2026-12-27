@@ -1,5 +1,17 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.27
+
+### What Changed
+- **Kernels page: the note about scx-manager no longer names CachyOS and Zen as Kiro's kernels.** The pair changes per ISO (now CachyOS and LTS).
+  It says: works on both kernels that come with Kiro, and on most others since Linux 6.12. In all 14 languages.
+
+### Technical Details
+- Checked `CONFIG_SCHED_CLASS_EXT=y` in both kernels of the v27.01.01 ISO (linux-cachyos 7.4.0, linux-lts 6.18.71).
+
+### Files Modified
+- `usr/share/archlinux-tweak-tool/kernel_gui.py`, `po/`, `usr/share/locale/`
+
 ## 2026.12.23
 
 ### What Changed

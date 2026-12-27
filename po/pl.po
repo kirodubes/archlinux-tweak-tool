@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:45+0100\n"
+"POT-Creation-Date: 2026-12-27 08:04+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1255,7 +1255,7 @@ msgstr "zainstalowano"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:109
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:613
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:612
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 msgid "not installed"
 msgstr "nie zainstalowano"
@@ -1677,12 +1677,12 @@ msgstr ""
 "Wskazówka: zainstaluj {package} z {repo}, aby w prosty sposób uzyskać "
 "dodatkowe funkcje {name} i motywy Kiro"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:679
+#: usr/share/archlinux-tweak-tool/desktopr.py:671
 #, python-brace-format
 msgid "{name} installed — one more step for correct theming"
 msgstr "{name} zainstalowano: jeszcze jeden krok, aby motyw działał poprawnie"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:683
+#: usr/share/archlinux-tweak-tool/desktopr.py:675
 #, python-brace-format
 msgid ""
 "Your /etc/environment sets variables that override {name}'s own theme. Left "
@@ -1700,66 +1700,66 @@ msgstr ""
 "i zaloguj ponownie:\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:697
-#: usr/share/archlinux-tweak-tool/desktopr.py:950
+#: usr/share/archlinux-tweak-tool/desktopr.py:689
+#: usr/share/archlinux-tweak-tool/desktopr.py:942
 #, python-brace-format
 msgid "{desktop} has been installed"
 msgstr "Zainstalowano {desktop}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:716
+#: usr/share/archlinux-tweak-tool/desktopr.py:708
 msgid "Lock File Found"
 msgstr "Znaleziono plik blokady"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:719
+#: usr/share/archlinux-tweak-tool/desktopr.py:711
 #, python-brace-format
 msgid "{name} lock file found, do you want to remove it and continue?"
 msgstr "Znaleziono plik blokady {name}. Czy chcesz go usunąć i kontynuować?"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:761
+#: usr/share/archlinux-tweak-tool/desktopr.py:753
 #, python-brace-format
 msgid "Opening terminal for {desktop} installation..."
 msgstr "Otwieranie terminala w celu instalacji {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:937
-#: usr/share/archlinux-tweak-tool/desktopr.py:1280
+#: usr/share/archlinux-tweak-tool/desktopr.py:929
+#: usr/share/archlinux-tweak-tool/desktopr.py:1272
 msgid "This desktop is installed"
 msgstr "To środowisko jest zainstalowane"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:981
+#: usr/share/archlinux-tweak-tool/desktopr.py:973
 #, python-brace-format
 msgid "{desktop} failed — not found: {packages} — enable {repo} in Pacman tab"
 msgstr ""
 "Nie udało się zainstalować {desktop}: nie znaleziono {packages}. Włącz "
 "{repo} na karcie Pacman"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:985
+#: usr/share/archlinux-tweak-tool/desktopr.py:977
 #, python-brace-format
 msgid "{desktop} installation failed — check console for details"
 msgstr "Instalacja {desktop} nie powiodła się: szczegóły w konsoli"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:989
-#: usr/share/archlinux-tweak-tool/desktopr.py:1234
-#: usr/share/archlinux-tweak-tool/desktopr.py:1283
+#: usr/share/archlinux-tweak-tool/desktopr.py:981
+#: usr/share/archlinux-tweak-tool/desktopr.py:1226
+#: usr/share/archlinux-tweak-tool/desktopr.py:1275
 msgid "This desktop is NOT installed"
 msgstr "To środowisko NIE jest zainstalowane"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1011
+#: usr/share/archlinux-tweak-tool/desktopr.py:1003
 #, python-brace-format
 msgid "Starting removal of {desktop}..."
 msgstr "Rozpoczynanie usuwania {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1120
+#: usr/share/archlinux-tweak-tool/desktopr.py:1112
 #, python-brace-format
 msgid "No packages to safely remove for {desktop}"
 msgstr "Brak pakietów do bezpiecznego usunięcia dla {desktop}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1211
-#: usr/share/archlinux-tweak-tool/desktopr.py:1226
+#: usr/share/archlinux-tweak-tool/desktopr.py:1203
+#: usr/share/archlinux-tweak-tool/desktopr.py:1218
 #, python-brace-format
 msgid "{desktop} has been removed"
 msgstr "Usunięto {desktop}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1212
+#: usr/share/archlinux-tweak-tool/desktopr.py:1204
 msgid ""
 "We do not remove code from your home directory,\n"
 "only packages without dependencies"
@@ -1767,35 +1767,35 @@ msgstr ""
 "Nie usuwamy kodu z twojego katalogu domowego,\n"
 "tylko pakiety bez zależności"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1260
+#: usr/share/archlinux-tweak-tool/desktopr.py:1252
 #, python-brace-format
 msgid "Installed: {desktops}"
 msgstr "Zainstalowane: {desktops}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1260
+#: usr/share/archlinux-tweak-tool/desktopr.py:1252
 msgid "No desktops installed"
 msgstr "Brak zainstalowanych środowisk"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1292
+#: usr/share/archlinux-tweak-tool/desktopr.py:1284
 #, python-brace-format
 msgid "Enable {repos} before installing a desktop"
 msgstr "Włącz {repos} przed instalacją środowiska"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1304
+#: usr/share/archlinux-tweak-tool/desktopr.py:1296
 #, python-brace-format
 msgid "Installing {name} is a one-way operation"
 msgstr "Instalacja {name} jest operacją bez odwrotu"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1308
+#: usr/share/archlinux-tweak-tool/desktopr.py:1300
 #, python-brace-format
 msgid "{name} cannot be removed through {app} once installed."
 msgstr "Po zainstalowaniu {name} nie można usunąć przez {app}."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1310
+#: usr/share/archlinux-tweak-tool/desktopr.py:1302
 msgid "A fresh system reinstall is required to completely remove it."
 msgstr "Aby całkowicie je usunąć, potrzebna jest czysta reinstalacja systemu."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1319
+#: usr/share/archlinux-tweak-tool/desktopr.py:1311
 #, python-brace-format
 msgid ""
 "IMPORTANT — {name} theming:\n"
@@ -1813,7 +1813,7 @@ msgstr ""
 "i zaloguj ponownie:\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1334
+#: usr/share/archlinux-tweak-tool/desktopr.py:1326
 #, python-brace-format
 msgid ""
 "{name}: comment out the QT_*/GTK_THEME lines in /etc/environment to avoid "
@@ -1822,51 +1822,51 @@ msgstr ""
 "{name}: zakomentuj linie QT_*/GTK_THEME w /etc/environment, aby uniknąć "
 "problemów z motywem"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1338
+#: usr/share/archlinux-tweak-tool/desktopr.py:1330
 msgid "Do you want to continue?"
 msgstr "Czy chcesz kontynuować?"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1368
+#: usr/share/archlinux-tweak-tool/desktopr.py:1360
 #, python-brace-format
 msgid "{name} cannot be removed — reinstall system to switch DEs"
 msgstr ""
 "Nie można usunąć {name}: aby zmienić środowisko, zainstaluj system ponownie"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1374
+#: usr/share/archlinux-tweak-tool/desktopr.py:1366
 #, python-brace-format
 msgid "{desktop} is not installed"
 msgstr "{desktop} nie jest zainstalowane"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1381
+#: usr/share/archlinux-tweak-tool/desktopr.py:1373
 #: usr/share/archlinux-tweak-tool/wayland.py:200
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "Nie można usunąć {name}: najpierw się z niego wyloguj"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1399
+#: usr/share/archlinux-tweak-tool/desktopr.py:1391
 msgid "That desktop is not installed"
 msgstr "To środowisko nie jest zainstalowane"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1467
-#: usr/share/archlinux-tweak-tool/desktopr.py:1488
+#: usr/share/archlinux-tweak-tool/desktopr.py:1459
+#: usr/share/archlinux-tweak-tool/desktopr.py:1480
 #, python-brace-format
 msgid "Starting {desktop} installation..."
 msgstr "Rozpoczynanie instalacji {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1473
+#: usr/share/archlinux-tweak-tool/desktopr.py:1465
 msgid "All desktops install sequence complete"
 msgstr "Zakończono sekwencję instalacji wszystkich środowisk"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1494
+#: usr/share/archlinux-tweak-tool/desktopr.py:1486
 msgid "All TWMs install sequence complete"
 msgstr "Zakończono instalowanie wszystkich menedżerów okien kafelkowych (TWM)"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1509
+#: usr/share/archlinux-tweak-tool/desktopr.py:1501
 #, python-brace-format
 msgid "Starting {desktop} removal..."
 msgstr "Rozpoczynanie usuwania {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1515
+#: usr/share/archlinux-tweak-tool/desktopr.py:1507
 msgid "All desktops removed"
 msgstr "Usunięto wszystkie środowiska"
 
@@ -3824,65 +3824,65 @@ msgstr "<i>przeczytaj przewodnik</i>"
 
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:82
 msgid ""
-"<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "
-"support scx-manager's settings.</small>"
+"<small>Works on both kernels that come with Kiro, and on most others since "
+"Linux 6.12.</small>"
 msgstr ""
-"<small>Oba jądra Kiro: <b>CachyOS</b> (domyślne) i <b>Zen</b> obsługują "
-"ustawienia scx-manager.</small>"
+"<small>Działa z oboma jądrami dołączonymi do Kiro oraz z większością "
+"pozostałych jąder od wersji Linux 6.12.</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:103
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:102
 #, python-brace-format
 msgid "Running kernel: <b>{running_info}</b>"
 msgstr "Działające jądro: <b>{running_info}</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:124
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:123
 msgid "Dracut — Initramfs Generator"
 msgstr "Dracut: generator initramfs"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:131
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:130
 msgid "Regenerate all initramfs images for all installed kernels."
 msgstr ""
 "Regeneruje wszystkie obrazy initramfs dla wszystkich zainstalowanych jąder."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:134
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:133
 msgid "Regenerate All Initramfs"
 msgstr "Regeneruj wszystkie initramfs"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:149
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:148
 msgid "Dracut: initramfs regeneration complete"
 msgstr "Dracut: zakończono regenerację initramfs"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:163
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:162
 msgid "Arch Kernels"
 msgstr "Jądra Arch"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:178
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:177
 msgid "Load Available Kernels"
 msgstr "Wczytaj dostępne jądra"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:179
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:178
 msgid "CachyOS Kernels"
 msgstr "Jądra CachyOS"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:191
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:190
 msgid "No additional CachyOS kernels found."
 msgstr "Nie znaleziono dodatkowych jąder CachyOS."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:209
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:223
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:208
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:222
 msgid "Check for New Kernels"
 msgstr "Sprawdź nowe jądra"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:215
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:214
 msgid "Scanning..."
 msgstr "Skanowanie..."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:231
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:230
 msgid "Chaotic-AUR Kernels"
 msgstr "Jądra Chaotic-AUR"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:263
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:361
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:262
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:360
 #, python-brace-format
 msgid ""
 "  • {pkg}\n"
@@ -3891,13 +3891,13 @@ msgstr ""
 "  • {pkg}\n"
 "    Powód: {reason}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:270
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:368
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:269
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:367
 msgid "Repository not enabled — action blocked"
 msgstr "Repozytorium nie jest włączone: działanie zablokowane"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:272
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:370
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:271
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:369
 #, python-brace-format
 msgid ""
 "ATT needs the following package(s) to manage kernels safely:\n"
@@ -3913,12 +3913,12 @@ msgstr ""
 "Rozwiązanie: włącz {repo_str} na stronie ATT > Pacman, a następnie spróbuj "
 "ponownie."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:290
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:390
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:289
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:389
 msgid "Missing required packages"
 msgstr "Brakujące wymagane pakiety"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:292
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:291
 #, python-brace-format
 msgid ""
 "The following packages are needed for full kernel management:\n"
@@ -3939,12 +3939,12 @@ msgstr ""
 "\n"
 "Czy chcesz zainstalować je teraz?"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:348
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:347
 #, python-brace-format
 msgid "Installing {packages}..."
 msgstr "Instalowanie {packages}..."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:392
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:391
 #, python-brace-format
 msgid ""
 "The following packages are needed for full kernel management:\n"
@@ -3966,108 +3966,108 @@ msgstr ""
 "\n"
 "ATT zainstaluje wymagane pakiety, a potem {pkg} w jednym terminalu."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:462
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:461
 #, python-brace-format
 msgid "Installing {packages} and {pkg}..."
 msgstr "Instalowanie {packages} i {pkg}..."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:571
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:570
 msgid "<i>more info</i>"
 msgstr "<i>więcej informacji</i>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:602
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:601
 #, python-brace-format
 msgid "<b>installed</b>{ver_str}  <small>(running)</small>"
 msgstr "<b>zainstalowano</b>{ver_str}  <small>(działa)</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:604
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:603
 #, python-brace-format
 msgid "<b>installed</b>{ver_str}"
 msgstr "<b>zainstalowano</b>{ver_str}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:605
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:604
 #, python-brace-format
 msgid "Remove {p}"
 msgstr "Usuń {p}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:608
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:607
 msgid "<small>not compatible with your CPU</small>"
 msgstr "<small>niezgodne z twoim procesorem</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:609
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:614
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:608
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:613
 #, python-brace-format
 msgid "Install {p}"
 msgstr "Zainstaluj {p}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:633
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:632
 #, python-brace-format
 msgid "{action} completed for {pkg_name}"
 msgstr "Zakończono {action} dla {pkg_name}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:667
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:666
 #, python-brace-format
 msgid "Installation completed for {pkg}"
 msgstr "Zakończono instalację {pkg}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:708
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:707
 msgid "<b>Default Boot Entry (systemd-boot)</b>"
 msgstr "<b>Domyślny wpis rozruchowy (systemd-boot)</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:739
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:786
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:834
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:873
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:940
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:999
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1049
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1089
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:738
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:785
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:833
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:872
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:939
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:998
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1048
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1088
 #, python-brace-format
 msgid "<small>Current: {current_label}</small>"
 msgstr "<small>Obecny: {current_label}</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:741
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:836
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:942
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1051
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:740
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:835
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:941
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1050
 msgid "<small>Current: unknown</small>"
 msgstr "<small>Obecny: nieznany</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:759
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:847
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:954
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1063
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:758
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:846
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:953
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1062
 #, python-brace-format
 msgid "Default boot entry set to: {label} — Reboot to verify"
 msgstr ""
 "Ustawiono domyślny wpis rozruchowy: {label}. Uruchom ponownie, aby sprawdzić"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:762
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:761
 #, python-brace-format
 msgid "Failed to set default boot entry: {label}"
 msgstr "Nie udało się ustawić domyślnego wpisu rozruchowego: {label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:764
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:852
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:978
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1068
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:763
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:851
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:977
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1067
 msgid "Set as Default"
 msgstr "Ustaw jako domyślny"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:805
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:804
 msgid "<b>Default Boot Entry (limine)</b>"
 msgstr "<b>Domyślny wpis rozruchowy (limine)</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:850
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:849
 #, python-brace-format
 msgid "Failed to set limine default boot entry: {label}"
 msgstr "Nie udało się ustawić domyślnego wpisu rozruchowego limine: {label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:896
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:895
 msgid "<b>Default Boot Entry (GRUB)</b>"
 msgstr "<b>Domyślny wpis rozruchowy (GRUB)</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:910
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:909
 msgid ""
 "<small><b>Note:</b> GRUB_DEFAULT is not set to \"saved\" in /etc/default/"
 "grub.\n"
@@ -4077,29 +4077,29 @@ msgstr ""
 "default/grub.\n"
 "ATT naprawi to automatycznie po kliknięciu Ustaw jako domyślny.</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:957
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:956
 #, python-brace-format
 msgid "Failed to set GRUB default boot entry: {label}"
 msgstr "Nie udało się ustawić domyślnego wpisu rozruchowego GRUB: {label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:961
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:960
 msgid "Failed to fix GRUB_DEFAULT in /etc/default/grub"
 msgstr "Nie udało się naprawić GRUB_DEFAULT w /etc/default/grub"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1020
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1019
 msgid "<b>Default Boot Entry (rEFInd)</b>"
 msgstr "<b>Domyślny wpis rozruchowy (rEFInd)</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1066
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1065
 #, python-brace-format
 msgid "Failed to set rEFInd default boot entry: {label}"
 msgstr "Nie udało się ustawić domyślnego wpisu rozruchowego rEFInd: {label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1102
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1101
 msgid "<b>Default Boot Entry</b>"
 msgstr "<b>Domyślny wpis rozruchowy</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1110
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1109
 msgid ""
 "Setting a default boot entry is only available on systemd-boot, limine, "
 "GRUB, and rEFInd systems."
@@ -4107,7 +4107,7 @@ msgstr ""
 "Ustawienie domyślnego wpisu rozruchowego jest dostępne tylko w systemach z "
 "systemd-boot, limine, GRUB i rEFInd."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1124
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1123
 #, python-brace-format
 msgid "<small>Current: {entry_id}</small>"
 msgstr "<small>Obecny: {entry_id}</small>"
@@ -11241,6 +11241,13 @@ msgstr "Graficzne narzędzie do konfigurowania i dostrajania systemu Arch Linux"
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;dostrajanie;narzędzie;"
+
+#~ msgid ""
+#~ "<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "
+#~ "support scx-manager's settings.</small>"
+#~ msgstr ""
+#~ "<small>Oba jądra Kiro: <b>CachyOS</b> (domyślne) i <b>Zen</b> obsługują "
+#~ "ustawienia scx-manager.</small>"
 
 #, fuzzy
 #~ msgid "Tweak Tools"

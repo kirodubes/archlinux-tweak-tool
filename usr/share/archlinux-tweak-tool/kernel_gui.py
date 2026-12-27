@@ -79,8 +79,7 @@ def gui(self, Gtk, vboxstack, fn):
     hbox_scx_note.set_margin_end(10)
     lbl_scx_note = Gtk.Label(xalign=0)
     lbl_scx_note.set_markup(
-        _("<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> "
-        "— support scx-manager's settings.</small>")
+        _("<small>Works on both kernels that come with Kiro, and on most others since Linux 6.12.</small>")
     )
     lbl_scx_note.set_wrap(True)
     hbox_scx_note.append(lbl_scx_note)

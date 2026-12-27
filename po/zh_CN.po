@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:45+0100\n"
+"POT-Creation-Date: 2026-12-27 08:04+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1216,7 +1216,7 @@ msgstr "已安装"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:109
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:613
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:612
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 msgid "not installed"
 msgstr "未安装"
@@ -1610,12 +1610,12 @@ msgid ""
 msgstr ""
 "提示：从 {repo} 安装 {package}，即可轻松获得更多 {name} 功能和 Kiro 主题"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:679
+#: usr/share/archlinux-tweak-tool/desktopr.py:671
 #, python-brace-format
 msgid "{name} installed — one more step for correct theming"
 msgstr "{name} 已安装：还需一步才能正确应用主题"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:683
+#: usr/share/archlinux-tweak-tool/desktopr.py:675
 #, python-brace-format
 msgid ""
 "Your /etc/environment sets variables that override {name}'s own theme. Left "
@@ -1631,64 +1631,64 @@ msgstr ""
 "请编辑 /etc/environment，在这些行前面加上“#”，然后注销并重新登录：\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:697
-#: usr/share/archlinux-tweak-tool/desktopr.py:950
+#: usr/share/archlinux-tweak-tool/desktopr.py:689
+#: usr/share/archlinux-tweak-tool/desktopr.py:942
 #, python-brace-format
 msgid "{desktop} has been installed"
 msgstr "{desktop} 已安装"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:716
+#: usr/share/archlinux-tweak-tool/desktopr.py:708
 msgid "Lock File Found"
 msgstr "发现锁文件"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:719
+#: usr/share/archlinux-tweak-tool/desktopr.py:711
 #, python-brace-format
 msgid "{name} lock file found, do you want to remove it and continue?"
 msgstr "发现 {name} 锁文件，是否删除并继续？"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:761
+#: usr/share/archlinux-tweak-tool/desktopr.py:753
 #, python-brace-format
 msgid "Opening terminal for {desktop} installation..."
 msgstr "正在打开终端以安装 {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:937
-#: usr/share/archlinux-tweak-tool/desktopr.py:1280
+#: usr/share/archlinux-tweak-tool/desktopr.py:929
+#: usr/share/archlinux-tweak-tool/desktopr.py:1272
 msgid "This desktop is installed"
 msgstr "此桌面已安装"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:981
+#: usr/share/archlinux-tweak-tool/desktopr.py:973
 #, python-brace-format
 msgid "{desktop} failed — not found: {packages} — enable {repo} in Pacman tab"
 msgstr "{desktop} 失败：未找到 {packages}，请在 Pacman 标签页中启用 {repo}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:985
+#: usr/share/archlinux-tweak-tool/desktopr.py:977
 #, python-brace-format
 msgid "{desktop} installation failed — check console for details"
 msgstr "{desktop} 安装失败：详情请查看控制台"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:989
-#: usr/share/archlinux-tweak-tool/desktopr.py:1234
-#: usr/share/archlinux-tweak-tool/desktopr.py:1283
+#: usr/share/archlinux-tweak-tool/desktopr.py:981
+#: usr/share/archlinux-tweak-tool/desktopr.py:1226
+#: usr/share/archlinux-tweak-tool/desktopr.py:1275
 msgid "This desktop is NOT installed"
 msgstr "此桌面未安装"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1011
+#: usr/share/archlinux-tweak-tool/desktopr.py:1003
 #, python-brace-format
 msgid "Starting removal of {desktop}..."
 msgstr "开始移除 {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1120
+#: usr/share/archlinux-tweak-tool/desktopr.py:1112
 #, python-brace-format
 msgid "No packages to safely remove for {desktop}"
 msgstr "没有可安全移除的 {desktop} 软件包"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1211
-#: usr/share/archlinux-tweak-tool/desktopr.py:1226
+#: usr/share/archlinux-tweak-tool/desktopr.py:1203
+#: usr/share/archlinux-tweak-tool/desktopr.py:1218
 #, python-brace-format
 msgid "{desktop} has been removed"
 msgstr "{desktop} 已移除"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1212
+#: usr/share/archlinux-tweak-tool/desktopr.py:1204
 msgid ""
 "We do not remove code from your home directory,\n"
 "only packages without dependencies"
@@ -1696,35 +1696,35 @@ msgstr ""
 "我们不会删除你主目录中的代码，\n"
 "只移除没有依赖项的软件包"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1260
+#: usr/share/archlinux-tweak-tool/desktopr.py:1252
 #, python-brace-format
 msgid "Installed: {desktops}"
 msgstr "已安装：{desktops}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1260
+#: usr/share/archlinux-tweak-tool/desktopr.py:1252
 msgid "No desktops installed"
 msgstr "未安装任何桌面"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1292
+#: usr/share/archlinux-tweak-tool/desktopr.py:1284
 #, python-brace-format
 msgid "Enable {repos} before installing a desktop"
 msgstr "安装桌面之前请先启用 {repos}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1304
+#: usr/share/archlinux-tweak-tool/desktopr.py:1296
 #, python-brace-format
 msgid "Installing {name} is a one-way operation"
 msgstr "安装 {name} 后无法撤销"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1308
+#: usr/share/archlinux-tweak-tool/desktopr.py:1300
 #, python-brace-format
 msgid "{name} cannot be removed through {app} once installed."
 msgstr "{name} 一旦安装，就无法通过 {app} 移除。"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1310
+#: usr/share/archlinux-tweak-tool/desktopr.py:1302
 msgid "A fresh system reinstall is required to completely remove it."
 msgstr "需要全新重装系统才能将其彻底移除。"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1319
+#: usr/share/archlinux-tweak-tool/desktopr.py:1311
 #, python-brace-format
 msgid ""
 "IMPORTANT — {name} theming:\n"
@@ -1740,7 +1740,7 @@ msgstr ""
 "在这些行前面加上“#”，然后注销并重新登录：\n"
 "{lines}"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1334
+#: usr/share/archlinux-tweak-tool/desktopr.py:1326
 #, python-brace-format
 msgid ""
 "{name}: comment out the QT_*/GTK_THEME lines in /etc/environment to avoid "
@@ -1748,50 +1748,50 @@ msgid ""
 msgstr ""
 "{name}：请注释掉 /etc/environment 中的 QT_*/GTK_THEME 行，以避免主题问题"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1338
+#: usr/share/archlinux-tweak-tool/desktopr.py:1330
 msgid "Do you want to continue?"
 msgstr "是否继续？"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1368
+#: usr/share/archlinux-tweak-tool/desktopr.py:1360
 #, python-brace-format
 msgid "{name} cannot be removed — reinstall system to switch DEs"
 msgstr "{name} 无法移除：需重装系统才能切换桌面环境"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1374
+#: usr/share/archlinux-tweak-tool/desktopr.py:1366
 #, python-brace-format
 msgid "{desktop} is not installed"
 msgstr "{desktop} 未安装"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1381
+#: usr/share/archlinux-tweak-tool/desktopr.py:1373
 #: usr/share/archlinux-tweak-tool/wayland.py:200
 #, python-brace-format
 msgid "Cannot remove {name} — log out of it first"
 msgstr "无法移除 {name}：请先退出该会话"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1399
+#: usr/share/archlinux-tweak-tool/desktopr.py:1391
 msgid "That desktop is not installed"
 msgstr "该桌面未安装"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1467
-#: usr/share/archlinux-tweak-tool/desktopr.py:1488
+#: usr/share/archlinux-tweak-tool/desktopr.py:1459
+#: usr/share/archlinux-tweak-tool/desktopr.py:1480
 #, python-brace-format
 msgid "Starting {desktop} installation..."
 msgstr "开始安装 {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1473
+#: usr/share/archlinux-tweak-tool/desktopr.py:1465
 msgid "All desktops install sequence complete"
 msgstr "所有桌面安装流程完成"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1494
+#: usr/share/archlinux-tweak-tool/desktopr.py:1486
 msgid "All TWMs install sequence complete"
 msgstr "所有平铺窗口管理器安装流程完成"
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1509
+#: usr/share/archlinux-tweak-tool/desktopr.py:1501
 #, python-brace-format
 msgid "Starting {desktop} removal..."
 msgstr "开始移除 {desktop}..."
 
-#: usr/share/archlinux-tweak-tool/desktopr.py:1515
+#: usr/share/archlinux-tweak-tool/desktopr.py:1507
 msgid "All desktops removed"
 msgstr "所有桌面已移除"
 
@@ -3660,64 +3660,64 @@ msgstr "<i>阅读指南</i>"
 
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:82
 msgid ""
-"<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "
-"support scx-manager's settings.</small>"
+"<small>Works on both kernels that come with Kiro, and on most others since "
+"Linux 6.12.</small>"
 msgstr ""
-"<small>Kiro 的两个内核，<b>CachyOS</b>（默认）和 <b>Zen</b>，都支持 scx-"
-"manager 的设置。</small>"
+"<small>scx-manager 适用于 Kiro 自带的两种内核，也适用于 Linux 6.12 及更高版本"
+"的大多数其他内核。</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:103
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:102
 #, python-brace-format
 msgid "Running kernel: <b>{running_info}</b>"
 msgstr "正在运行的内核：<b>{running_info}</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:124
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:123
 msgid "Dracut — Initramfs Generator"
 msgstr "Dracut：Initramfs 生成器"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:131
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:130
 msgid "Regenerate all initramfs images for all installed kernels."
 msgstr "为所有已安装的内核重新生成全部 initramfs 镜像。"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:134
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:133
 msgid "Regenerate All Initramfs"
 msgstr "重新生成所有 Initramfs"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:149
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:148
 msgid "Dracut: initramfs regeneration complete"
 msgstr "Dracut：initramfs 重新生成完成"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:163
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:162
 msgid "Arch Kernels"
 msgstr "Arch 内核"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:178
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:177
 msgid "Load Available Kernels"
 msgstr "加载可用内核"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:179
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:178
 msgid "CachyOS Kernels"
 msgstr "CachyOS 内核"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:191
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:190
 msgid "No additional CachyOS kernels found."
 msgstr "未找到其他 CachyOS 内核。"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:209
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:223
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:208
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:222
 msgid "Check for New Kernels"
 msgstr "检查新内核"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:215
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:214
 msgid "Scanning..."
 msgstr "正在扫描..."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:231
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:230
 msgid "Chaotic-AUR Kernels"
 msgstr "Chaotic-AUR 内核"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:263
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:361
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:262
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:360
 #, python-brace-format
 msgid ""
 "  • {pkg}\n"
@@ -3726,13 +3726,13 @@ msgstr ""
 "  • {pkg}\n"
 "    原因：{reason}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:270
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:368
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:269
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:367
 msgid "Repository not enabled — action blocked"
 msgstr "软件源未启用：操作已被阻止"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:272
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:370
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:271
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:369
 #, python-brace-format
 msgid ""
 "ATT needs the following package(s) to manage kernels safely:\n"
@@ -3747,12 +3747,12 @@ msgstr ""
 "\n"
 "解决方法：在 ATT 的 Pacman 页面中启用 {repo_str}，然后重试。"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:290
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:390
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:289
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:389
 msgid "Missing required packages"
 msgstr "缺少必需的软件包"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:292
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:291
 #, python-brace-format
 msgid ""
 "The following packages are needed for full kernel management:\n"
@@ -3773,12 +3773,12 @@ msgstr ""
 "\n"
 "是否现在安装？"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:348
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:347
 #, python-brace-format
 msgid "Installing {packages}..."
 msgstr "正在安装 {packages}..."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:392
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:391
 #, python-brace-format
 msgid ""
 "The following packages are needed for full kernel management:\n"
@@ -3800,107 +3800,107 @@ msgstr ""
 "\n"
 "ATT 将安装所需的软件包，然后在同一个终端中安装 {pkg}。"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:462
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:461
 #, python-brace-format
 msgid "Installing {packages} and {pkg}..."
 msgstr "正在安装 {packages} 和 {pkg}..."
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:571
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:570
 msgid "<i>more info</i>"
 msgstr "<i>更多信息</i>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:602
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:601
 #, python-brace-format
 msgid "<b>installed</b>{ver_str}  <small>(running)</small>"
 msgstr "<b>已安装</b>{ver_str}  <small>（正在运行）</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:604
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:603
 #, python-brace-format
 msgid "<b>installed</b>{ver_str}"
 msgstr "<b>已安装</b>{ver_str}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:605
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:604
 #, python-brace-format
 msgid "Remove {p}"
 msgstr "移除 {p}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:608
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:607
 msgid "<small>not compatible with your CPU</small>"
 msgstr "<small>与你的 CPU 不兼容</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:609
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:614
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:608
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:613
 #, python-brace-format
 msgid "Install {p}"
 msgstr "安装 {p}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:633
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:632
 #, python-brace-format
 msgid "{action} completed for {pkg_name}"
 msgstr "{pkg_name} 的{action}已完成"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:667
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:666
 #, python-brace-format
 msgid "Installation completed for {pkg}"
 msgstr "{pkg} 安装完成"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:708
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:707
 msgid "<b>Default Boot Entry (systemd-boot)</b>"
 msgstr "<b>默认启动项（systemd-boot）</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:739
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:786
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:834
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:873
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:940
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:999
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1049
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1089
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:738
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:785
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:833
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:872
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:939
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:998
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1048
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1088
 #, python-brace-format
 msgid "<small>Current: {current_label}</small>"
 msgstr "<small>当前：{current_label}</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:741
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:836
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:942
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1051
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:740
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:835
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:941
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1050
 msgid "<small>Current: unknown</small>"
 msgstr "<small>当前：未知</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:759
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:847
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:954
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1063
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:758
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:846
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:953
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1062
 #, python-brace-format
 msgid "Default boot entry set to: {label} — Reboot to verify"
 msgstr "默认启动项已设置为：{label}，请重启以验证"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:762
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:761
 #, python-brace-format
 msgid "Failed to set default boot entry: {label}"
 msgstr "设置默认启动项失败：{label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:764
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:852
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:978
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1068
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:763
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:851
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:977
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1067
 msgid "Set as Default"
 msgstr "设为默认"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:805
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:804
 msgid "<b>Default Boot Entry (limine)</b>"
 msgstr "<b>默认启动项（limine）</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:850
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:849
 #, python-brace-format
 msgid "Failed to set limine default boot entry: {label}"
 msgstr "设置 limine 默认启动项失败：{label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:896
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:895
 msgid "<b>Default Boot Entry (GRUB)</b>"
 msgstr "<b>默认启动项（GRUB）</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:910
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:909
 msgid ""
 "<small><b>Note:</b> GRUB_DEFAULT is not set to \"saved\" in /etc/default/"
 "grub.\n"
@@ -3909,35 +3909,35 @@ msgstr ""
 "<small><b>注意：</b>/etc/default/grub 中的 GRUB_DEFAULT 未设置为“saved”。\n"
 "点击“设为默认”时，ATT 会自动修复此问题。</small>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:957
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:956
 #, python-brace-format
 msgid "Failed to set GRUB default boot entry: {label}"
 msgstr "设置 GRUB 默认启动项失败：{label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:961
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:960
 msgid "Failed to fix GRUB_DEFAULT in /etc/default/grub"
 msgstr "修复 /etc/default/grub 中的 GRUB_DEFAULT 失败"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1020
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1019
 msgid "<b>Default Boot Entry (rEFInd)</b>"
 msgstr "<b>默认启动项（rEFInd）</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1066
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1065
 #, python-brace-format
 msgid "Failed to set rEFInd default boot entry: {label}"
 msgstr "设置 rEFInd 默认启动项失败：{label}"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1102
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1101
 msgid "<b>Default Boot Entry</b>"
 msgstr "<b>默认启动项</b>"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1110
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1109
 msgid ""
 "Setting a default boot entry is only available on systemd-boot, limine, "
 "GRUB, and rEFInd systems."
 msgstr "仅 systemd-boot、limine、GRUB 和 rEFInd 系统支持设置默认启动项。"
 
-#: usr/share/archlinux-tweak-tool/kernel_gui.py:1124
+#: usr/share/archlinux-tweak-tool/kernel_gui.py:1123
 #, python-brace-format
 msgid "<small>Current: {entry_id}</small>"
 msgstr "<small>当前：{entry_id}</small>"
@@ -10853,6 +10853,13 @@ msgstr "用于配置和调整 Arch Linux 系统的图形化工具"
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;调整;工具;"
+
+#~ msgid ""
+#~ "<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "
+#~ "support scx-manager's settings.</small>"
+#~ msgstr ""
+#~ "<small>Kiro 的两个内核，<b>CachyOS</b>（默认）和 <b>Zen</b>，都支持 scx-"
+#~ "manager 的设置。</small>"
 
 #, fuzzy
 #~ msgid "Tweak Tools"
