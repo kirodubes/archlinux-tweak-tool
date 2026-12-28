@@ -63,6 +63,24 @@ def on_remove_bash_completion_clicked(self, _widget):
     fn.threading.Thread(target=wait_remove, daemon=True).start()
 
 
+def _install_kiro_shell_payload(shell):
+    """Write Kiro's shared bash, zsh or fish config to /usr/share/kiro when its package is absent."""
+    # The file in the user's home only loads /usr/share/kiro/<shell>/. On Kiro that folder is owned by
+    # kiro-<shell>-config, so pacman keeps it; on other Arch systems ATT has to bring it.
+    src = fn.kiro_shell_payload_src.format(shell=shell)
+    dst = fn.kiro_shell_payload_dst.format(shell=shell)
+    if fn.check_package_installed(f"kiro-{shell}-config"):
+        fn.log_info_concise(f"  kiro-{shell}-config installed — leaving {dst} to the package")
+        return
+    if not fn.path.isdir(src):
+        fn.log_warn(f"Kiro {shell} payload not found in ATT data — skipping {dst}")
+        return
+    fn.log_info_concise(f"  From: {src}")
+    fn.log_info_concise(f"  To:   {dst}")
+    fn.shutil.copytree(src, dst, dirs_exist_ok=True)
+    fn.log_success(f"Kiro {shell} payload written to {dst}")
+
+
 def on_install_att_bashrc_clicked(self, _widget):
     """Copy the ATT bashrc to ~/.bashrc."""
     fn.log_subsection("Apply ATT Bash Configuration")
@@ -77,6 +95,7 @@ def on_install_att_bashrc_clicked(self, _widget):
             fn.debug_print("  Result : copied successfully")
             fn.permissions(fn.home + "/.bashrc")
             fn.debug_print(f"  Perms  : permissions set on {fn.bash_config}")
+            _install_kiro_shell_payload("bash")
             fn.log_success("ATT bash configuration applied — log out and back in to apply")
             GLib.idle_add(fn.show_in_app_notification, self, _("ATT ~/.bashrc applied — log out and back in to apply"))
         else:
@@ -115,25 +134,6 @@ def on_bash_reset_clicked(self, _widget):
         )
 
 
-def _install_kiro_fish_payload():
-    """Write the kiro-config.fish loader + parts to /usr/share/kiro/fish when the package is absent.
-
-    The stub config.fish sources /usr/share/kiro/fish/kiro-config.fish. On Kiro that path is
-    owned by the kiro-fish-config package, so we leave it to pacman; on other Arch distros ATT
-    ships the payload itself so the stub's source line resolves.
-    """
-    if fn.check_package_installed("kiro-fish-config"):
-        fn.log_info_concise("  kiro-fish-config installed — leaving /usr/share/kiro/fish to the package")
-        return
-    if not fn.path.isdir(fn.kiro_fish_payload_src):
-        fn.log_warn("Kiro fish payload not found in ATT data — skipping /usr/share/kiro/fish")
-        return
-    fn.log_info_concise(f"  From: {fn.kiro_fish_payload_src}")
-    fn.log_info_concise(f"  To:   {fn.kiro_fish_payload_dst}")
-    fn.shutil.copytree(fn.kiro_fish_payload_src, fn.kiro_fish_payload_dst, dirs_exist_ok=True)
-    fn.log_success("Kiro fish payload written to /usr/share/kiro/fish")
-
-
 def on_install_att_fish_config_clicked(self, _widget):
     """Copy the ATT config.fish stub to ~/.config/fish and write the Kiro payload if needed."""
     fn.log_subsection("Apply ATT Fish Configuration")
@@ -153,7 +153,7 @@ def on_install_att_fish_config_clicked(self, _widget):
             fn.debug_print("  Result : copied successfully")
             fn.permissions(fn.os.path.dirname(fn.fish_config))
             fn.debug_print(f"  Perms  : permissions set on {fn.os.path.dirname(fn.fish_config)}")
-            _install_kiro_fish_payload()
+            _install_kiro_shell_payload("fish")
             fn.log_success("ATT fish configuration applied — log out and back in to apply")
             fn.GLib.idle_add(
                 fn.show_in_app_notification, self, _("ATT config.fish applied — log out and back in to apply")
@@ -301,6 +301,7 @@ def on_install_att_zshrc_clicked(self, _widget):
             fn.debug_print("  Result : copied successfully")
             fn.permissions(fn.home + "/.zshrc")
             fn.debug_print(f"  Perms  : permissions set on {fn.zsh_config}")
+            _install_kiro_shell_payload("zsh")
             fn.log_success("ATT zsh configuration applied — log out and back in to apply")
             GLib.idle_add(fn.show_in_app_notification, self, _("ATT ~/.zshrc applied — log out and back in to apply"))
         else:

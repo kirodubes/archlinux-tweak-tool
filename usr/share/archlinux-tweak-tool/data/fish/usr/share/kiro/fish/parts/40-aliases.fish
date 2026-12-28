@@ -63,7 +63,11 @@ alias paruskip='paru -S --mflags --skipinteg' # build AUR pkg, skip integrity ch
 alias yayskip='yay -S --mflags --skipinteg'   # build AUR pkg via yay, skip integrity checks
 
 # ── Package queries & maintenance ─────────────────────────────────────────────
-alias unlock='sudo rm -f /var/lib/pacman/db.lck'            # clear a stuck pacman lock
+if type -q kiro-unlock                   # clear a stuck pacman lock; refuses while an update is running
+    alias unlock='kiro-unlock'
+else
+    alias unlock='sudo rm -f /var/lib/pacman/db.lck'
+end
 alias pamac-unlock='sudo rm /var/tmp/pamac/dbs/db.lock'  # clear a stuck pamac lock
 alias big='expac -H M "%m\t%n" | sort -h | nl'           # installed packages sorted by size
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"   # last 200 packages installed

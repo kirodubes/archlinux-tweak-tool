@@ -26,8 +26,10 @@ copy here.**
 | `fish/config.fish` | `kiro-fish-config:etc/skel/.config/fish/config.fish` (the stub) | — |
 | `fish/usr/share/kiro/fish/kiro-config.fish` | `kiro-fish-config:usr/share/kiro/fish/kiro-config.fish` (loader) | — |
 | `fish/usr/share/kiro/fish/parts/*.fish` | `kiro-fish-config:usr/share/kiro/fish/parts/*.fish` (6 parts) | — |
-| `.bashrc` | `kiro-bash-config:etc/skel/.bashrc-latest` (note the `-latest` suffix) | 6 lines |
-| `.zshrc` | `kiro-zsh-config:etc/skel/.zshrc` | 8 lines |
+| `.bashrc` | `kiro-bash-config:etc/skel/.bashrc-latest` (the stub; note the `-latest` suffix) | — |
+| `bash/usr/share/kiro/bash/kiro-config.bash` | `kiro-bash-config:usr/share/kiro/bash/kiro-config.bash` (payload) | — |
+| `.zshrc` | `kiro-zsh-config:etc/skel/.zshrc` (the stub) | — |
+| `zsh/usr/share/kiro/zsh/kiro-config.zsh` | `kiro-zsh-config:usr/share/kiro/zsh/kiro-config.zsh` (payload) | — |
 | `fastfetch/config.jsonc` | `kiro-dot-files:etc/skel/.config/fastfetch/config.jsonc` | 1 line |
 | `gpg.conf` | `kiro-system-files:usr/local/share/kiro/gpg.conf` | 2 lines |
 | `variety/variety.conf` | `kiro-variety-config:etc/skel/.config/variety/variety.conf` | 2 lines |
@@ -39,6 +41,10 @@ mirror the install destinations). On apply, `shell.py` writes the stub to
 `~/.config/fish/config.fish` always, and writes the `/usr/share/kiro/fish/` payload
 **only when the `kiro-fish-config` package is absent** — on Kiro that path is
 package-owned, so ATT leaves it to pacman.
+
+Bash and zsh work the same way since 2026.12.28: a stub in the home folder plus one payload
+file in `/usr/share/kiro/bash/` or `/usr/share/kiro/zsh/`, written by the same helper
+(`_install_kiro_shell_payload` in `shell.py`).
 
 #### PENDING — source unresolved
 `nano/nanorc`, `sddm/sddm.conf`, `sddm.conf.d/kde_settings.conf` exist **only** in

@@ -20,7 +20,9 @@ fish/usr/share/kiro/fish/parts/30-functions.fish	kirodubes/kiro-fish-config	usr/
 fish/usr/share/kiro/fish/parts/40-aliases.fish	kirodubes/kiro-fish-config	usr/share/kiro/fish/parts/40-aliases.fish
 fish/usr/share/kiro/fish/parts/50-integrations.fish	kirodubes/kiro-fish-config	usr/share/kiro/fish/parts/50-integrations.fish
 .bashrc	kirodubes/kiro-bash-config	etc/skel/.bashrc-latest
+bash/usr/share/kiro/bash/kiro-config.bash	kirodubes/kiro-bash-config	usr/share/kiro/bash/kiro-config.bash
 .zshrc	kirodubes/kiro-zsh-config	etc/skel/.zshrc
+zsh/usr/share/kiro/zsh/kiro-config.zsh	kirodubes/kiro-zsh-config	usr/share/kiro/zsh/kiro-config.zsh
 fastfetch/config.jsonc	kirodubes/kiro-dot-files	etc/skel/.config/fastfetch/config.jsonc
 gpg.conf	kirodubes/kiro-system-files	usr/local/share/kiro/gpg.conf
 variety/variety.conf	kirodubes/kiro-variety-config	etc/skel/.config/variety/variety.conf
