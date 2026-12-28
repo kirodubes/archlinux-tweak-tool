@@ -161,7 +161,6 @@ kiro-ghostty
 kiro-gnome-keybindings
 kiro-grub-theme
 kiro-hlwm
-kiro-hlwm-nemesis
 kiro-hwd
 kiro-hyprland-caelestia
 kiro-hyprland-dms
@@ -234,6 +233,7 @@ kiro-wayland-dotfiles
 kiro-xfce
 kiro-xmonad
 kiro-zsh-config
+kirotux-wallpapers
 lastpass
 libpamac-aur
 mangowm
@@ -345,6 +345,7 @@ ohmychadwm-tweak-tool
 pamac-aur
 plymouth-theme-kiro-logo
 plymouth-theme-startrek
+python-xcffib-kiro
 qt5-virtualkeyboard
 qt6-m3shapes-git
 sardi-colora-variations-icons-git
@@ -373,7 +374,6 @@ sardi-orb-colora-mixing-icons-git
 sardi-orb-colora-variations-icons-git
 scenefx0.5
 scx-manager
-snixembed-kiro
 sparklines-git
 surfing-icons-git
 surfn-arc-breeze-icons-git
@@ -490,6 +490,6 @@ tinty-git
 velocitty-kiro
 vimix-cursors
 vimix-icon-theme-git
-volctl-kiro
+virtual-machine-tweak-tool
 wlroots0.18
 wttr

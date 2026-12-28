@@ -27,6 +27,7 @@ set -Euo pipefail
 ##################################################################################################################
 
 DRY_RUN=false
+ASSUME_YES=false
 NAME="$(basename "$0")"
 
 # ── Translation (same block as /usr/local/lib/kiro-common.sh) ───────────────
@@ -78,12 +79,13 @@ show_help() {
 ${BOLD}${GREEN}${NAME}${RESET} - Copy /etc/skel to home, backing up only the configs it overwrites
 
 ${BOLD}Usage:${RESET}
-    ${NAME} [--help] [--version] [--dry-run]
+    ${NAME} [--help] [--version] [--dry-run] [--yes]
 
 ${BOLD}Options:${RESET}
     -h, --help          Show this help message and exit
     -v, --version       Show version information and exit
     -d, --dry-run       Show what would be done without making changes
+    -y, --yes           Do not ask, go ahead
 
 ${BOLD}Examples:${RESET}
     ${NAME} --dry-run
@@ -134,6 +136,9 @@ main() {
                 show_version
                 exit 0
                 ;;
+            -y|--yes)
+                ASSUME_YES=true
+                ;;
             -d|--dry-run)
                 DRY_RUN=true
                 log_info "$(_t "Dry-run mode enabled — no changes will be made")"
@@ -157,7 +162,7 @@ main() {
     echo "$(_tf 'Useful when a tiling WM is crashing — run $NAME in a terminal or TTY to recover.')"
     echo
 
-    if [[ "$DRY_RUN" == "false" ]]; then
+    if [[ "$DRY_RUN" == "false" && "$ASSUME_YES" == "false" ]]; then
         # Translators: keep the answer keys (y/n) as they are; the script only accepts y or Y.
         read -rp "$(_t "Can we copy/paste the content from /etc/skel to your home directory? (y/n) ")" response
         if [[ "$response" != [yY] ]]; then
@@ -187,10 +192,23 @@ main() {
         log_info "$(_t "No /etc/skel/.config found — nothing to back up")"
     fi
 
+    # ── The files outside ~/.config that /etc/skel replaces, such as .bashrc: only those that differ ──
+    while IFS= read -r -d '' entry; do
+        local file="${entry#/etc/skel/}"
+        if [[ -f "$HOME/$file" ]] && ! cmp -s "$entry" "$HOME/$file"; then
+            log_info "  $(_tf 'backing up ~/$file')"
+            execute_or_dryrun "Backup ~/$file" mkdir -p "$backup_dir/$(dirname "$file")"
+            execute_or_dryrun "Backup ~/$file" cp -a "$HOME/$file" "$backup_dir/$file"
+        fi
+    done < <(find /etc/skel -path /etc/skel/.config -prune -o -type f -print0)
+
     # ── Overwrite all: copy everything in /etc/skel into home ─────────────────
     log_info "$(_t "Copying /etc/skel to home — be patient")"
     execute_or_dryrun "Copy /etc/skel to $HOME" cp -r /etc/skel/. "$HOME"
 
+    # shellcheck disable=SC2034  # read by _tf (eval_gettext), which shellcheck cannot see
+    local saved="$HOME/.config-backup-$time"
+    log_info "$(_tf 'Your old settings are in $saved')"
     log_success "$(_tf '$NAME done')"
 }
 
