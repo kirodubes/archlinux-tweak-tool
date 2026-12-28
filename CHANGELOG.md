@@ -3,16 +3,19 @@
 ## 2026.12.28
 
 ### What Changed
+- **Variety downloads wallpapers on more than one screen again.** It rejected all of them and asked "Filtering too strict?".
 - **Shells page: the bash and zsh configs ATT applies now follow updates.** `~/.bashrc` and `~/.zshrc` are small files that load Kiro's aliases
   from `/usr/share/kiro/`, the way fish already worked. New aliases and fixes arrive without applying the config again.
 - **`unlock` is safer in all three shells:** where `kiro-unlock` is installed it refuses while an update is running.
 
 ### Technical Details
+- `min_size` 80 → 33: Variety takes the percentage of the width of all screens together, so three Full HD screens asked for 4608 pixels. Now 1900.
 - `_install_kiro_fish_payload()` became `_install_kiro_shell_payload(shell)`, used by the bash, zsh and fish apply buttons. It writes
   `/usr/share/kiro/<shell>/` only when `kiro-<shell>-config` is not installed.
 - `ZSH_THEME=` stays in `~/.zshrc`, so the zsh theme picker works as before.
 
 ### Files Modified
+- `data/variety/variety.conf`
 - `usr/share/archlinux-tweak-tool/shell.py`, `functions.py`, `data/`, `data-sources.tsv`, `CONFIG_SOURCES.md`
 
 ## 2026.12.27
