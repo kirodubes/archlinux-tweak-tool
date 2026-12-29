@@ -6,6 +6,7 @@ archlinux-tweak-tool-nemesis
 cachyos-keyring
 cachyos-mirrorlist
 cachyos-pi-scan
+caelestia-cli
 caelestia-shell
 celestial-aliz
 celestial-aqua
