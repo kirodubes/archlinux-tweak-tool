@@ -1,5 +1,21 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.29
+
+### What Changed
+
+- **Variety: a better smallest picture size for one and two screens.** Two Full HD screens accept Full HD pictures, one screen no longer accepts very small ones.
+
+### Technical Details
+
+- `min_size` 33 → 50: most people have one screen (about 7 in 10 on Arch-based systems, linux-hardware.org), where 33 let in pictures from 633 pixels wide. Now 960 on
+  one Full HD screen, 1920 on two, 2880 on three. Variety's Preferences only knows 50, 80 and 100, so 33 became 50 there anyway.
+- Until Variety measures one screen (varietywalls/variety pull request 895); then 80 is right again.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/data/variety/variety.conf`
+
 ## 2026.12.28
 
 ### What Changed
