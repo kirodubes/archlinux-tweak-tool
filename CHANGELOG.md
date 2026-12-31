@@ -19,8 +19,12 @@
 
 - `hybrid.nvidia_driver_state()`: `install`, `manual` (no kiro-hwd on this system: text only, no button), `restart` (driver installed, nouveau still
   loaded) or `ok`. Cards for which `kiro-hwd detect` keeps nouveau (Kepler and older) and cards bound to vfio-pci get no warning.
-- The terminal runs `mkinitcpio -P` after `kiro-hwd install`: kiro-hwd writes its mkinitcpio files after the pacman hooks and leaves the rebuild to the caller.
-- Tested with a simulated GTX 1650 Ti Mobile + AMD laptop: all states and the page off-screen. The real install through the button is not yet tested.
+- After `kiro-hwd install` the terminal runs `get_initramfs_rebuild_cmd()`: kiro-hwd writes its mkinitcpio files after the pacman hooks and leaves the
+  rebuild to the caller. The first build of today (26.12-47) ran `mkinitcpio -P`, which renews `/boot/initramfs-*.img` but not the copy on the boot
+  partition that Kiro starts from with systemd-boot; found on riker by comparing the file times.
+- Tested with a simulated GTX 1650 Ti Mobile + AMD laptop: all states and the page off-screen. On riker (RTX 2060, driver
+  removed first, page opened with `--dev`) the button installed 620.85.02 and the driver ran after the restart. The restart itself hung once, after Linux
+  had shut down cleanly and before the next start wrote a log; a power cycle solved it, cause unknown. Not yet tested on a laptop with two graphics cards.
 - `IGNORE_PATTERNS` in `pkg_repair.py`: ghc's install script runs `ghc-pkg recache`, which rewrites `package.cache` on every install. A pattern, because
   the path carries the version.
 - `merge_recheck()` replaces the checked packages in the old list. The "probably harmless" note needs proof of the reinstall: the package's install date

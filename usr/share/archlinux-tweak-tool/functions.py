@@ -1741,7 +1741,7 @@ def launch_nvidia_driver_install_in_terminal():
         return None
     # kiro-hwd writes its mkinitcpio files after pacman's hooks ran, and leaves the final rebuild to the caller.
     script = """
-if kiro-hwd install && { ! command -v mkinitcpio >/dev/null || mkinitcpio -P; }; then
+if kiro-hwd install && { REBUILD; }; then
     echo ''
     echo '✓ NVIDIA driver installed: restart the computer to use it'
 else
@@ -1753,6 +1753,7 @@ echo ''
 echo '=== Operation Finished ==='
 read -p 'Press Enter to close...'
 """
+    script = script.replace("REBUILD", get_initramfs_rebuild_cmd())
     return subprocess.Popen(["alacritty", "-e", "bash", "-c", script])
 
 
