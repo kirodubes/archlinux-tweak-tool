@@ -77,12 +77,35 @@ def _refresh_overrides(self, Gtk, fn):
     self.btn_hybrid_remove_all.set_sensitive(self.hybrid_available and bool(overrides))
 
 
+def _refresh_driver(self, state):
+    texts = {
+        "install": _(
+            "<span foreground='{color}'><b>The NVIDIA driver is not installed: do this first.</b></span>\n"
+            "The NVIDIA card now runs on the basic open driver, which is much slower in games. The button updates "
+            "the system, installs the driver that fits your card and rebuilds the boot image. Restart afterwards."),
+        "manual": _(
+            "<span foreground='{color}'><b>The NVIDIA driver is not installed.</b></span>\n"
+            "The NVIDIA card now runs on the basic open driver, which is much slower in games. For a GTX 900 or "
+            "newer, install the NVIDIA driver of your distribution first. Older cards stay on the open driver."),
+        "restart": _(
+            "<span foreground='{color}'><b>The NVIDIA driver is installed but not in use yet:</b></span> "
+            "restart the computer."),
+    }
+    if state in texts:
+        self.hybrid_driver_label.set_markup(texts[state].format(color=_ORANGE))
+    self.hybrid_driver_label.set_visible(state in texts)
+    self.hbox_hybrid_driver.set_visible(state == "install")
+
+
 def refresh(self, fn):
     """Update the GPU list, package state, commands and overrides to the live system."""
     Gtk = fn.Gtk
     gpus = hybrid.list_gpus(with_names=True)
     discrete = hybrid.discrete_gpu(gpus)
     self.hybrid_prefix = hybrid.offload_prefix(discrete)
+    driver_state = hybrid.nvidia_driver_state(gpus) if self.hybrid_available else "ok"
+    fn.log_info(f"Hybrid graphics: NVIDIA driver state: {driver_state}")
+    _refresh_driver(self, driver_state)
     discrete_is_default = bool(discrete and discrete["driver"] == "nvidia" and hybrid.x_runs_on_nvidia())
     if discrete_is_default:
         fn.log_info("Hybrid graphics: X runs on the NVIDIA card, offloading changes nothing here")
@@ -226,6 +249,16 @@ def gui(self, Gtk, vboxstack_hybrid, hybrid, fn):
         "<span foreground='{color}'><b>Beta:</b> tested on two machines so far, both Intel + NVIDIA. On other "
         "hardware, AMD especially, the result can differ.</span>").format(color=_ORANGE))
 
+    # ── NVIDIA driver (only shown while it is missing) ───────────────
+    self.hybrid_driver_label = _label(Gtk, "")
+    self.hbox_hybrid_driver = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+    self.btn_hybrid_driver = Gtk.Button(label=_("Install the NVIDIA driver"))
+    self.btn_hybrid_driver.set_tooltip_text(
+        _("Opens a terminal with kiro-hwd install: it updates the system and picks the driver for your card"))
+    self.btn_hybrid_driver.connect("clicked", functools.partial(hybrid.on_click_install_driver, self))
+    self.btn_hybrid_driver.set_margin_start(20)
+    self.hbox_hybrid_driver.append(self.btn_hybrid_driver)
+
     # ── Status ───────────────────────────────────────────────────────
     status_header = _label(Gtk, _("<b>Status</b>"), margin=10)
     self.hybrid_summary_label = _label(Gtk, "")
@@ -298,6 +331,7 @@ def gui(self, Gtk, vboxstack_hybrid, hybrid, fn):
 
     for widget in (
         hbox_title, hbox_sep, intro_label, beta_note,
+        self.hybrid_driver_label, self.hbox_hybrid_driver,
         status_header, self.hybrid_summary_label, self.hybrid_gpu_box,
         *self.hybrid_pkg_labels.values(), self.hybrid_service_label, self.hybrid_switcheroo_label, hbox_install,
         commands_header, self.hybrid_commands_label, self.hybrid_prefix_note,

@@ -102,6 +102,24 @@ def offload_prefix(gpu):
     return "env DRI_PRIME=1"
 
 
+def nvidia_driver_state(gpus):
+    """Return 'ok', 'restart', 'install' (kiro-hwd has a driver for the card) or 'manual' (kiro-hwd is not here)."""
+    # "" = no driver bound at all; vfio-pci (a card handed to a virtual machine) is a choice, not a missing driver.
+    if not any(g["vendor"] == "nvidia" and g["driver"] in ("nouveau", "") for g in gpus):
+        return "ok"
+    if shutil.which("nvidia-smi"):
+        return "restart"
+    if not shutil.which("kiro-hwd"):
+        return "manual"
+    try:
+        out = subprocess.run(["kiro-hwd", "detect"], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return "manual"
+    # Kepler and older get the nouveau profile: the free driver is the right one there, so nothing to warn about.
+    profile = re.search(r"^Profile\s+([\w-]+)", out, re.MULTILINE)
+    return "install" if profile and profile[1].startswith("nvidia") else "ok"
+
+
 def desktop_has_menu_entry():
     """Return True on desktops whose app menu already offers 'Launch using Discrete Graphics'."""
     de = (os.environ.get("XDG_CURRENT_DESKTOP", "") + " " + (fn.desktop or "")).lower()
@@ -257,6 +275,29 @@ def on_click_install(self, _widget):
                            capture_output=True, text=True)
             fn.log_info(f"Enabled {SWITCHEROO_SERVICE}.service")
         fn.log_success("Hybrid graphics packages install finished")
+        fn.GLib.idle_add(_refresh_page, self)
+
+    fn.threading.Thread(target=wait_and_refresh, daemon=True).start()
+
+
+def on_click_install_driver(self, _widget):
+    """Let kiro-hwd install the NVIDIA driver visibly, rebuild the initramfs, then refresh the page."""
+    fn.log_subsection("Installing the NVIDIA driver with kiro-hwd")
+    process = fn.launch_nvidia_driver_install_in_terminal()
+    if process is None:
+        fn.show_in_app_notification(self, _("Could not open a terminal — see the log"))
+        return
+    fn.show_in_app_notification(self, _("Opening terminal to install the NVIDIA driver..."))
+    self.btn_hybrid_driver.set_sensitive(False)
+
+    def wait_and_refresh():
+        process.wait()
+        fn.invalidate_pkg_cache()
+        if shutil.which("nvidia-smi"):
+            fn.log_success("NVIDIA driver installed: restart the computer to use it")
+        else:
+            fn.log_warn("The NVIDIA driver was not installed")
+        fn.GLib.idle_add(self.btn_hybrid_driver.set_sensitive, True)
         fn.GLib.idle_add(_refresh_page, self)
 
     fn.threading.Thread(target=wait_and_refresh, daemon=True).start()

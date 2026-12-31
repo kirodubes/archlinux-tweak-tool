@@ -4,6 +4,9 @@
 
 ### What Changed
 
+- **Hybrid graphics: ATT now tells you when the NVIDIA driver is missing, and installs it.** A reviewer with an AMD + NVIDIA laptop used this page to set
+  up the card, got only the helper packages, and had to find the driver command on the web. The page now starts with that step: one button runs
+  `kiro-hwd`, which picks the driver for the card, updates the system and rebuilds the boot image. After that the page asks for a restart.
 - **Maintenance → Repair no longer keeps reporting the same package.** A reviewer reinstalled `ghc` twice, saw it come back each time and told viewers
   to ignore the result. The file it complained about is now skipped, and for any other package that still differs after a reinstall the page says that
   this is probably harmless and that reinstalling again will not help.
@@ -13,6 +16,10 @@
 
 ### Technical Details
 
+- `hybrid.nvidia_driver_state()`: `install`, `manual` (no kiro-hwd on this system: text only, no button), `restart` (driver installed, nouveau still
+  loaded) or `ok`. Cards for which `kiro-hwd detect` keeps nouveau (Kepler and older) and cards bound to vfio-pci get no warning.
+- The terminal runs `mkinitcpio -P` after `kiro-hwd install`: kiro-hwd writes its mkinitcpio files after the pacman hooks and leaves the rebuild to the caller.
+- Tested with a simulated GTX 1650 Ti Mobile + AMD laptop: all states and the page off-screen. The real install through the button is not yet tested.
 - `IGNORE_PATTERNS` in `pkg_repair.py`: ghc's install script runs `ghc-pkg recache`, which rewrites `package.cache` on every install. A pattern, because
   the path carries the version.
 - `merge_recheck()` replaces the checked packages in the old list. The "probably harmless" note needs proof of the reinstall: the package's install date
@@ -24,6 +31,7 @@
 
 ### Files Modified
 
+- `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`, `functions.py`
 - `usr/share/archlinux-tweak-tool/pkg_repair.py`, `pkg_repair_gui.py`, `dev_gui.py`, `tests/test_parsers.py`, `po/*`, `usr/share/locale/*`
 
 ## 2026.12.29

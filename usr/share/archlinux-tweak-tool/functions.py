@@ -1735,6 +1735,27 @@ read -p 'Press Enter to close...'
     return subprocess.Popen(["alacritty", "-e", "bash", "-c", script], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
 
+def launch_nvidia_driver_install_in_terminal():
+    """Let kiro-hwd install the NVIDIA driver this machine needs, then rebuild the initramfs; returns the Popen."""
+    if not _ensure_alacritty():
+        return None
+    # kiro-hwd writes its mkinitcpio files after pacman's hooks ran, and leaves the final rebuild to the caller.
+    script = """
+if kiro-hwd install && { ! command -v mkinitcpio >/dev/null || mkinitcpio -P; }; then
+    echo ''
+    echo '✓ NVIDIA driver installed: restart the computer to use it'
+else
+    echo ''
+    echo '✗ Something failed: read the messages above before you restart'
+fi
+
+echo ''
+echo '=== Operation Finished ==='
+read -p 'Press Enter to close...'
+"""
+    return subprocess.Popen(["alacritty", "-e", "bash", "-c", script])
+
+
 def launch_pacman_install_file_in_terminal(path):
     """Install one local package file with pacman -U; pacman's own prompt stays so the user sees the change."""
     if not _ensure_alacritty():
