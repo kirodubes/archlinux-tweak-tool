@@ -41,14 +41,14 @@ def _hardcode_fixer_touched(paths):
         path.startswith("/usr/share/applications/") and path.endswith(".desktop") for path in paths)
 
 
-def _result_row(Gtk, self, pkg, problems, foreign):
+def _result_row(Gtk, self, pkg, problems, foreign, rewritten):
     row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
     row.set_margin_start(10)
     row.set_margin_end(10)
 
     line = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     check = Gtk.CheckButton(label=pkg)
-    check.set_active(not foreign)
+    check.set_active(not foreign and not rewritten)
     check.set_sensitive(not foreign)
     check.connect("toggled", lambda _widget: _update_reinstall_button(self))
     lbl_summary = Gtk.Label(xalign=0)
@@ -61,7 +61,15 @@ def _result_row(Gtk, self, pkg, problems, foreign):
     line.append(lbl_summary)
     row.append(line)
 
-    if _hardcode_fixer_touched(problems["damaged"]):
+    if rewritten:
+        lbl_rewritten = Gtk.Label(xalign=0)
+        lbl_rewritten.set_wrap(True)
+        lbl_rewritten.set_margin_start(25)
+        lbl_rewritten.set_text(_(
+            "Probably harmless: the package was reinstalled and these files still differ, so something on your "
+            "system changes them again right after the installation. Reinstalling once more will not help."))
+        row.append(lbl_rewritten)
+    elif _hardcode_fixer_touched(problems["damaged"]):
         lbl_launcher = Gtk.Label(xalign=0)
         lbl_launcher.set_wrap(True)
         lbl_launcher.set_margin_start(25)
@@ -98,7 +106,9 @@ def _update_reinstall_button(self):
     self.btn_repair_reinstall.set_sensitive(bool(_selected(self)))
 
 
-def _show_results(self, Gtk, problems, foreign):
+def _show_results(self, Gtk, problems, foreign, rewritten=frozenset()):
+    self.repair_problems = problems
+    self.repair_foreign = foreign
     self.spinner_repair.stop()
     self.btn_repair_scan.set_sensitive(True)
     _clear(self.vbox_repair_results)
@@ -112,7 +122,8 @@ def _show_results(self, Gtk, problems, foreign):
             "{count} packages have missing or changed files.",
             len(problems)).format(count=len(problems)))
         for pkg in sorted(problems):
-            self.vbox_repair_results.append(_result_row(Gtk, self, pkg, problems[pkg], pkg in foreign))
+            self.vbox_repair_results.append(_result_row(Gtk, self, pkg, problems[pkg], pkg in foreign,
+                                                        pkg in rewritten))
     _update_reinstall_button(self)
     return False
 
@@ -143,20 +154,35 @@ def _on_reinstall(_widget, self, Gtk):
     if not fn.confirm_dialog(self, _("Reinstall packages?"), message):
         fn.log_info("Repair: reinstall cancelled")
         return
+    before, foreign = self.repair_problems, self.repair_foreign
+    dates = pkg_repair.install_dates(packages)
+    self.btn_repair_scan.set_sensitive(False)
+    self.btn_repair_reinstall.set_sensitive(False)
     process = pkg_repair.reinstall(packages)
     fn.show_in_app_notification(self, _("Reinstalling in a terminal…"))
 
-    def wait_and_rescan():
+    def wait_and_recheck():
         if process is not None:
             process.wait()
-        GLib.idle_add(_on_scan, None, self, Gtk)
+        problems, rewritten = before, set()
+        try:
+            # only the reinstalled packages: seconds instead of minutes
+            after, _unused = pkg_repair.scan(packages)
+            new_dates = pkg_repair.install_dates(packages)
+            reinstalled = {pkg for pkg in packages if new_dates.get(pkg) != dates.get(pkg)}
+            problems, rewritten = pkg_repair.merge_recheck(before, after, packages, reinstalled)
+        except Exception as error:
+            fn.log_error(f"Repair check after the reinstall failed: {error}")
+        GLib.idle_add(_show_results, self, Gtk, problems, foreign, rewritten)
 
-    threading.Thread(target=wait_and_rescan, daemon=True).start()
+    threading.Thread(target=wait_and_recheck, daemon=True).start()
 
 
 def build(self, Gtk, vbox_repair):
     """Fill the Maintenance → Repair tab."""
     self.repair_checks = {}
+    self.repair_problems = {}
+    self.repair_foreign = set()
 
     lbl_header = Gtk.Label(xalign=0)
     lbl_header.set_markup("<b>" + _("Repair system files") + "</b>")

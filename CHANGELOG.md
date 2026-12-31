@@ -1,5 +1,29 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2026.12.31
+
+### What Changed
+
+- **Maintenance → Repair no longer keeps reporting the same package.** A reviewer reinstalled `ghc` twice, saw it come back each time and told viewers
+  to ignore the result. The file it complained about is now skipped, and for any other package that still differs after a reinstall the page says that
+  this is probably harmless and that reinstalling again will not help.
+- **After a reinstall, Repair checks only the reinstalled packages:** seconds instead of a new scan of the whole system.
+- **A damaged file is counted once.** A file with other content and other permissions was in both totals, so 3,863 files looked like 7,726.
+
+### Technical Details
+
+- `IGNORE_PATTERNS` in `pkg_repair.py`: ghc's install script runs `ghc-pkg recache`, which rewrites `package.cache` on every install. A pattern, because
+  the path carries the version.
+- `merge_recheck()` replaces the checked packages in the old list. The "probably harmless" note needs proof of the reinstall: the package's install date
+  changed (`install_dates()`) and no other files differ than before. A failed reinstall stays ticked and never gets the note.
+- The 3,863 files were icons of `archlinux-appstream-data`, converted by the pamac icon hook that kiro-system-files removed on 2026.12.05. ATT skipped the
+  package because of that hook. The next update of the package restores the icons, so no new skip rule.
+- Tests: three new parser tests, and the page run off-screen with a simulated reinstall (one fixed, one repeating, one failed). Not yet run on a test box.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/pkg_repair.py`, `pkg_repair_gui.py`, `tests/test_parsers.py`, `po/*`, `usr/share/locale/*`
+
 ## 2026.12.29
 
 ### What Changed

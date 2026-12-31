@@ -19,6 +19,9 @@ QK_IGNORE = ("ohmychadwm-git", "bind", "cups", "nfs-utils")
 # install script makes it setgid utmp (flagged on every system).
 IGNORE_PATHS = ("/usr/lib/os-release", "/usr/lib/vlc/plugins/plugins.dat", "/usr/lib/utempter/utempter")
 
+# The same for paths that carry a version: ghc's install script rebuilds this cache (ghc-pkg recache).
+IGNORE_PATTERNS = ("/usr/lib/ghc-*/lib/package.conf.d/package.cache",)
+
 # Settings and state: services rewrite these all the time and pacman's backup list
 # misses many of them, so a reinstall is never the fix there. /boot belongs to the
 # bootloader and mkinitcpio: Kiro's systemd-boot installs drop *-ucode.img on purpose
@@ -77,7 +80,7 @@ def parse_qkk(output, hook_patterns=(), hook_packages=frozenset()):
             continue
         if path in IGNORE_PATHS or path.startswith(IGNORE_PREFIXES):
             continue
-        if any(fnmatch.fnmatch(path, pattern) for pattern in hook_patterns):
+        if any(fnmatch.fnmatch(path, pattern) for pattern in (*IGNORE_PATTERNS, *hook_patterns)):
             continue
         if reason in PERMISSION_REASONS and os.path.isdir(path):
             # directories are shared by many packages, whose metadata often disagree
@@ -91,6 +94,10 @@ def parse_qkk(output, hook_patterns=(), hook_packages=frozenset()):
         entry = problems.setdefault(pkg, {"damaged": [], "permissions": []})
         if path not in entry[kind]:
             entry[kind].append(path)
+    for entry in problems.values():
+        # a changed file often has other permissions too: count it once
+        damaged = set(entry["damaged"])
+        entry["permissions"] = [path for path in entry["permissions"] if path not in damaged]
     return problems
 
 
@@ -100,11 +107,40 @@ def foreign_packages():
     return set(result.stdout.split())
 
 
-def scan():
-    """Run pacman -Qkk and return (problems, foreign_set); slow — call from a thread."""
-    fn.log_subsection("Scanning installed packages with pacman -Qkk")
+def install_dates(packages):
+    """Return {pkg: install date text}; a changed date proves that a reinstall really happened."""
+    result = subprocess.run(["pacman", "-Qi", *packages], capture_output=True, text=True,
+                            env={**os.environ, "LC_ALL": "C"})
+    dates, name = {}, None
+    for line in result.stdout.splitlines():
+        key, _sep, value = line.partition(" : ")
+        if key.strip() == "Name":
+            name = value.strip()
+        elif key.strip() == "Install Date" and name:
+            dates[name] = value.strip()
+    return dates
+
+
+def merge_recheck(before, after, checked, reinstalled):
+    """Return (problems, rewritten): the old list with the checked packages replaced by their new result.
+
+    rewritten holds the packages that were reinstalled and still differ in the same files only.
+    """
+    problems = {pkg: entry for pkg, entry in before.items() if pkg not in checked}
+    problems.update(after)
+    rewritten = {pkg for pkg in after if pkg in reinstalled and _paths(after[pkg]) <= _paths(before.get(pkg))}
+    return problems, rewritten
+
+
+def _paths(entry):
+    return set(entry["damaged"] + entry["permissions"]) if entry else set()
+
+
+def scan(packages=()):
+    """Run pacman -Qkk on the packages (default: all, slow) and return (problems, foreign_set); call from a thread."""
+    fn.log_subsection(f"Scanning {' '.join(packages) or 'installed packages'} with pacman -Qkk")
     # pacman translates its warnings; the parser needs the English ones (a Dutch picard flagged nothing)
-    result = subprocess.run(["pacman", "-Qkk"], capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
+    result = subprocess.run(["pacman", "-Qkk", *packages], capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
     patterns, packages = hook_targets()
     problems = parse_qkk(result.stderr, patterns, packages)
     fn.log_info(f"Repair scan: {len(problems)} package(s) with damaged or missing files")

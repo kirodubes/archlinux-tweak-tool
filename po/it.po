@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 08:04+0100\n"
+"POT-Creation-Date: 2026-12-31 05:22+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -7107,6 +7107,10 @@ msgid "not in a repo — rebuild it with your AUR helper"
 msgstr "non presente in un repository — ricompilalo con il tuo helper AUR"
 
 #: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:69
+msgid "Probably harmless: the package was reinstalled and these files still differ, so something on your system changes them again right after the installation. Reinstalling once more will not help."
+msgstr "Probabilmente innocuo: il pacchetto è stato reinstallato e questi file sono ancora diversi, quindi qualcosa sul tuo sistema li modifica di nuovo subito dopo l'installazione. Reinstallarlo un'altra volta non servirà."
+
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:77
 msgid ""
 "Probably harmless: on Kiro, hardcode-fixer rewrites fixed icon paths in "
 "launchers to icon names, so your icon theme can show them. Reinstalling "
@@ -7118,36 +7122,36 @@ msgstr ""
 "mostrarle. La reinstallazione ripristina il lanciatore originale, e hardcode-"
 "fixer lo modifica di nuovo solo se lo esegui."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:78
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:86
 #, python-brace-format
 msgid "… and {count} more"
 msgid_plural "… and {count} more"
 msgstr[0] "… e {count} altro"
 msgstr[1] "… e altri {count}"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:79
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:87
 msgid "Files"
 msgstr "File"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:107
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:117
 msgid "No problems found — every package file is as pacman installed it."
 msgstr ""
 "Nessun problema trovato — ogni file dei pacchetti è come lo ha installato "
 "pacman."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:111
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:121
 #, python-brace-format
 msgid "{count} package has missing or changed files."
 msgid_plural "{count} packages have missing or changed files."
 msgstr[0] "{count} pacchetto ha file mancanti o modificati."
 msgstr[1] "{count} pacchetti hanno file mancanti o modificati."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:124
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:135
 msgid "Scanning every installed package — this takes one to three minutes…"
 msgstr ""
 "Scansione di tutti i pacchetti installati — richiede da uno a tre minuti…"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:141
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:152
 #, python-brace-format
 msgid ""
 "pacman reinstalls these packages, which rewrites their files:\n"
@@ -7162,19 +7166,19 @@ msgstr ""
 "\n"
 "Le tue impostazioni in /etc vengono mantenute."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:143
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:154
 msgid "Reinstall packages?"
 msgstr "Reinstallare i pacchetti?"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:147
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:162
 msgid "Reinstalling in a terminal…"
 msgstr "Reinstallazione in un terminale…"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:162
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:188
 msgid "Repair system files"
 msgstr "Ripara i file di sistema"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:171
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:197
 msgid ""
 "Checks every file of every installed package against what pacman installed: "
 "files that are missing, changed or have the wrong permissions. Settings and "
@@ -7188,11 +7192,11 @@ msgstr ""
 "proposito. La scansione legge soltanto — non cambia nulla finché non premi "
 "Reinstalla selezionati."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:179
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:205
 msgid "Scan"
 msgstr "Scansiona"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:200
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:226
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:375
 msgid "Reinstall selected"
 msgstr "Reinstalla selezionati"
@@ -7771,12 +7775,12 @@ msgstr "Operazione riuscita"
 #: usr/share/archlinux-tweak-tool/sddm.py:528
 #: usr/share/archlinux-tweak-tool/sddm.py:683
 #: usr/share/archlinux-tweak-tool/sddm.py:686
-#: usr/share/archlinux-tweak-tool/shell.py:88
-#: usr/share/archlinux-tweak-tool/shell.py:114
+#: usr/share/archlinux-tweak-tool/shell.py:107
+#: usr/share/archlinux-tweak-tool/shell.py:133
 #: usr/share/archlinux-tweak-tool/shell.py:169
 #: usr/share/archlinux-tweak-tool/shell.py:196
-#: usr/share/archlinux-tweak-tool/shell.py:312
-#: usr/share/archlinux-tweak-tool/shell.py:343
+#: usr/share/archlinux-tweak-tool/shell.py:313
+#: usr/share/archlinux-tweak-tool/shell.py:344
 #: usr/share/archlinux-tweak-tool/user.py:61
 #: usr/share/archlinux-tweak-tool/user.py:84
 #: usr/share/archlinux-tweak-tool/user.py:99
@@ -8758,9 +8762,9 @@ msgid "bash and bash-completion installed"
 msgstr "bash e bash-completion installati"
 
 #: usr/share/archlinux-tweak-tool/shell.py:51
-#: usr/share/archlinux-tweak-tool/shell.py:624
-#: usr/share/archlinux-tweak-tool/shell.py:670
-#: usr/share/archlinux-tweak-tool/shell.py:693
+#: usr/share/archlinux-tweak-tool/shell.py:625
+#: usr/share/archlinux-tweak-tool/shell.py:671
+#: usr/share/archlinux-tweak-tool/shell.py:694
 msgid "Removal started"
 msgstr "Rimozione avviata"
 
@@ -8768,20 +8772,20 @@ msgstr "Rimozione avviata"
 msgid "bash-completion removed"
 msgstr "bash-completion rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:81
+#: usr/share/archlinux-tweak-tool/shell.py:100
 msgid "ATT ~/.bashrc applied — log out and back in to apply"
 msgstr "~/.bashrc di ATT applicato: esci e rientra per applicarlo"
 
-#: usr/share/archlinux-tweak-tool/shell.py:88
+#: usr/share/archlinux-tweak-tool/shell.py:107
 #, python-brace-format
 msgid "Failed to apply bash configuration: {error}"
 msgstr "Applicazione della configurazione di bash non riuscita: {error}"
 
-#: usr/share/archlinux-tweak-tool/shell.py:109
+#: usr/share/archlinux-tweak-tool/shell.py:128
 msgid "~/.bashrc restored — log out and back in to apply"
 msgstr "~/.bashrc ripristinato: esci e rientra per applicarlo"
 
-#: usr/share/archlinux-tweak-tool/shell.py:114
+#: usr/share/archlinux-tweak-tool/shell.py:133
 #, python-brace-format
 msgid "Failed to restore bash configuration: {error}"
 msgstr "Ripristino della configurazione di bash non riuscito: {error}"
@@ -8844,299 +8848,299 @@ msgstr "Fish rimosso"
 msgid "Fish is <b>not installed</b>"
 msgstr "Fish <b>non è installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:305
+#: usr/share/archlinux-tweak-tool/shell.py:306
 msgid "ATT ~/.zshrc applied — log out and back in to apply"
 msgstr "~/.zshrc di ATT applicato: esci e rientra per applicarlo"
 
-#: usr/share/archlinux-tweak-tool/shell.py:312
+#: usr/share/archlinux-tweak-tool/shell.py:313
 #, python-brace-format
 msgid "Failed to apply zsh configuration: {error}"
 msgstr "Applicazione della configurazione di zsh non riuscita: {error}"
 
-#: usr/share/archlinux-tweak-tool/shell.py:337
+#: usr/share/archlinux-tweak-tool/shell.py:338
 msgid "~/.zshrc restored — log out and back in to apply"
 msgstr "~/.zshrc ripristinato: esci e rientra per applicarlo"
 
-#: usr/share/archlinux-tweak-tool/shell.py:343
+#: usr/share/archlinux-tweak-tool/shell.py:344
 #, python-brace-format
 msgid "Failed to restore zsh configuration: {error}"
 msgstr "Ripristino della configurazione di zsh non riuscito: {error}"
 
-#: usr/share/archlinux-tweak-tool/shell.py:355
+#: usr/share/archlinux-tweak-tool/shell.py:356
 #, python-brace-format
 msgid "Zsh theme set to {name}"
 msgstr "Tema zsh impostato su {name}"
 
-#: usr/share/archlinux-tweak-tool/shell.py:370
+#: usr/share/archlinux-tweak-tool/shell.py:371
 msgid "oh-my-zsh-git already installed"
 msgstr "oh-my-zsh-git già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:375
+#: usr/share/archlinux-tweak-tool/shell.py:376
 msgid "No AUR helper found — install yay or paru first"
 msgstr "Nessun helper AUR trovato: installa prima yay o paru"
 
-#: usr/share/archlinux-tweak-tool/shell.py:380
+#: usr/share/archlinux-tweak-tool/shell.py:381
 msgid "oh-my-zsh-git installation started"
 msgstr "Installazione di oh-my-zsh-git avviata"
 
-#: usr/share/archlinux-tweak-tool/shell.py:387
+#: usr/share/archlinux-tweak-tool/shell.py:388
 msgid "oh-my-zsh-git installed"
 msgstr "oh-my-zsh-git installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:415
-#: usr/share/archlinux-tweak-tool/shell.py:462
+#: usr/share/archlinux-tweak-tool/shell.py:416
+#: usr/share/archlinux-tweak-tool/shell.py:463
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:232
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:294
 msgid "No packages selected"
 msgstr "Nessun pacchetto selezionato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:423
+#: usr/share/archlinux-tweak-tool/shell.py:424
 #, python-brace-format
 msgid "Enable chaotic-aur first: {packages}"
 msgstr "Abilita prima chaotic-aur: {packages}"
 
-#: usr/share/archlinux-tweak-tool/shell.py:427
-#: usr/share/archlinux-tweak-tool/shell.py:466
+#: usr/share/archlinux-tweak-tool/shell.py:428
+#: usr/share/archlinux-tweak-tool/shell.py:467
 msgid "Opening terminal..."
 msgstr "Apertura del terminale..."
 
-#: usr/share/archlinux-tweak-tool/shell.py:438
+#: usr/share/archlinux-tweak-tool/shell.py:439
 msgid "Extra shell applications installed"
 msgstr "Applicazioni shell aggiuntive installate"
 
-#: usr/share/archlinux-tweak-tool/shell.py:478
+#: usr/share/archlinux-tweak-tool/shell.py:479
 msgid "Extra shell applications removed"
 msgstr "Applicazioni shell aggiuntive rimosse"
 
-#: usr/share/archlinux-tweak-tool/shell.py:508
+#: usr/share/archlinux-tweak-tool/shell.py:509
 msgid "zsh is already installed"
 msgstr "zsh è già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:511
+#: usr/share/archlinux-tweak-tool/shell.py:512
 msgid "Installing zsh..."
 msgstr "Installazione di zsh..."
 
-#: usr/share/archlinux-tweak-tool/shell.py:519
+#: usr/share/archlinux-tweak-tool/shell.py:520
 msgid "zsh installed — page updated"
 msgstr "zsh installato: pagina aggiornata"
 
-#: usr/share/archlinux-tweak-tool/shell.py:520
+#: usr/share/archlinux-tweak-tool/shell.py:521
 #: usr/share/archlinux-tweak-tool/shell_gui.py:427
 msgid "Zsh is <b>installed</b>"
 msgstr "Zsh è <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:524
+#: usr/share/archlinux-tweak-tool/shell.py:525
 msgid "zsh installation failed or was cancelled"
 msgstr "Installazione di zsh non riuscita o annullata"
 
-#: usr/share/archlinux-tweak-tool/shell.py:536
+#: usr/share/archlinux-tweak-tool/shell.py:537
 msgid "Zsh is not installed"
 msgstr "Zsh non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:539
+#: usr/share/archlinux-tweak-tool/shell.py:540
 msgid "Removing zsh - terminal opened"
 msgstr "Rimozione di zsh: terminale aperto"
 
-#: usr/share/archlinux-tweak-tool/shell.py:547
+#: usr/share/archlinux-tweak-tool/shell.py:548
 msgid "Zsh removed"
 msgstr "Zsh rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:548
+#: usr/share/archlinux-tweak-tool/shell.py:549
 msgid "Zsh is <b>not installed</b>"
 msgstr "Zsh <b>non è installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:552
+#: usr/share/archlinux-tweak-tool/shell.py:553
 msgid "Zsh removal failed or was cancelled"
 msgstr "Rimozione di zsh non riuscita o annullata"
 
-#: usr/share/archlinux-tweak-tool/shell.py:561
+#: usr/share/archlinux-tweak-tool/shell.py:562
 #: usr/share/archlinux-tweak-tool/shell_gui.py:16
 msgid "Zsh-completion is already <b>installed</b>"
 msgstr "Zsh-completion è già <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:563
+#: usr/share/archlinux-tweak-tool/shell.py:564
 #: usr/share/archlinux-tweak-tool/shell_gui.py:18
 msgid "Zsh-completion is <b>not</b> installed"
 msgstr "Zsh-completion <b>non</b> è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:568
+#: usr/share/archlinux-tweak-tool/shell.py:569
 #: usr/share/archlinux-tweak-tool/shell_gui.py:35
 msgid "Zsh-syntax-highlighting is already <b>installed</b>"
 msgstr "Zsh-syntax-highlighting è già <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:570
+#: usr/share/archlinux-tweak-tool/shell.py:571
 #: usr/share/archlinux-tweak-tool/shell_gui.py:37
 msgid "Zsh-syntax-highlighting is not installed"
 msgstr "Zsh-syntax-highlighting non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:575
+#: usr/share/archlinux-tweak-tool/shell.py:576
 #: usr/share/archlinux-tweak-tool/shell_gui.py:70
 msgid "Oh-my-zsh-git is already <b>installed</b>"
 msgstr "Oh-my-zsh-git è già <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:577
+#: usr/share/archlinux-tweak-tool/shell.py:578
 #: usr/share/archlinux-tweak-tool/shell_gui.py:72
 msgid "Oh-my-zsh-git is not installed"
 msgstr "Oh-my-zsh-git non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:597
+#: usr/share/archlinux-tweak-tool/shell.py:598
 msgid "zsh-completions already installed"
 msgstr "zsh-completions già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:601
+#: usr/share/archlinux-tweak-tool/shell.py:602
 msgid "zsh-completions installation started"
 msgstr "Installazione di zsh-completions avviata"
 
-#: usr/share/archlinux-tweak-tool/shell.py:608
+#: usr/share/archlinux-tweak-tool/shell.py:609
 msgid "zsh-completions installed"
 msgstr "zsh-completions installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:620
+#: usr/share/archlinux-tweak-tool/shell.py:621
 msgid "zsh-completions is not installed"
 msgstr "zsh-completions non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:631
+#: usr/share/archlinux-tweak-tool/shell.py:632
 msgid "zsh-completions removed"
 msgstr "zsh-completions rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:643
+#: usr/share/archlinux-tweak-tool/shell.py:644
 msgid "zsh-syntax-highlighting already installed"
 msgstr "zsh-syntax-highlighting già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:647
+#: usr/share/archlinux-tweak-tool/shell.py:648
 msgid "zsh-syntax-highlighting installation started"
 msgstr "Installazione di zsh-syntax-highlighting avviata"
 
-#: usr/share/archlinux-tweak-tool/shell.py:654
+#: usr/share/archlinux-tweak-tool/shell.py:655
 msgid "zsh-syntax-highlighting installed"
 msgstr "zsh-syntax-highlighting installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:666
+#: usr/share/archlinux-tweak-tool/shell.py:667
 msgid "zsh-syntax-highlighting is not installed"
 msgstr "zsh-syntax-highlighting non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:677
+#: usr/share/archlinux-tweak-tool/shell.py:678
 msgid "zsh-syntax-highlighting removed"
 msgstr "zsh-syntax-highlighting rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:689
+#: usr/share/archlinux-tweak-tool/shell.py:690
 msgid "oh-my-zsh-git is not installed"
 msgstr "oh-my-zsh-git non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:700
+#: usr/share/archlinux-tweak-tool/shell.py:701
 msgid "oh-my-zsh-git removed"
 msgstr "oh-my-zsh-git rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:712
+#: usr/share/archlinux-tweak-tool/shell.py:713
 msgid "Alacritty is <b>installed</b>"
 msgstr "Alacritty è <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:714
+#: usr/share/archlinux-tweak-tool/shell.py:715
 msgid "Alacritty is <b>not installed</b>"
 msgstr "Alacritty <b>non è installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:719
+#: usr/share/archlinux-tweak-tool/shell.py:720
 msgid "alacritty-tweak-tool is <b>installed</b>"
 msgstr "alacritty-tweak-tool è <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:721
+#: usr/share/archlinux-tweak-tool/shell.py:722
 msgid "alacritty-tweak-tool is <b>not installed</b>"
 msgstr "alacritty-tweak-tool <b>non è installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:732
+#: usr/share/archlinux-tweak-tool/shell.py:733
 msgid "alacritty is already installed"
 msgstr "alacritty è già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:736
+#: usr/share/archlinux-tweak-tool/shell.py:737
 msgid "Opening terminal to install alacritty"
 msgstr "Apertura del terminale per installare alacritty"
 
-#: usr/share/archlinux-tweak-tool/shell.py:744
+#: usr/share/archlinux-tweak-tool/shell.py:745
 msgid "alacritty installed"
 msgstr "alacritty installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:755
+#: usr/share/archlinux-tweak-tool/shell.py:756
 msgid "alacritty is not installed"
 msgstr "alacritty non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:759
+#: usr/share/archlinux-tweak-tool/shell.py:760
 msgid "Opening terminal to remove alacritty"
 msgstr "Apertura del terminale per rimuovere alacritty"
 
-#: usr/share/archlinux-tweak-tool/shell.py:767
+#: usr/share/archlinux-tweak-tool/shell.py:768
 msgid "alacritty removed"
 msgstr "alacritty rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:778
+#: usr/share/archlinux-tweak-tool/shell.py:779
 msgid "alacritty-tweak-tool is already installed"
 msgstr "alacritty-tweak-tool è già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:782
+#: usr/share/archlinux-tweak-tool/shell.py:783
 msgid "Opening terminal to install alacritty-tweak-tool"
 msgstr "Apertura del terminale per installare alacritty-tweak-tool"
 
-#: usr/share/archlinux-tweak-tool/shell.py:791
+#: usr/share/archlinux-tweak-tool/shell.py:792
 msgid "alacritty-tweak-tool installed"
 msgstr "alacritty-tweak-tool installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:802
+#: usr/share/archlinux-tweak-tool/shell.py:803
 msgid "alacritty-tweak-tool is not installed"
 msgstr "alacritty-tweak-tool non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:806
+#: usr/share/archlinux-tweak-tool/shell.py:807
 msgid "Opening terminal to remove alacritty-tweak-tool"
 msgstr "Apertura del terminale per rimuovere alacritty-tweak-tool"
 
-#: usr/share/archlinux-tweak-tool/shell.py:815
+#: usr/share/archlinux-tweak-tool/shell.py:816
 msgid "alacritty-tweak-tool removed"
 msgstr "alacritty-tweak-tool rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:832
+#: usr/share/archlinux-tweak-tool/shell.py:833
 #: usr/share/archlinux-tweak-tool/software.py:1237
 msgid "Alacritty Tweak Tool launched"
 msgstr "Alacritty Tweak Tool avviato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:835
+#: usr/share/archlinux-tweak-tool/shell.py:836
 msgid "alacritty-tweak-tool not installed"
 msgstr "alacritty-tweak-tool non installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:840
+#: usr/share/archlinux-tweak-tool/shell.py:841
 msgid "fish-tweak-tool is <b>installed</b>"
 msgstr "fish-tweak-tool è <b>installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:842
+#: usr/share/archlinux-tweak-tool/shell.py:843
 msgid "fish-tweak-tool is <b>not installed</b>"
 msgstr "fish-tweak-tool <b>non è installato</b>"
 
-#: usr/share/archlinux-tweak-tool/shell.py:853
+#: usr/share/archlinux-tweak-tool/shell.py:854
 msgid "fish-tweak-tool is already installed"
 msgstr "fish-tweak-tool è già installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:857
+#: usr/share/archlinux-tweak-tool/shell.py:858
 msgid "Opening terminal to install fish-tweak-tool"
 msgstr "Apertura del terminale per installare fish-tweak-tool"
 
-#: usr/share/archlinux-tweak-tool/shell.py:866
+#: usr/share/archlinux-tweak-tool/shell.py:867
 msgid "fish-tweak-tool installed"
 msgstr "fish-tweak-tool installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:877
+#: usr/share/archlinux-tweak-tool/shell.py:878
 msgid "fish-tweak-tool is not installed"
 msgstr "fish-tweak-tool non è installato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:881
+#: usr/share/archlinux-tweak-tool/shell.py:882
 msgid "Opening terminal to remove fish-tweak-tool"
 msgstr "Apertura del terminale per rimuovere fish-tweak-tool"
 
-#: usr/share/archlinux-tweak-tool/shell.py:890
+#: usr/share/archlinux-tweak-tool/shell.py:891
 msgid "fish-tweak-tool removed"
 msgstr "fish-tweak-tool rimosso"
 
-#: usr/share/archlinux-tweak-tool/shell.py:907
+#: usr/share/archlinux-tweak-tool/shell.py:908
 msgid "Fish Tweak Tool launched"
 msgstr "Fish Tweak Tool avviato"
 
-#: usr/share/archlinux-tweak-tool/shell.py:910
+#: usr/share/archlinux-tweak-tool/shell.py:911
 msgid "fish-tweak-tool not installed"
 msgstr "fish-tweak-tool non installato"
 

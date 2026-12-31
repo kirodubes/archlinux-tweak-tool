@@ -70,6 +70,35 @@ class TestRepairParser(unittest.TestCase):
                                         {"archlinux-appstream-data"})
         self.assertEqual(sorted(problems), ["nano"])
 
+    def test_ghc_cache_is_skipped(self):
+        # ghc-pkg recache rewrites it on every install, so a reinstall never cleared it
+        output = "\n".join([
+            "warning: ghc: /usr/lib/ghc-9.6.7/lib/package.conf.d/package.cache (SHA256 checksum mismatch)",
+            "warning: ghc: /usr/lib/ghc-9.6.7/lib/settings (SHA256 checksum mismatch)",
+        ])
+        self.assertEqual(pkg_repair.parse_qkk(output)["ghc"]["damaged"], ["/usr/lib/ghc-9.6.7/lib/settings"])
+
+    def test_changed_file_with_other_permissions_counts_once(self):
+        output = "\n".join([
+            "warning: foo: /usr/bin/foo (Permissions mismatch)",
+            "warning: foo: /usr/bin/foo (SHA256 checksum mismatch)",
+            "warning: foo: /usr/bin/foo-helper (Permissions mismatch)",
+        ])
+        self.assertEqual(pkg_repair.parse_qkk(output)["foo"],
+                         {"damaged": ["/usr/bin/foo"], "permissions": ["/usr/bin/foo-helper"]})
+
+    def test_recheck_after_reinstall(self):
+        def damaged(path):
+            return {"damaged": [path], "permissions": []}
+
+        before = {"fixed": damaged("/a"), "again": damaged("/b"), "failed": damaged("/c"), "unticked": damaged("/d")}
+        after = {"again": damaged("/b"), "failed": damaged("/c")}
+        problems, rewritten = pkg_repair.merge_recheck(
+            before, after, ["fixed", "again", "failed"], {"fixed", "again"})
+        self.assertEqual(sorted(problems), ["again", "failed", "unticked"])
+        # a failed reinstall is never called harmless
+        self.assertEqual(rewritten, {"again"})
+
     def test_untranslated_output_only(self):
         # pacman in Dutch: the scan forces LC_ALL=C, so translated lines must never be read as findings
         self.assertEqual(pkg_repair.parse_qkk("waarschuwing: nano: /usr/share/nano/c.nanorc (Bestand bestaat niet)"),
