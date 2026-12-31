@@ -210,7 +210,7 @@ def _pkg_integrity(fn):
     try:
         res = fn.subprocess.run(["pacman", "-Qk"], capture_output=True, text=True, timeout=120)
         for line in res.stdout.splitlines():
-            if "missing files" not in line or line.rstrip().endswith("0 missing files"):
+            if "missing files" not in line or line.rstrip().endswith(" 0 missing files"):
                 continue
             if any(line.startswith(p) for p in _QK_IGNORE):
                 continue
