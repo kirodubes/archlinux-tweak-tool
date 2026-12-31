@@ -28,7 +28,8 @@
 - The 3,863 files were icons of `archlinux-appstream-data`, converted by the pamac icon hook that kiro-system-files removed on 2026.12.05. ATT skipped the
   package because of that hook. The next update of the package restores the icons, so no new skip rule.
 - A failed scan goes to `_show_scan_failed()`. `scan()` also raises when pacman prints no summary lines at all (for example an unreadable package database).
-- Tests: four new parser tests, and the page run off-screen with a simulated reinstall (one fixed, one repeating, one failed). Not yet run on a test box.
+- Tests: four new parser tests, and the page run off-screen with a simulated reinstall (one fixed, one repeating, one failed).
+  On picard with 26.12-47 and real packages: a deleted and a damaged file repaired, a file that a hook changes again got the note, ghc not listed. Full scan 44 s, check after the reinstall 0.3 s.
 - `_pkg_integrity()` in `dev_gui.py` tested for lines ending in "0 missing files", which "10 missing files" also does. It now needs the space before the 0.
 
 ### Files Modified
