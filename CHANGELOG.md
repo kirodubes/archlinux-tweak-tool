@@ -16,6 +16,7 @@
 - **A damaged file is counted once.** A file with other content and other permissions was in both totals, so 3,863 files looked like 7,726.
 - **Repair says so when the scan fails.** It showed "No problems found" when nothing had been checked; now it shows the error.
 - **Dev page: packages with 10, 20, 30 ... missing files are no longer counted as intact.**
+- **CPU scheduler guide: no longer says that Zen is one of Kiro's two kernels.** It names no kernels now, like the Kernels page, because the pair changes per ISO.
 
 ### Technical Details
 
@@ -42,6 +43,7 @@
 
 ### Files Modified
 
+- `usr/share/doc/archlinux-tweak-tool/SCX_SCHEDULER_GUIDE.md`
 - `usr/share/archlinux-tweak-tool/maintenance.py`, `maintenance_gui.py`
 - `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`, `functions.py`
 - `usr/share/archlinux-tweak-tool/pkg_repair.py`, `pkg_repair_gui.py`, `dev_gui.py`, `tests/test_parsers.py`, `po/*`, `usr/share/locale/*`
