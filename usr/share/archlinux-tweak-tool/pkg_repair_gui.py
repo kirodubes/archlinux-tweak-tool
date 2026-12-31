@@ -128,6 +128,18 @@ def _show_results(self, Gtk, problems, foreign, rewritten=frozenset()):
     return False
 
 
+def _show_scan_failed(self, error):
+    self.spinner_repair.stop()
+    self.btn_repair_scan.set_sensitive(True)
+    _clear(self.vbox_repair_results)
+    self.repair_checks = {}
+    self.repair_problems = {}
+    self.lbl_repair_status.set_text(
+        _("The scan failed, so the package files were not checked: {error}").format(error=error))
+    _update_reinstall_button(self)
+    return False
+
+
 def _on_scan(_widget, self, Gtk):
     self.btn_repair_scan.set_sensitive(False)
     self.btn_repair_reinstall.set_sensitive(False)
@@ -139,7 +151,8 @@ def _on_scan(_widget, self, Gtk):
             problems, foreign = pkg_repair.scan()
         except Exception as error:
             fn.log_error(f"Repair scan failed: {error}")
-            problems, foreign = {}, set()
+            GLib.idle_add(_show_scan_failed, self, str(error))
+            return
         GLib.idle_add(_show_results, self, Gtk, problems, foreign)
 
     threading.Thread(target=worker, daemon=True).start()

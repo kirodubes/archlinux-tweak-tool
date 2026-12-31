@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:23+0100\n"
+"POT-Creation-Date: 2026-12-31 05:40+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -7228,12 +7228,19 @@ msgid_plural "{count} packages have missing or changed files."
 msgstr[0] "{count} Paket hat fehlende oder geänderte Dateien."
 msgstr[1] "{count} Pakete haben fehlende oder geänderte Dateien."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:135
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:138
+#, python-brace-format
+msgid "The scan failed, so the package files were not checked: {error}"
+msgstr ""
+"Der Scan ist fehlgeschlagen, daher wurden die Paketdateien nicht überprüft: "
+"{error}"
+
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:147
 msgid "Scanning every installed package — this takes one to three minutes…"
 msgstr ""
 "Alle installierten Pakete werden gescannt — das dauert ein bis drei Minuten…"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:152
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:165
 #, python-brace-format
 msgid ""
 "pacman reinstalls these packages, which rewrites their files:\n"
@@ -7248,19 +7255,19 @@ msgstr ""
 "\n"
 "Deine eigenen Einstellungen in /etc bleiben erhalten."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:154
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:167
 msgid "Reinstall packages?"
 msgstr "Pakete neu installieren?"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:162
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:175
 msgid "Reinstalling in a terminal…"
 msgstr "Neuinstallation in einem Terminal…"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:188
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:201
 msgid "Repair system files"
 msgstr "Systemdateien reparieren"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:197
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:210
 msgid ""
 "Checks every file of every installed package against what pacman installed: "
 "files that are missing, changed or have the wrong permissions. Settings and "
@@ -7275,11 +7282,11 @@ msgstr ""
 "liest nur — nichts ändert sich, bis du auf „Ausgewählte neu installieren“ "
 "klickst."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:205
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:218
 msgid "Scan"
 msgstr "Scannen"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:226
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:239
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:375
 msgid "Reinstall selected"
 msgstr "Ausgewählte neu installieren"

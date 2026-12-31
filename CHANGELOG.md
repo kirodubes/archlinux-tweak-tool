@@ -12,6 +12,7 @@
   this is probably harmless and that reinstalling again will not help.
 - **After a reinstall, Repair checks only the reinstalled packages:** seconds instead of a new scan of the whole system.
 - **A damaged file is counted once.** A file with other content and other permissions was in both totals, so 3,863 files looked like 7,726.
+- **Repair says so when the scan fails.** It showed "No problems found" when nothing had been checked; now it shows the error.
 - **Dev page: packages with 10, 20, 30 ... missing files are no longer counted as intact.**
 
 ### Technical Details
@@ -26,7 +27,8 @@
   changed (`install_dates()`) and no other files differ than before. A failed reinstall stays ticked and never gets the note.
 - The 3,863 files were icons of `archlinux-appstream-data`, converted by the pamac icon hook that kiro-system-files removed on 2026.12.05. ATT skipped the
   package because of that hook. The next update of the package restores the icons, so no new skip rule.
-- Tests: three new parser tests, and the page run off-screen with a simulated reinstall (one fixed, one repeating, one failed). Not yet run on a test box.
+- A failed scan goes to `_show_scan_failed()`. `scan()` also raises when pacman prints no summary lines at all (for example an unreadable package database).
+- Tests: four new parser tests, and the page run off-screen with a simulated reinstall (one fixed, one repeating, one failed). Not yet run on a test box.
 - `_pkg_integrity()` in `dev_gui.py` tested for lines ending in "0 missing files", which "10 missing files" also does. It now needs the space before the 0.
 
 ### Files Modified

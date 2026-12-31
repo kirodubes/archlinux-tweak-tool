@@ -141,6 +141,9 @@ def scan(packages=()):
     fn.log_subsection(f"Scanning {' '.join(packages) or 'installed packages'} with pacman -Qkk")
     # pacman translates its warnings; the parser needs the English ones (a Dutch picard flagged nothing)
     result = subprocess.run(["pacman", "-Qkk", *packages], capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
+    if not result.stdout.strip():
+        # a working scan prints a summary line per package; none means that pacman could not check anything
+        raise RuntimeError(result.stderr.strip() or f"pacman -Qkk: exit code {result.returncode}")
     patterns, packages = hook_targets()
     problems = parse_qkk(result.stderr, patterns, packages)
     fn.log_info(f"Repair scan: {len(problems)} package(s) with damaged or missing files")

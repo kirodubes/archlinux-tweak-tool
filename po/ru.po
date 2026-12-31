@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:23+0100\n"
+"POT-Creation-Date: 2026-12-31 05:40+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -7233,12 +7233,18 @@ msgstr[0] "{count} пакет содержит отсутствующие или
 msgstr[1] "{count} пакета содержат отсутствующие или изменённые файлы."
 msgstr[2] "{count} пакетов содержат отсутствующие или изменённые файлы."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:135
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:138
+#, python-brace-format
+msgid "The scan failed, so the package files were not checked: {error}"
+msgstr ""
+"Сканирование не удалось, поэтому файлы пакетов не были проверены: {error}"
+
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:147
 msgid "Scanning every installed package — this takes one to three minutes…"
 msgstr ""
 "Сканирование всех установленных пакетов — это займёт от одной до трёх минут…"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:152
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:165
 #, python-brace-format
 msgid ""
 "pacman reinstalls these packages, which rewrites their files:\n"
@@ -7253,19 +7259,19 @@ msgstr ""
 "\n"
 "Ваши собственные настройки в /etc сохраняются."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:154
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:167
 msgid "Reinstall packages?"
 msgstr "Переустановить пакеты?"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:162
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:175
 msgid "Reinstalling in a terminal…"
 msgstr "Переустановка в терминале…"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:188
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:201
 msgid "Repair system files"
 msgstr "Восстановить системные файлы"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:197
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:210
 msgid ""
 "Checks every file of every installed package against what pacman installed: "
 "files that are missing, changed or have the wrong permissions. Settings and "
@@ -7279,11 +7285,11 @@ msgstr ""
 "файлы, которые Kiro изменяет намеренно. Сканирование только читает — ничего "
 "не меняется, пока вы не нажмёте «Переустановить выбранные»."
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:205
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:218
 msgid "Scan"
 msgstr "Сканировать"
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:226
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:239
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:375
 msgid "Reinstall selected"
 msgstr "Переустановить выбранные"

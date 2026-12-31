@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:23+0100\n"
+"POT-Creation-Date: 2026-12-31 05:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6661,11 +6661,16 @@ msgid_plural "{count} packages have missing or changed files."
 msgstr[0] ""
 msgstr[1] ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:135
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:138
+#, python-brace-format
+msgid "The scan failed, so the package files were not checked: {error}"
+msgstr ""
+
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:147
 msgid "Scanning every installed package — this takes one to three minutes…"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:152
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:165
 #, python-brace-format
 msgid ""
 "pacman reinstalls these packages, which rewrites their files:\n"
@@ -6675,19 +6680,19 @@ msgid ""
 "Your own settings in /etc are kept."
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:154
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:167
 msgid "Reinstall packages?"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:162
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:175
 msgid "Reinstalling in a terminal…"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:188
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:201
 msgid "Repair system files"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:197
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:210
 msgid ""
 "Checks every file of every installed package against what pacman installed: "
 "files that are missing, changed or have the wrong permissions. Settings and "
@@ -6696,11 +6701,11 @@ msgid ""
 "selected."
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:205
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:218
 msgid "Scan"
 msgstr ""
 
-#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:226
+#: usr/share/archlinux-tweak-tool/pkg_repair_gui.py:239
 #: usr/share/archlinux-tweak-tool/streamline_gui.py:375
 msgid "Reinstall selected"
 msgstr ""

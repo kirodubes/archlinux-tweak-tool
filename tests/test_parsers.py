@@ -10,6 +10,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 APP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "usr", "share", "archlinux-tweak-tool")
 sys.path.insert(0, APP_DIR)
@@ -98,6 +99,13 @@ class TestRepairParser(unittest.TestCase):
         self.assertEqual(sorted(problems), ["again", "failed", "unticked"])
         # a failed reinstall is never called harmless
         self.assertEqual(rewritten, {"again"})
+
+    def test_scan_without_result_is_an_error(self):
+        # it used to end as "No problems found"
+        failed = types.SimpleNamespace(stdout="", stderr="error: failed to initialize alpm library", returncode=255)
+        with mock.patch.object(pkg_repair.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(RuntimeError, "alpm"):
+                pkg_repair.scan()
 
     def test_untranslated_output_only(self):
         # pacman in Dutch: the scan forces LC_ALL=C, so translated lines must never be read as findings
