@@ -16,6 +16,7 @@
 - **A damaged file is counted once.** A file with other content and other permissions was in both totals, so 3,863 files looked like 7,726.
 - **Repair says so when the scan fails.** It showed "No problems found" when nothing had been checked; now it shows the error.
 - **Dev page: packages with 10, 20, 30 ... missing files are no longer counted as intact.**
+- **Kernels: "Default Boot Entry" shows the current choice again on systemd-boot.** The box was empty and the line below it said "Current: unknown".
 - **CPU scheduler guide: no longer says that Zen is one of Kiro's two kernels.** It names no kernels now, like the Kernels page, because the pair changes per ISO.
 
 ### Technical Details
@@ -40,9 +41,12 @@
 - Tests: four new parser tests, and the page run off-screen with a simulated reinstall (one fixed, one repeating, one failed).
   On picard with 26.12-47 and real packages: a deleted and a damaged file repaired, a file that a hook changes again got the note, ghc not listed. Full scan 44 s, check after the reinstall 0.3 s.
 - `_pkg_integrity()` in `dev_gui.py` tested for lines ending in "0 missing files", which "10 missing files" also does. It now needs the space before the 0.
+- `get_default_boot_entry()` looked for "Default Entry:" in `bootctl status`, which prints "Default Boot Loader Entry:" and the id some lines lower. It now takes the
+  entry that `bootctl list` marks as `(default)`; `parse_default_boot_entry()` has two unit tests.
 
 ### Files Modified
 
+- `usr/share/archlinux-tweak-tool/kernel.py`
 - `usr/share/doc/archlinux-tweak-tool/SCX_SCHEDULER_GUIDE.md`
 - `usr/share/archlinux-tweak-tool/maintenance.py`, `maintenance_gui.py`
 - `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`, `functions.py`

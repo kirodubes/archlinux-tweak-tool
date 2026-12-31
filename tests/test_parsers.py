@@ -22,6 +22,7 @@ sys.modules["functions"] = types.SimpleNamespace(
 
 import aur_check  # noqa: E402
 import journal_view  # noqa: E402
+import kernel  # noqa: E402
 import pkg_history  # noqa: E402
 import pkg_repair  # noqa: E402
 
@@ -302,6 +303,29 @@ class TestAurCheckCombined(unittest.TestCase):
 
     def test_other_prebuildcommand_wins(self):
         self.assertEqual(aur_check.combined_state("other", "on"), "other")
+
+
+class TestDefaultBootEntry(unittest.TestCase):
+    """`bootctl list` → ID of the entry that starts by itself."""
+
+    LIST = "\n".join([
+        "         type: Boot Loader Specification Type #1 (.conf)",
+        "        title: Arch Linux (6.18.71-2-lts) (selected)",
+        "           id: abc-6.18.71-2-lts.conf",
+        "",
+        "        title: Arch Linux (7.4.0-6-cachyos) (default)",
+        "           id: abc-7.4.0-6-cachyos.conf",
+        "      version: 7.4.0-6-cachyos",
+        "",
+        "        title: Reboot Into Firmware Interface",
+        "           id: auto-reboot-to-firmware-setup",
+    ])
+
+    def test_default_not_selected(self):
+        self.assertEqual(kernel.parse_default_boot_entry(self.LIST), "abc-7.4.0-6-cachyos.conf")
+
+    def test_no_default(self):
+        self.assertIsNone(kernel.parse_default_boot_entry(self.LIST.replace(" (default)", "")))
 
 
 if __name__ == "__main__":

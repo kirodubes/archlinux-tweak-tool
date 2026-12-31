@@ -585,12 +585,21 @@ def get_boot_entries():
 def get_default_boot_entry():
     """Return the current default boot entry ID."""
     try:
-        output = subprocess.check_output(["bootctl", "status", "--no-pager"], text=True, stderr=subprocess.DEVNULL)
-        for line in output.splitlines():
-            if "Default Entry:" in line or "default entry:" in line.lower():
-                return line.split(":", 1)[1].strip()
+        output = subprocess.check_output(["bootctl", "list", "--no-pager"], text=True, stderr=subprocess.DEVNULL)
     except Exception:
-        pass
+        return None
+    return parse_default_boot_entry(output)
+
+
+def parse_default_boot_entry(output):
+    """Return the ID of the entry that `bootctl list` marks as (default), or None."""
+    is_default = False
+    for line in output.splitlines():
+        key, _sep, value = line.strip().partition(":")
+        if key == "title":
+            is_default = "(default)" in value
+        elif key == "id" and is_default:
+            return value.strip()
     return None
 
 
