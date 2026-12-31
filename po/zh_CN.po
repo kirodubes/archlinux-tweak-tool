@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:40+0100\n"
+"POT-Creation-Date: 2026-12-31 06:40+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -2419,63 +2419,63 @@ msgstr "安装已开始……"
 msgid "Error removing {package}: {error}"
 msgstr "移除 {package} 时出错：{error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2317
+#: usr/share/archlinux-tweak-tool/functions.py:2318
 msgid "Installing network discovery..."
 msgstr "正在安装网络发现..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2351
+#: usr/share/archlinux-tweak-tool/functions.py:2352
 msgid "Disabling network discovery..."
 msgstr "正在禁用网络发现..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2382
+#: usr/share/archlinux-tweak-tool/functions.py:2383
 msgid "Installing samba..."
 msgstr "正在安装 samba..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2417
+#: usr/share/archlinux-tweak-tool/functions.py:2418
 msgid "Uninstalling samba..."
 msgstr "正在卸载 samba..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2460
+#: usr/share/archlinux-tweak-tool/functions.py:2461
 #, python-brace-format
 msgid "Allowing {label}..."
 msgstr "正在允许 {label}..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2462
+#: usr/share/archlinux-tweak-tool/functions.py:2463
 #, python-brace-format
 msgid "Blocking {label}..."
 msgstr "正在阻止 {label}..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2606
+#: usr/share/archlinux-tweak-tool/functions.py:2607
 msgid "Smb.conf has been saved"
 msgstr "Smb.conf 已保存"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2611
+#: usr/share/archlinux-tweak-tool/functions.py:2612
 msgid "Choose or create your own smb.conf"
 msgstr "选择或创建你自己的 smb.conf"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2681
+#: usr/share/archlinux-tweak-tool/functions.py:2682
 #, python-brace-format
 msgid "Shell changed to {shell} for user - logout"
 msgstr "用户的 Shell 已更改为 {shell}：请注销"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3182
+#: usr/share/archlinux-tweak-tool/functions.py:3183
 msgid "URL copied to clipboard"
 msgstr "URL 已复制到剪贴板"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3185
+#: usr/share/archlinux-tweak-tool/functions.py:3186
 msgid "Install xclip to enable copy"
 msgstr "请安装 xclip 以启用复制"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3216
+#: usr/share/archlinux-tweak-tool/functions.py:3217
 #, python-brace-format
 msgid "Open with {name}"
 msgstr "使用 {name} 打开"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3221
+#: usr/share/archlinux-tweak-tool/functions.py:3222
 msgid "No browsers detected"
 msgstr "未检测到浏览器"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3228
+#: usr/share/archlinux-tweak-tool/functions.py:3229
 msgid "Copy URL"
 msgstr "复制 URL"
 
@@ -4927,11 +4927,9 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:465
 msgid ""
-"Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS "
-"changes or when troubleshooting boot."
-msgstr ""
-"重新生成所有 initramfs 镜像（mkinitcpio -P）。在手动更改 HOOKS 后或排查启动问"
-"题时运行。"
+"Regenerate all initramfs images. Run after manual HOOKS changes or when "
+"troubleshooting boot."
+msgstr "重新生成所有 initramfs 镜像。在手动更改 HOOKS 后或排查启动问题时运行。"
 
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:468
 msgid "Regenerate initramfs"
@@ -10922,6 +10920,13 @@ msgstr "用于配置和调整 Arch Linux 系统的图形化工具"
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;调整;工具;"
+
+#~ msgid ""
+#~ "Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS "
+#~ "changes or when troubleshooting boot."
+#~ msgstr ""
+#~ "重新生成所有 initramfs 镜像（mkinitcpio -P）。在手动更改 HOOKS 后或排查启"
+#~ "动问题时运行。"
 
 #~ msgid ""
 #~ "<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "

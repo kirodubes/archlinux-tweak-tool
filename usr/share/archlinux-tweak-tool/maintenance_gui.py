@@ -462,7 +462,7 @@ def gui(self, Gtk, Gdk, GdkPixbuf, vboxstack_maintenance, fn, maintenance):
     hbox_regen_initramfs = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     lbl_regen_initramfs = Gtk.Label(xalign=0, wrap=True)
     lbl_regen_initramfs.set_text(
-        _("Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS changes "
+        _("Regenerate all initramfs images. Run after manual HOOKS changes "
         "or when troubleshooting boot.")
     )
     btn_regen_initramfs = Gtk.Button(label=_("Regenerate initramfs"))

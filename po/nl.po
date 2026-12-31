@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:40+0100\n"
+"POT-Creation-Date: 2026-12-31 06:40+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -2521,63 +2521,63 @@ msgstr "Installatie gestart..."
 msgid "Error removing {package}: {error}"
 msgstr "Fout bij verwijderen van {package}: {error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2317
+#: usr/share/archlinux-tweak-tool/functions.py:2318
 msgid "Installing network discovery..."
 msgstr "Netwerkdetectie wordt geïnstalleerd..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2351
+#: usr/share/archlinux-tweak-tool/functions.py:2352
 msgid "Disabling network discovery..."
 msgstr "Netwerkdetectie wordt uitgeschakeld..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2382
+#: usr/share/archlinux-tweak-tool/functions.py:2383
 msgid "Installing samba..."
 msgstr "Samba wordt geïnstalleerd..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2417
+#: usr/share/archlinux-tweak-tool/functions.py:2418
 msgid "Uninstalling samba..."
 msgstr "Samba wordt verwijderd..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2460
+#: usr/share/archlinux-tweak-tool/functions.py:2461
 #, python-brace-format
 msgid "Allowing {label}..."
 msgstr "{label} wordt toegestaan..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2462
+#: usr/share/archlinux-tweak-tool/functions.py:2463
 #, python-brace-format
 msgid "Blocking {label}..."
 msgstr "{label} wordt geblokkeerd..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2606
+#: usr/share/archlinux-tweak-tool/functions.py:2607
 msgid "Smb.conf has been saved"
 msgstr "Smb.conf is opgeslagen"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2611
+#: usr/share/archlinux-tweak-tool/functions.py:2612
 msgid "Choose or create your own smb.conf"
 msgstr "Kies of maak je eigen smb.conf"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2681
+#: usr/share/archlinux-tweak-tool/functions.py:2682
 #, python-brace-format
 msgid "Shell changed to {shell} for user - logout"
 msgstr "Shell gewijzigd naar {shell} voor de gebruiker. Meld je af"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3182
+#: usr/share/archlinux-tweak-tool/functions.py:3183
 msgid "URL copied to clipboard"
 msgstr "URL gekopieerd naar het klembord"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3185
+#: usr/share/archlinux-tweak-tool/functions.py:3186
 msgid "Install xclip to enable copy"
 msgstr "Installeer xclip om te kunnen kopiëren"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3216
+#: usr/share/archlinux-tweak-tool/functions.py:3217
 #, python-brace-format
 msgid "Open with {name}"
 msgstr "Openen met {name}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3221
+#: usr/share/archlinux-tweak-tool/functions.py:3222
 msgid "No browsers detected"
 msgstr "Geen browsers gevonden"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3228
+#: usr/share/archlinux-tweak-tool/functions.py:3229
 msgid "Copy URL"
 msgstr "URL kopiëren"
 
@@ -5104,11 +5104,11 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:465
 msgid ""
-"Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS "
-"changes or when troubleshooting boot."
+"Regenerate all initramfs images. Run after manual HOOKS changes or when "
+"troubleshooting boot."
 msgstr ""
-"Alle initramfs-images opnieuw genereren (mkinitcpio -P). Voer dit uit na "
-"handmatige HOOKS-wijzigingen of bij problemen met opstarten."
+"Alle initramfs-images opnieuw genereren. Voer dit uit na handmatige HOOKS-"
+"wijzigingen of bij problemen met opstarten."
 
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:468
 msgid "Regenerate initramfs"
@@ -11280,6 +11280,13 @@ msgstr ""
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;aanpassen;instellingen;configuratie;systeem;"
+
+#~ msgid ""
+#~ "Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS "
+#~ "changes or when troubleshooting boot."
+#~ msgstr ""
+#~ "Alle initramfs-images opnieuw genereren (mkinitcpio -P). Voer dit uit na "
+#~ "handmatige HOOKS-wijzigingen of bij problemen met opstarten."
 
 #~ msgid ""
 #~ "<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "

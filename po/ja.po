@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:40+0100\n"
+"POT-Creation-Date: 2026-12-31 06:40+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -2513,63 +2513,63 @@ msgstr "インストールを開始しました..."
 msgid "Error removing {package}: {error}"
 msgstr "{package} の削除中にエラーが発生しました: {error}"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2317
+#: usr/share/archlinux-tweak-tool/functions.py:2318
 msgid "Installing network discovery..."
 msgstr "ネットワーク探索をインストールしています..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2351
+#: usr/share/archlinux-tweak-tool/functions.py:2352
 msgid "Disabling network discovery..."
 msgstr "ネットワーク探索を無効にしています..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2382
+#: usr/share/archlinux-tweak-tool/functions.py:2383
 msgid "Installing samba..."
 msgstr "samba をインストールしています..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2417
+#: usr/share/archlinux-tweak-tool/functions.py:2418
 msgid "Uninstalling samba..."
 msgstr "samba をアンインストールしています..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2460
+#: usr/share/archlinux-tweak-tool/functions.py:2461
 #, python-brace-format
 msgid "Allowing {label}..."
 msgstr "{label} を許可しています..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2462
+#: usr/share/archlinux-tweak-tool/functions.py:2463
 #, python-brace-format
 msgid "Blocking {label}..."
 msgstr "{label} をブロックしています..."
 
-#: usr/share/archlinux-tweak-tool/functions.py:2606
+#: usr/share/archlinux-tweak-tool/functions.py:2607
 msgid "Smb.conf has been saved"
 msgstr "Smb.conf を保存しました"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2611
+#: usr/share/archlinux-tweak-tool/functions.py:2612
 msgid "Choose or create your own smb.conf"
 msgstr "smb.conf を選択するか、自分で作成してください"
 
-#: usr/share/archlinux-tweak-tool/functions.py:2681
+#: usr/share/archlinux-tweak-tool/functions.py:2682
 #, python-brace-format
 msgid "Shell changed to {shell} for user - logout"
 msgstr "ユーザーのシェルを {shell} に変更しました。ログアウトしてください"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3182
+#: usr/share/archlinux-tweak-tool/functions.py:3183
 msgid "URL copied to clipboard"
 msgstr "URL をクリップボードにコピーしました"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3185
+#: usr/share/archlinux-tweak-tool/functions.py:3186
 msgid "Install xclip to enable copy"
 msgstr "コピーを有効にするには xclip をインストールしてください"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3216
+#: usr/share/archlinux-tweak-tool/functions.py:3217
 #, python-brace-format
 msgid "Open with {name}"
 msgstr "{name} で開く"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3221
+#: usr/share/archlinux-tweak-tool/functions.py:3222
 msgid "No browsers detected"
 msgstr "ブラウザーが検出されませんでした"
 
-#: usr/share/archlinux-tweak-tool/functions.py:3228
+#: usr/share/archlinux-tweak-tool/functions.py:3229
 msgid "Copy URL"
 msgstr "URL をコピー"
 
@@ -5078,11 +5078,11 @@ msgstr ""
 
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:465
 msgid ""
-"Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS "
-"changes or when troubleshooting boot."
+"Regenerate all initramfs images. Run after manual HOOKS changes or when "
+"troubleshooting boot."
 msgstr ""
-"すべての initramfs イメージを再生成します（mkinitcpio -P）。HOOKS を手動で変"
-"更した後や、起動のトラブルシューティング時に実行してください。"
+"すべての initramfs イメージを再生成します。HOOKS を手動で変更した後や、起動の"
+"トラブルシューティング時に実行してください。"
 
 #: usr/share/archlinux-tweak-tool/maintenance_gui.py:468
 msgid "Regenerate initramfs"
@@ -11262,6 +11262,13 @@ msgstr "Arch Linux システムを設定・調整するグラフィカルツー�
 #: po/archlinux-tweak-tool.desktop.in:11
 msgid "tweak;tool;tweaktool"
 msgstr "tweak;tool;tweaktool;設定;ツール;調整;"
+
+#~ msgid ""
+#~ "Regenerate all initramfs images (mkinitcpio -P). Run after manual HOOKS "
+#~ "changes or when troubleshooting boot."
+#~ msgstr ""
+#~ "すべての initramfs イメージを再生成します（mkinitcpio -P）。HOOKS を手動で"
+#~ "変更した後や、起動のトラブルシューティング時に実行してください。"
 
 #~ msgid ""
 #~ "<small>Both of Kiro's kernels — <b>CachyOS</b> (default) and <b>Zen</b> — "

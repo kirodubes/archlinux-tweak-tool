@@ -995,7 +995,7 @@ def on_click_remove_resume_hook(self, _widget, on_success=None):
     fn.log_success(f"New HOOKS: ({' '.join(new_tokens)})")
 
     cmd = (
-        'alacritty -e bash -c \'sudo mkinitcpio -P; echo "";'
+        f'alacritty -e bash -c \'{fn.get_initramfs_rebuild_cmd()}; echo "";'
         ' echo "=== Initramfs rebuilt — reboot to apply ==="; read -p "Press Enter to close..."\''
     )
     _run_terminal(
@@ -1008,9 +1008,9 @@ def on_click_remove_resume_hook(self, _widget, on_success=None):
 
 
 def on_click_regenerate_initramfs(self, _widget):
-    fn.log_subsection("Regenerating all initramfs images (mkinitcpio -P)")
+    fn.log_subsection("Regenerating all initramfs images")
     cmd = (
-        'alacritty -e bash -c \'sudo mkinitcpio -P; echo "";'
+        f'alacritty -e bash -c \'{fn.get_initramfs_rebuild_cmd()}; echo "";'
         ' echo "=== Done ==="; read -p "Press Enter to close..."\''
     )
     _run_terminal(self, cmd, N_("Initramfs regenerated"), N_("Regenerating initramfs..."))

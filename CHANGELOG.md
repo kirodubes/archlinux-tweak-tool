@@ -4,6 +4,8 @@
 
 ### What Changed
 
+- **Maintenance: "Regenerate initramfs" and saving the HOOKS line now renew the image the PC really starts from.** With systemd-boot, Kiro starts from a
+  copy on the boot partition; ATT rebuilt only the one in `/boot` and still reported success.
 - **Hybrid graphics: ATT now tells you when the NVIDIA driver is missing, and installs it.** A reviewer with an AMD + NVIDIA laptop used this page to set
   up the card, got only the helper packages, and had to find the driver command on the web. The page now starts with that step: one button runs
   `kiro-hwd`, which picks the driver for the card, updates the system and rebuilds the boot image. After that the page asks for a restart.
@@ -17,6 +19,8 @@
 
 ### Technical Details
 
+- `maintenance.py` uses `get_initramfs_rebuild_cmd()` in both places instead of `mkinitcpio -P`, so dracut and limine systems get their own command too.
+  Checked on riker by the file times on the boot partition. `att-swapfile` was checked and is right: it edits the boot entries itself.
 - `hybrid.nvidia_driver_state()`: `install`, `manual` (no kiro-hwd on this system: text only, no button), `restart` (driver installed, nouveau still
   loaded) or `ok`. Cards for which `kiro-hwd detect` keeps nouveau (Kepler and older) and cards bound to vfio-pci get no warning.
 - After `kiro-hwd install` the terminal runs `get_initramfs_rebuild_cmd()`: kiro-hwd writes its mkinitcpio files after the pacman hooks and leaves the
@@ -38,6 +42,7 @@
 
 ### Files Modified
 
+- `usr/share/archlinux-tweak-tool/maintenance.py`, `maintenance_gui.py`
 - `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`, `functions.py`
 - `usr/share/archlinux-tweak-tool/pkg_repair.py`, `pkg_repair_gui.py`, `dev_gui.py`, `tests/test_parsers.py`, `po/*`, `usr/share/locale/*`
 
