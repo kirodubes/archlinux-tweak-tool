@@ -28,7 +28,7 @@
   partition that Kiro starts from with systemd-boot; found on riker by comparing the file times.
 - Tested with a simulated GTX 1650 Ti Mobile + AMD laptop: all states and the page off-screen. On riker (RTX 2060, driver
   removed first, page opened with `--dev`) the button installed 620.85.02 and the driver ran after the restart. The restart itself hung once, after Linux
-  had shut down cleanly and before the next start wrote a log; a power cycle solved it, cause unknown. Not yet tested on a laptop with two graphics cards.
+  had shut down cleanly and before the next start wrote a log; a power cycle solved it, cause unknown. A second full run with 26.12-49 restarted normally in 30 seconds. Not yet tested on a laptop with two graphics cards.
 - `IGNORE_PATTERNS` in `pkg_repair.py`: ghc's install script runs `ghc-pkg recache`, which rewrites `package.cache` on every install. A pattern, because
   the path carries the version.
 - `merge_recheck()` replaces the checked packages in the old list. The "probably harmless" note needs proof of the reinstall: the package's install date
