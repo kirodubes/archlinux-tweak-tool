@@ -169,6 +169,7 @@ kiro-hyprland-impasto
 kiro-hyprland-noctalia
 kiro-i3
 kiro-iso-builder
+kiro-iso-builder-nemesis
 kiro-keybindings
 kiro-keyring
 kiro-kitty
