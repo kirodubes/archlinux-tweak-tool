@@ -120,6 +120,15 @@ def nvidia_driver_state(gpus):
     return "install" if profile and profile[1].startswith("nvidia") else "ok"
 
 
+def wanted_packages(gpus):
+    """Return the packages from PACKAGES that are useful with these GPUs."""
+    # nvidia-prime pulls in the newest nvidia-utils (about 1 GB). Without a driver that is wrong on AMD + Intel and on
+    # nouveau, and on a card that needs an older branch; kiro-hwd has to pick the driver first.
+    if any(g["vendor"] == "nvidia" for g in gpus) and shutil.which("nvidia-smi"):
+        return PACKAGES
+    return tuple(pkg for pkg in PACKAGES if pkg != "nvidia-prime")
+
+
 def desktop_has_menu_entry():
     """Return True on desktops whose app menu already offers 'Launch using Discrete Graphics'."""
     de = (os.environ.get("XDG_CURRENT_DESKTOP", "") + " " + (fn.desktop or "")).lower()
@@ -257,7 +266,7 @@ def _refresh_page(self):
 
 def on_click_install(self, _widget):
     """Install the missing hybrid-graphics packages visibly, then enable switcheroo-control."""
-    missing = [pkg for pkg in PACKAGES if not fn.check_package_installed(pkg)]
+    missing = [pkg for pkg in wanted_packages(list_gpus()) if not fn.check_package_installed(pkg)]
     if not missing:
         return
     fn.log_subsection(f"Installing {' '.join(missing)}")

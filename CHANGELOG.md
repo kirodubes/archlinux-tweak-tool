@@ -1,5 +1,27 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2027.01.01
+
+### What Changed
+
+- **Hybrid graphics no longer offers about 1 GB of NVIDIA programs to a laptop that cannot use them.** "Install missing packages" included
+  `nvidia-prime`, which brings the newest `nvidia-utils`. That is wrong for older NVIDIA cards on the open nouveau driver and for AMD + Intel laptops.
+  The page now shows and installs `nvidia-prime` only when the NVIDIA driver is already there; `switcheroo-control` is still offered to everyone.
+
+### Technical Details
+
+- `hybrid.wanted_packages(gpus)`: `nvidia-prime` needs an NVIDIA card and `nvidia-smi`. So it is also left out while the driver is still missing:
+  `kiro-hwd` has to pick the branch first, and a card on the 580 branch would otherwise get the newest `nvidia-utils`.
+- The button's tooltip names the packages it really installs: one changed text in all 13 catalogs (2122/2122).
+- Checked on a laptop with a GT 620M on nouveau: 26.12-50 would install `nvidia-prime switcheroo-control`, this version only `switcheroo-control`.
+  Three unit tests: nouveau, AMD + Intel, NVIDIA driver installed.
+
+### Files Modified
+
+- `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`
+- `tests/test_parsers.py`
+- `po/*`, `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`
+
 ## 2026.12.31
 
 ### What Changed

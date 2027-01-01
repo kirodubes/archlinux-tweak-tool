@@ -125,7 +125,13 @@ def refresh(self, fn):
         self.hybrid_gpu_box.append(_label(Gtk, _gpu_line(gpu, discrete, discrete_is_default), margin=30))
 
     any_missing = False
+    wanted = hybrid.wanted_packages(gpus)
+    self.btn_hybrid_install.set_tooltip_text(
+        _("Install {packages} in a terminal, then enable switcheroo-control").format(packages=", ".join(wanted)))
     for pkg in hybrid.PACKAGES:
+        self.hybrid_pkg_labels[pkg].set_visible(pkg in wanted)
+        if pkg not in wanted:
+            continue
         installed = fn.check_package_installed(pkg)
         any_missing = any_missing or not installed
         self.hybrid_pkg_labels[pkg].set_markup(_("<b>{pkg}</b> <small>— {blurb}</small> — {state}").format(
@@ -269,8 +275,6 @@ def gui(self, Gtk, vboxstack_hybrid, hybrid, fn):
 
     hbox_install = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     self.btn_hybrid_install = Gtk.Button(label=_("Install missing packages"))
-    self.btn_hybrid_install.set_tooltip_text(
-        _("Install nvidia-prime and switcheroo-control in a terminal, then enable switcheroo-control"))
     self.btn_hybrid_install.connect("clicked", functools.partial(hybrid.on_click_install, self))
     self.btn_hybrid_install.set_margin_start(20)
     hbox_install.append(self.btn_hybrid_install)

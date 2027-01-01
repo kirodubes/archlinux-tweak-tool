@@ -18,9 +18,10 @@ sys.path.insert(0, APP_DIR)
 # functions.py pulls in GTK and reads the running system; the parsers only log through it
 sys.modules["functions"] = types.SimpleNamespace(
     log_info=lambda *a, **k: None, log_warn=lambda *a, **k: None, log_error=lambda *a, **k: None,
-    log_subsection=lambda *a, **k: None, debug_print=lambda *a, **k: None, GLib=None, Gdk=None)
+    log_subsection=lambda *a, **k: None, debug_print=lambda *a, **k: None, GLib=None, Gdk=None, home="/home/user")
 
 import aur_check  # noqa: E402
+import hybrid  # noqa: E402
 import journal_view  # noqa: E402
 import kernel  # noqa: E402
 import pkg_history  # noqa: E402
@@ -326,6 +327,24 @@ class TestDefaultBootEntry(unittest.TestCase):
 
     def test_no_default(self):
         self.assertIsNone(kernel.parse_default_boot_entry(self.LIST.replace(" (default)", "")))
+
+
+class TestHybridPackages(unittest.TestCase):
+    """nvidia-prime is offered only when the NVIDIA driver is installed already."""
+
+    def _wanted(self, *vendors, driver_installed):
+        gpus = [{"vendor": vendor} for vendor in vendors]
+        with mock.patch.object(hybrid.shutil, "which", return_value="/usr/bin/nvidia-smi" if driver_installed else None):
+            return hybrid.wanted_packages(gpus)
+
+    def test_nouveau_gets_no_nvidia_prime(self):
+        self.assertEqual(self._wanted("nvidia", "intel", driver_installed=False), ("switcheroo-control",))
+
+    def test_amd_and_intel_get_no_nvidia_prime(self):
+        self.assertEqual(self._wanted("intel", "amd", driver_installed=False), ("switcheroo-control",))
+
+    def test_nvidia_driver_gets_both(self):
+        self.assertEqual(self._wanted("intel", "nvidia", driver_installed=True), hybrid.PACKAGES)
 
 
 if __name__ == "__main__":

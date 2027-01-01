@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 06:40+0100\n"
+"POT-Creation-Date: 2027-01-01 07:35+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1244,20 +1244,20 @@ msgstr ""
 "пользоваться этой страницей.</small>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:64
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:131
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:137
 #, python-brace-format
 msgid "<b>{pkg}</b> <small>— {blurb}</small> — {state}"
 msgstr "<b>{pkg}</b> <small>— {blurb}</small> — {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:132
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:138
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 #: usr/share/archlinux-tweak-tool/pkg_history_gui.py:47
 msgid "installed"
 msgstr "установлен"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:132
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:138
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:612
 #: usr/share/archlinux-tweak-tool/locale_settings.py:348
 msgid "not installed"
@@ -1370,7 +1370,7 @@ msgid "<b>Snapshot tools (not on the ISO)</b>"
 msgstr "<b>Инструменты для снимков (нет на ISO)</b>"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:176
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:263
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:269
 #: usr/share/archlinux-tweak-tool/services_gui.py:240
 #: usr/share/archlinux-tweak-tool/services_gui.py:420
 msgid "<b>Status</b>"
@@ -2651,7 +2651,7 @@ msgid "Desktop - Wayland"
 msgstr "Рабочий стол - Wayland"
 
 #: usr/share/archlinux-tweak-tool/gui.py:481
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:210
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:216
 msgid "Hybrid graphics"
 msgstr "Гибридная графика"
 
@@ -2739,54 +2739,54 @@ msgstr "Нет страниц, соответствующих «{text}»"
 msgid "Search (Enter)"
 msgstr "Поиск (Enter)"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:216
+#: usr/share/archlinux-tweak-tool/hybrid.py:225
 #, python-brace-format
 msgid "{path} already exists (your own copy) — ATT leaves it alone"
 msgstr "{path} уже существует (это ваша копия) — ATT не будет её менять"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:228
+#: usr/share/archlinux-tweak-tool/hybrid.py:237
 #: usr/share/archlinux-tweak-tool/themes.py:305
 #: usr/share/archlinux-tweak-tool/themes.py:507
 #, python-brace-format
 msgid "Could not write {path}"
 msgstr "Не удалось записать {path}"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:231
+#: usr/share/archlinux-tweak-tool/hybrid.py:240
 #, python-brace-format
 msgid "Wrote {path}"
 msgstr "Записан файл {path}"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:264
+#: usr/share/archlinux-tweak-tool/hybrid.py:273
 #, python-brace-format
 msgid "Opening terminal to install {packages}..."
 msgstr "Открываем терминал для установки {packages}..."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:288
+#: usr/share/archlinux-tweak-tool/hybrid.py:297
 msgid "Could not open a terminal — see the log"
 msgstr "Не удалось открыть терминал — см. журнал"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:290
+#: usr/share/archlinux-tweak-tool/hybrid.py:299
 msgid "Opening terminal to install the NVIDIA driver..."
 msgstr "Открываем терминал для установки драйвера NVIDIA..."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:316
+#: usr/share/archlinux-tweak-tool/hybrid.py:325
 msgid "switcheroo-control is running"
 msgstr "switcheroo-control работает"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:319
+#: usr/share/archlinux-tweak-tool/hybrid.py:328
 msgid "Could not start switcheroo-control — see the log"
 msgstr "Не удалось запустить switcheroo-control: смотрите журнал"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:342
+#: usr/share/archlinux-tweak-tool/hybrid.py:351
 #, python-brace-format
 msgid "Removed {path}"
 msgstr "Удалён файл {path}"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:343
+#: usr/share/archlinux-tweak-tool/hybrid.py:352
 msgid "Nothing removed"
 msgstr "Ничего не удалено"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:353
+#: usr/share/archlinux-tweak-tool/hybrid.py:362
 #, python-brace-format
 msgid ""
 "This deletes the launcher copy ATT wrote in\n"
@@ -2819,11 +2819,11 @@ msgstr[2] ""
 "Эти приложения снова будут запускаться на GPU по умолчанию и получать "
 "обновления вместе с пакетом. Ярлыки, созданные вами, не будут затронуты."
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:361
+#: usr/share/archlinux-tweak-tool/hybrid.py:370
 msgid "Remove all GPU overrides?"
 msgstr "Удалить все переопределения GPU?"
 
-#: usr/share/archlinux-tweak-tool/hybrid.py:367
+#: usr/share/archlinux-tweak-tool/hybrid.py:376
 #, python-brace-format
 msgid "Removed {count} override"
 msgid_plural "Removed {count} overrides"
@@ -2935,20 +2935,25 @@ msgid "--dev: page forced on with fewer than two GPUs"
 msgstr ""
 "--dev: принудительно показывать страницу, если обнаружено меньше двух GPU"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:134
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:130
+#, python-brace-format
+msgid "Install {packages} in a terminal, then enable switcheroo-control"
+msgstr "Установите {packages} в терминале, затем включите switcheroo-control"
+
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:140
 #, python-brace-format
 msgid "switcheroo-control service: {state}"
 msgstr "Служба switcheroo-control: {state}"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:135
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:141
 msgid "not running"
 msgstr "не запущена"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:135
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:141
 msgid "running"
 msgstr "запущена"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:146
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:152
 #, python-brace-format
 msgid ""
 "From a terminal or a launcher:   <tt><b>{prefix} &lt;app&gt;</b></tt>\n"
@@ -2959,7 +2964,7 @@ msgstr ""
 "Steam → игра → Свойства → Параметры запуска:   <tt><b>{prefix} %command%</"
 "b></tt>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:153
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:159
 #, python-brace-format
 msgid ""
 "<span foreground='{color}'>X already runs on the NVIDIA card here, so every "
@@ -2969,14 +2974,14 @@ msgstr ""
 "поэтому её используют все приложения: команды и переопределения на этой "
 "странице ничего не меняют.</span>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:156
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:162
 msgid ""
 "<small>prime-run comes with <b>nvidia-prime</b> — install it below.</small>"
 msgstr ""
 "<small>prime-run входит в состав <b>nvidia-prime</b> — установите этот пакет "
 "с помощью кнопки ниже.</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:160
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:166
 msgid ""
 "<small>The discrete GPU does not use the proprietary NVIDIA driver, so "
 "Mesa's <b>DRI_PRIME=1</b> is used instead of prime-run.</small>"
@@ -2984,7 +2989,7 @@ msgstr ""
 "<small>На дискретном GPU используется не проприетарный драйвер NVIDIA, "
 "поэтому вместо prime-run применяется <b>DRI_PRIME=1</b> из Mesa.</small>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:192
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:198
 #, python-brace-format
 msgid ""
 "Not available — this machine has {count} graphics card; hybrid graphics "
@@ -3002,11 +3007,11 @@ msgstr[2] ""
 "Недоступно — для гибридной графики нужны две видеокарты, а на этом "
 "компьютере их {count}"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:217
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:223
 msgid "BETA"
 msgstr "БЕТА"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:229
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:235
 msgid ""
 "This machine has <b>two graphics cards</b>, and the desktop already runs on "
 "the faster NVIDIA card:\n"
@@ -3018,7 +3023,7 @@ msgstr ""
 "её используют все приложения. Другая видеокарта лишь выводит изображение на "
 "подключённые к ней экраны."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:234
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:240
 msgid ""
 "This machine has <b>two graphics cards</b>: a power-saving one that drives "
 "the screen and a\n"
@@ -3030,7 +3035,7 @@ msgstr ""
 "более быстрая дискретная. По умолчанию приложения запускаются на "
 "энергосберегающей, если не выбрать дискретную."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:239
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:245
 msgid ""
 "On laptops with two graphics cards (e.g. Intel + NVIDIA) this page runs "
 "chosen apps on the\n"
@@ -3042,7 +3047,7 @@ msgstr ""
 "более быстрой дискретной видеокарте. Для работы страницы нужны <b>две "
 "видеокарты</b> — см. <b>Состояние</b> ниже."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:243
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:249
 msgid ""
 "\n"
 "\n"
@@ -3054,7 +3059,7 @@ msgstr ""
 "В меню приложений рабочего стола также есть пункт <b>Запустить с "
 "использованием дискретной графики</b> (правый щелчок)."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:245
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:251
 msgid ""
 "\n"
 "\n"
@@ -3066,7 +3071,7 @@ msgstr ""
 "В меню приложений рабочего стола нет пункта <b>Запустить с использованием "
 "дискретной графики</b> — используйте команды или переопределения ниже."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:249
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:255
 #, python-brace-format
 msgid ""
 "<span foreground='{color}'><b>Beta:</b> tested on two machines so far, both "
@@ -3077,11 +3082,11 @@ msgstr ""
 "оба Intel + NVIDIA. На другом оборудовании, особенно AMD, результат может "
 "отличаться.</span>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:255
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:261
 msgid "Install the NVIDIA driver"
 msgstr "Установить драйвер NVIDIA"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:257
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:263
 msgid ""
 "Opens a terminal with kiro-hwd install: it updates the system and picks the "
 "driver for your card"
@@ -3089,36 +3094,28 @@ msgstr ""
 "Открывает терминал с командой kiro-hwd install: она обновит систему и "
 "подберёт драйвер для вашей видеокарты"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:271
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:277
 msgid "Install missing packages"
 msgstr "Установить недостающие пакеты"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:273
-msgid ""
-"Install nvidia-prime and switcheroo-control in a terminal, then enable "
-"switcheroo-control"
-msgstr ""
-"Установите nvidia-prime и switcheroo-control в терминале, затем включите "
-"switcheroo-control"
-
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:278
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:282
 msgid "Start the service"
 msgstr "Запустить службу"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:279
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:283
 msgid "Enable switcheroo-control and start it now (systemctl enable --now)"
 msgstr ""
 "Включить switcheroo-control и запустить сейчас (systemctl enable --now)"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:284
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:288
 msgid "<b>Run an app on the discrete GPU</b>"
 msgstr "<b>Запустить приложение на дискретном GPU</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:289
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:293
 msgid "<b>Always run an app on the discrete GPU</b>"
 msgstr "<b>Всегда запускать приложение на дискретном GPU</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:291
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:295
 #, python-brace-format
 msgid ""
 "ATT copies the app's launcher to <b>~/.local/share/applications</b> with the "
@@ -3131,7 +3128,7 @@ msgstr ""
 "<span foreground='{color}'>Копия ярлыка не обновляется вместе с пакетом "
 "приложения</span> — удалите её, чтобы вернуться к исходному ярлыку."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:298
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:302
 msgid ""
 "With the NVIDIA driver this works for games and other apps that use GLX or "
 "Vulkan. On X11, browsers,\n"
@@ -3147,15 +3144,15 @@ msgstr ""
 "переходят. Приложение, запущенное сочетанием клавиш, обходит копию: её "
 "используют только меню приложений и ярлыки запуска."
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:318
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:322
 msgid "Always use discrete GPU"
 msgstr "Всегда использовать дискретный GPU"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:324
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:328
 msgid "<b>Current overrides</b>"
 msgstr "<b>Текущие переопределения</b>"
 
-#: usr/share/archlinux-tweak-tool/hybrid_gui.py:327
+#: usr/share/archlinux-tweak-tool/hybrid_gui.py:331
 msgid "Remove all overrides"
 msgstr "Удалить все переопределения"
 
@@ -3830,21 +3827,21 @@ msgstr "Ядро CachyOS"
 msgid "CachyOS (native repo)"
 msgstr "CachyOS (собственный репозиторий)"
 
-#: usr/share/archlinux-tweak-tool/kernel.py:980
+#: usr/share/archlinux-tweak-tool/kernel.py:989
 #, python-brace-format
 msgid "Installing {pkg}..."
 msgstr "Установка {pkg}..."
 
-#: usr/share/archlinux-tweak-tool/kernel.py:1019
+#: usr/share/archlinux-tweak-tool/kernel.py:1028
 #, python-brace-format
 msgid "Removing {pkg}..."
 msgstr "Удаление {pkg}..."
 
-#: usr/share/archlinux-tweak-tool/kernel.py:1029
+#: usr/share/archlinux-tweak-tool/kernel.py:1038
 msgid "Updating GRUB..."
 msgstr "Обновление GRUB..."
 
-#: usr/share/archlinux-tweak-tool/kernel.py:1087
+#: usr/share/archlinux-tweak-tool/kernel.py:1096
 #: usr/share/archlinux-tweak-tool/maintenance.py:1005
 #: usr/share/archlinux-tweak-tool/maintenance.py:1016
 msgid "Regenerating initramfs..."
