@@ -7,9 +7,15 @@
 - **Hybrid graphics no longer offers about 1 GB of NVIDIA programs to a laptop that cannot use them.** "Install missing packages" included
   `nvidia-prime`, which brings the newest `nvidia-utils`. That is wrong for older NVIDIA cards on the open nouveau driver and for AMD + Intel laptops.
   The page now shows and installs `nvidia-prime` only when the NVIDIA driver is already there; `switcheroo-control` is still offered to everyone.
+- **Locale: two keyboard layouts no longer break the Alt+Shift shortcuts.** The switch between them is now Alt+Caps Lock. With Alt+Shift, window managers
+  such as Ohmychadwm lost every shortcut that has Alt and Shift in it. Who already uses two layouts clicks Apply once.
+- **Locale: applying a layout keeps your other keyboard options,** such as a compose key. They were wiped.
 
 ### Technical Details
 
+- `locale_settings.x11_options()`: `grp:alt_caps_toggle` for two layouts, no `grp:` option for one, the rest of `X11 Options` stays. With Kiro's
+  `00-a-killX.conf` (kiro-system-files from today) `terminate:ctrl_alt_bksp` is saved too, because the saved options replace the ones in that file.
+  Two unit tests; tested on picard with a new login.
 - `hybrid.wanted_packages(gpus)`: `nvidia-prime` needs an NVIDIA card and `nvidia-smi`. So it is also left out while the driver is still missing:
   `kiro-hwd` has to pick the branch first, and a card on the 580 branch would otherwise get the newest `nvidia-utils`.
 - The button's tooltip names the packages it really installs: one changed text in all 13 catalogs (2122/2122).
@@ -18,7 +24,7 @@
 
 ### Files Modified
 
-- `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`
+- `usr/share/archlinux-tweak-tool/hybrid.py`, `hybrid_gui.py`, `locale_settings.py`, `locale_gui.py`
 - `tests/test_parsers.py`
 - `po/*`, `usr/share/locale/*/LC_MESSAGES/archlinux-tweak-tool.mo`
 

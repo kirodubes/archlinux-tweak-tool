@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 07:35+0100\n"
+"POT-Creation-Date: 2027-01-01 08:28+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1245,7 +1245,7 @@ msgstr "<b>{pkg}</b> <small>({blurb})</small>: {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:138
-#: usr/share/archlinux-tweak-tool/locale_settings.py:348
+#: usr/share/archlinux-tweak-tool/locale_settings.py:352
 #: usr/share/archlinux-tweak-tool/pkg_history_gui.py:47
 msgid "installed"
 msgstr "installato"
@@ -1253,7 +1253,7 @@ msgstr "installato"
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:138
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:612
-#: usr/share/archlinux-tweak-tool/locale_settings.py:348
+#: usr/share/archlinux-tweak-tool/locale_settings.py:352
 msgid "not installed"
 msgstr "non installato"
 
@@ -4256,8 +4256,8 @@ msgid "Second layout:"
 msgstr "Secondo layout:"
 
 #: usr/share/archlinux-tweak-tool/locale_gui.py:269
-msgid "Switch between the two layouts with Alt+Shift"
-msgstr "Passa da un layout all’altro con Alt+Maiusc"
+msgid "Switch between the two layouts with Alt+Caps Lock"
+msgstr "Passa da un layout all’altro con Alt+Caps Lock"
 
 #: usr/share/archlinux-tweak-tool/locale_gui.py:310
 msgid "<b>Timezone</b>"
@@ -4291,24 +4291,24 @@ msgstr "Usa LANG (predefinito)"
 msgid "(none)"
 msgstr "(nessuno)"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:115
+#: usr/share/archlinux-tweak-tool/locale_settings.py:119
 msgid "No locale variables to set"
 msgstr "Nessuna variabile di localizzazione da impostare"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:126
-#: usr/share/archlinux-tweak-tool/locale_settings.py:481
-#: usr/share/archlinux-tweak-tool/locale_settings.py:571
-#: usr/share/archlinux-tweak-tool/locale_settings.py:732
+#: usr/share/archlinux-tweak-tool/locale_settings.py:130
+#: usr/share/archlinux-tweak-tool/locale_settings.py:485
+#: usr/share/archlinux-tweak-tool/locale_settings.py:587
+#: usr/share/archlinux-tweak-tool/locale_settings.py:748
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr "Non riuscito: {error}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:151
-#: usr/share/archlinux-tweak-tool/locale_settings.py:197
+#: usr/share/archlinux-tweak-tool/locale_settings.py:155
+#: usr/share/archlinux-tweak-tool/locale_settings.py:201
 msgid "(not set)"
 msgstr "(non impostato)"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:342
+#: usr/share/archlinux-tweak-tool/locale_settings.py:346
 #, python-brace-format
 msgid ""
 "Some apps ship their translations and spell-check dictionaries as separate "
@@ -4317,124 +4317,124 @@ msgstr ""
 "Alcune app forniscono le traduzioni e i dizionari per il controllo "
 "ortografico in pacchetti separati. Questi sono quelli per {language}."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:354
+#: usr/share/archlinux-tweak-tool/locale_settings.py:358
 #, python-brace-format
 msgid "No app on this system needs a separate language pack for {language}."
 msgstr ""
 "Nessuna app di questo sistema ha bisogno di un pacchetto di lingua separato "
 "per {language}."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:357
+#: usr/share/archlinux-tweak-tool/locale_settings.py:361
 #, python-brace-format
 msgid "All language packs for {language} are installed."
 msgstr "Tutti i pacchetti di lingua per {language} sono installati."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:370
+#: usr/share/archlinux-tweak-tool/locale_settings.py:374
 msgid "Restart the apps to use their language packs."
 msgstr "Riavvia le app per usare i loro pacchetti di lingua."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:375
+#: usr/share/archlinux-tweak-tool/locale_settings.py:379
 msgid "Installing in the terminal…"
 msgstr "Installazione nel terminale…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:386
+#: usr/share/archlinux-tweak-tool/locale_settings.py:390
 #, python-brace-format
 msgid "Language packs installed: {packages}. Restart the apps to use them."
 msgstr "Pacchetti di lingua installati: {packages}. Riavvia le app per usarli."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:415
-#: usr/share/archlinux-tweak-tool/locale_settings.py:439
-#: usr/share/archlinux-tweak-tool/locale_settings.py:459
-#: usr/share/archlinux-tweak-tool/locale_settings.py:490
-#: usr/share/archlinux-tweak-tool/locale_settings.py:555
-#: usr/share/archlinux-tweak-tool/locale_settings.py:722
+#: usr/share/archlinux-tweak-tool/locale_settings.py:419
+#: usr/share/archlinux-tweak-tool/locale_settings.py:443
+#: usr/share/archlinux-tweak-tool/locale_settings.py:463
+#: usr/share/archlinux-tweak-tool/locale_settings.py:494
+#: usr/share/archlinux-tweak-tool/locale_settings.py:568
+#: usr/share/archlinux-tweak-tool/locale_settings.py:738
 msgid "Applying…"
 msgstr "Applicazione in corso…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:421
+#: usr/share/archlinux-tweak-tool/locale_settings.py:425
 #, python-brace-format
 msgid "System locale set to {locale} — log out to apply"
 msgstr ""
 "Impostazioni internazionali di sistema impostate su {locale}: esci dalla "
 "sessione per applicarle"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:446
+#: usr/share/archlinux-tweak-tool/locale_settings.py:450
 #, python-brace-format
 msgid "{category} reset to follow LANG"
 msgstr "Valore di {category} ripristinato per seguire LANG"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:450
+#: usr/share/archlinux-tweak-tool/locale_settings.py:454
 #, python-brace-format
 msgid "{category} set to {locale}"
 msgstr "Valore di {category} impostato su {locale}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:465
+#: usr/share/archlinux-tweak-tool/locale_settings.py:469
 msgid "Per-category locale overrides reset to LANG"
 msgstr ""
 "Sostituzioni delle impostazioni internazionali per categoria reimpostate su "
 "LANG"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:477
-#: usr/share/archlinux-tweak-tool/locale_settings.py:478
+#: usr/share/archlinux-tweak-tool/locale_settings.py:481
+#: usr/share/archlinux-tweak-tool/locale_settings.py:482
 #, python-brace-format
 msgid "Console keymap set to {keymap}"
 msgstr "Mappa della console impostata su {keymap}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:497
+#: usr/share/archlinux-tweak-tool/locale_settings.py:501
 msgid "Syncing…"
 msgstr "Sincronizzazione…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:505
+#: usr/share/archlinux-tweak-tool/locale_settings.py:509
 msgid "No X11 layout set — cannot sync"
 msgstr "Nessun layout X11 impostato: impossibile sincronizzare"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:510
+#: usr/share/archlinux-tweak-tool/locale_settings.py:514
 msgid "Keymap list not loaded yet — cannot sync"
 msgstr ""
 "Elenco delle mappe tastiera non ancora caricato: impossibile sincronizzare"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:519
+#: usr/share/archlinux-tweak-tool/locale_settings.py:523
 #, python-brace-format
 msgid "No TTY keymap matching '{layout}'"
 msgstr "Nessuna mappa TTY corrispondente a '{layout}'"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:563
-#: usr/share/archlinux-tweak-tool/locale_settings.py:568
+#: usr/share/archlinux-tweak-tool/locale_settings.py:579
+#: usr/share/archlinux-tweak-tool/locale_settings.py:584
 #, python-brace-format
 msgid "X11 layout set to {layout}"
 msgstr "Layout X11 impostato su {layout}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:566
+#: usr/share/archlinux-tweak-tool/locale_settings.py:582
 msgid "Plasma: log out and back in to use it"
 msgstr "Plasma: esci e rientra nella sessione per usarlo"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:658
+#: usr/share/archlinux-tweak-tool/locale_settings.py:674
 msgid "No locale selected"
 msgstr "Nessuna impostazione internazionale selezionata"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:662
+#: usr/share/archlinux-tweak-tool/locale_settings.py:678
 #, python-brace-format
 msgid "Generating {locale} in terminal…"
 msgstr "Generazione di {locale} nel terminale…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:694
+#: usr/share/archlinux-tweak-tool/locale_settings.py:710
 #, python-brace-format
 msgid "Generating locale {locale}..."
 msgstr "Generazione delle impostazioni internazionali {locale}..."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:699
+#: usr/share/archlinux-tweak-tool/locale_settings.py:715
 msgid "Failed to update /etc/locale.gen"
 msgstr "Aggiornamento di /etc/locale.gen non riuscito"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:709
+#: usr/share/archlinux-tweak-tool/locale_settings.py:725
 #, python-brace-format
 msgid "Locale {locale} generated and set — log out to apply"
 msgstr ""
 "Impostazioni internazionali {locale} generate e impostate: esci dalla "
 "sessione per applicarle"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:728
-#: usr/share/archlinux-tweak-tool/locale_settings.py:729
+#: usr/share/archlinux-tweak-tool/locale_settings.py:744
+#: usr/share/archlinux-tweak-tool/locale_settings.py:745
 #, python-brace-format
 msgid "Timezone set to {timezone}"
 msgstr "Fuso orario impostato su {timezone}"

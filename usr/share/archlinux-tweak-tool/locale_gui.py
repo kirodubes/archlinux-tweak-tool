@@ -266,7 +266,7 @@ def gui(self, Gtk, vboxstack_locale, fn):
     self.x11_second_dropdown = Gtk.DropDown.new_from_strings([locale.X11_NO_SECOND])
     self.x11_second_dropdown.set_size_request(250, -1)
     lbl_x11_switch = Gtk.Label(xalign=0)
-    lbl_x11_switch.set_text(_("Switch between the two layouts with Alt+Shift"))
+    lbl_x11_switch.set_text(_("Switch between the two layouts with Alt+Caps Lock"))
     hbox_x11_second_ctrl.append(lbl_x11_second)
     hbox_x11_second_ctrl.append(self.x11_second_dropdown)
     hbox_x11_second_ctrl.append(lbl_x11_switch)

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: archlinux-tweak-tool\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 07:35+0100\n"
+"POT-Creation-Date: 2027-01-01 08:28+0100\n"
 "PO-Revision-Date: 2026-11-01 08:26+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -1252,7 +1252,7 @@ msgstr "<b>{pkg}</b> <small>: {blurb}</small>: {state}"
 
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:138
-#: usr/share/archlinux-tweak-tool/locale_settings.py:348
+#: usr/share/archlinux-tweak-tool/locale_settings.py:352
 #: usr/share/archlinux-tweak-tool/pkg_history_gui.py:47
 msgid "installed"
 msgstr "telepítve"
@@ -1260,7 +1260,7 @@ msgstr "telepítve"
 #: usr/share/archlinux-tweak-tool/btrfs_gui.py:67
 #: usr/share/archlinux-tweak-tool/hybrid_gui.py:138
 #: usr/share/archlinux-tweak-tool/kernel_gui.py:612
-#: usr/share/archlinux-tweak-tool/locale_settings.py:348
+#: usr/share/archlinux-tweak-tool/locale_settings.py:352
 msgid "not installed"
 msgstr "nincs telepítve"
 
@@ -4281,8 +4281,8 @@ msgid "Second layout:"
 msgstr "Második kiosztás:"
 
 #: usr/share/archlinux-tweak-tool/locale_gui.py:269
-msgid "Switch between the two layouts with Alt+Shift"
-msgstr "Váltás a két kiosztás között: Alt+Shift"
+msgid "Switch between the two layouts with Alt+Caps Lock"
+msgstr "Váltás a két kiosztás között: Alt+Caps Lock"
 
 #: usr/share/archlinux-tweak-tool/locale_gui.py:310
 msgid "<b>Timezone</b>"
@@ -4316,24 +4316,24 @@ msgstr "LANG használata (alapértelmezett)"
 msgid "(none)"
 msgstr "(nincs)"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:115
+#: usr/share/archlinux-tweak-tool/locale_settings.py:119
 msgid "No locale variables to set"
 msgstr "Nincs beállítandó területi változó"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:126
-#: usr/share/archlinux-tweak-tool/locale_settings.py:481
-#: usr/share/archlinux-tweak-tool/locale_settings.py:571
-#: usr/share/archlinux-tweak-tool/locale_settings.py:732
+#: usr/share/archlinux-tweak-tool/locale_settings.py:130
+#: usr/share/archlinux-tweak-tool/locale_settings.py:485
+#: usr/share/archlinux-tweak-tool/locale_settings.py:587
+#: usr/share/archlinux-tweak-tool/locale_settings.py:748
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr "Sikertelen: {error}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:151
-#: usr/share/archlinux-tweak-tool/locale_settings.py:197
+#: usr/share/archlinux-tweak-tool/locale_settings.py:155
+#: usr/share/archlinux-tweak-tool/locale_settings.py:201
 msgid "(not set)"
 msgstr "(nincs beállítva)"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:342
+#: usr/share/archlinux-tweak-tool/locale_settings.py:346
 #, python-brace-format
 msgid ""
 "Some apps ship their translations and spell-check dictionaries as separate "
@@ -4342,125 +4342,125 @@ msgstr ""
 "Egyes alkalmazások külön csomagban adják a fordításaikat és a helyesírás-"
 "ellenőrző szótáraikat. Ezek tartoznak ehhez a nyelvhez: {language}."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:354
+#: usr/share/archlinux-tweak-tool/locale_settings.py:358
 #, python-brace-format
 msgid "No app on this system needs a separate language pack for {language}."
 msgstr ""
 "Ezen a rendszeren egyik alkalmazásnak sem kell külön nyelvi csomag ehhez a "
 "nyelvhez: {language}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:357
+#: usr/share/archlinux-tweak-tool/locale_settings.py:361
 #, python-brace-format
 msgid "All language packs for {language} are installed."
 msgstr "A(z) {language} nyelvhez tartozó összes nyelvi csomag telepítve van"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:370
+#: usr/share/archlinux-tweak-tool/locale_settings.py:374
 msgid "Restart the apps to use their language packs."
 msgstr "Indítsd újra az alkalmazásokat a nyelvi csomagjaik használatához."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:375
+#: usr/share/archlinux-tweak-tool/locale_settings.py:379
 msgid "Installing in the terminal…"
 msgstr "Telepítés a terminálban…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:386
+#: usr/share/archlinux-tweak-tool/locale_settings.py:390
 #, python-brace-format
 msgid "Language packs installed: {packages}. Restart the apps to use them."
 msgstr ""
 "Telepített nyelvi csomagok: {packages}. Indítsd újra az alkalmazásokat a "
 "használatukhoz."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:415
-#: usr/share/archlinux-tweak-tool/locale_settings.py:439
-#: usr/share/archlinux-tweak-tool/locale_settings.py:459
-#: usr/share/archlinux-tweak-tool/locale_settings.py:490
-#: usr/share/archlinux-tweak-tool/locale_settings.py:555
-#: usr/share/archlinux-tweak-tool/locale_settings.py:722
+#: usr/share/archlinux-tweak-tool/locale_settings.py:419
+#: usr/share/archlinux-tweak-tool/locale_settings.py:443
+#: usr/share/archlinux-tweak-tool/locale_settings.py:463
+#: usr/share/archlinux-tweak-tool/locale_settings.py:494
+#: usr/share/archlinux-tweak-tool/locale_settings.py:568
+#: usr/share/archlinux-tweak-tool/locale_settings.py:738
 msgid "Applying…"
 msgstr "Beállítás folyamatban…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:421
+#: usr/share/archlinux-tweak-tool/locale_settings.py:425
 #, python-brace-format
 msgid "System locale set to {locale} — log out to apply"
 msgstr ""
 "A rendszer területi beállítása: {locale}. Az alkalmazáshoz jelentkezz ki"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:446
+#: usr/share/archlinux-tweak-tool/locale_settings.py:450
 #, python-brace-format
 msgid "{category} reset to follow LANG"
 msgstr "{category} visszaállítva a LANG követésére"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:450
+#: usr/share/archlinux-tweak-tool/locale_settings.py:454
 #, python-brace-format
 msgid "{category} set to {locale}"
 msgstr "{category} beállítva: {locale}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:465
+#: usr/share/archlinux-tweak-tool/locale_settings.py:469
 msgid "Per-category locale overrides reset to LANG"
 msgstr ""
 "A kategóriánkénti területi beállítások felülbírálása visszaállítva a LANG "
 "követésére"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:477
-#: usr/share/archlinux-tweak-tool/locale_settings.py:478
+#: usr/share/archlinux-tweak-tool/locale_settings.py:481
+#: usr/share/archlinux-tweak-tool/locale_settings.py:482
 #, python-brace-format
 msgid "Console keymap set to {keymap}"
 msgstr "A konzol billentyűkiosztása beállítva: {keymap}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:497
+#: usr/share/archlinux-tweak-tool/locale_settings.py:501
 msgid "Syncing…"
 msgstr "Szinkronizálás…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:505
+#: usr/share/archlinux-tweak-tool/locale_settings.py:509
 msgid "No X11 layout set — cannot sync"
 msgstr "Nincs X11 kiosztás beállítva, a szinkronizálás nem lehetséges"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:510
+#: usr/share/archlinux-tweak-tool/locale_settings.py:514
 msgid "Keymap list not loaded yet — cannot sync"
 msgstr ""
 "A billentyűkiosztás-lista még nincs betöltve, a szinkronizálás nem lehetséges"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:519
+#: usr/share/archlinux-tweak-tool/locale_settings.py:523
 #, python-brace-format
 msgid "No TTY keymap matching '{layout}'"
 msgstr "Nincs a(z) '{layout}' kiosztásnak megfelelő TTY-billentyűkiosztás"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:563
-#: usr/share/archlinux-tweak-tool/locale_settings.py:568
+#: usr/share/archlinux-tweak-tool/locale_settings.py:579
+#: usr/share/archlinux-tweak-tool/locale_settings.py:584
 #, python-brace-format
 msgid "X11 layout set to {layout}"
 msgstr "Az X11 kiosztás beállítva: {layout}"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:566
+#: usr/share/archlinux-tweak-tool/locale_settings.py:582
 msgid "Plasma: log out and back in to use it"
 msgstr "Plasma: a használatához jelentkezz ki, majd be újra"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:658
+#: usr/share/archlinux-tweak-tool/locale_settings.py:674
 msgid "No locale selected"
 msgstr "Nincs kiválasztott területi beállítás"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:662
+#: usr/share/archlinux-tweak-tool/locale_settings.py:678
 #, python-brace-format
 msgid "Generating {locale} in terminal…"
 msgstr "{locale} előállítása terminálban…"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:694
+#: usr/share/archlinux-tweak-tool/locale_settings.py:710
 #, python-brace-format
 msgid "Generating locale {locale}..."
 msgstr "A(z) {locale} területi beállítás előállítása..."
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:699
+#: usr/share/archlinux-tweak-tool/locale_settings.py:715
 msgid "Failed to update /etc/locale.gen"
 msgstr "Az /etc/locale.gen frissítése sikertelen"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:709
+#: usr/share/archlinux-tweak-tool/locale_settings.py:725
 #, python-brace-format
 msgid "Locale {locale} generated and set — log out to apply"
 msgstr ""
 "A(z) {locale} területi beállítás előállítva és beállítva. Az alkalmazáshoz "
 "jelentkezz ki"
 
-#: usr/share/archlinux-tweak-tool/locale_settings.py:728
-#: usr/share/archlinux-tweak-tool/locale_settings.py:729
+#: usr/share/archlinux-tweak-tool/locale_settings.py:744
+#: usr/share/archlinux-tweak-tool/locale_settings.py:745
 #, python-brace-format
 msgid "Timezone set to {timezone}"
 msgstr "Az időzóna beállítva: {timezone}"

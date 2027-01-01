@@ -18,7 +18,11 @@ from att_i18n import _
 LC_SENTINEL = _("Use LANG (default)")
 LC_CATEGORIES = ["LC_NUMERIC", "LC_MONETARY", "LC_TIME"]
 X11_NO_SECOND = _("(none)")
-X11_SWITCH_OPTION = "grp:alt_shift_toggle"
+# Not Alt+Shift: that switch takes Shift or Alt away from every shortcut that has both, in every window manager.
+X11_SWITCH_OPTION = "grp:alt_caps_toggle"
+# Kiro's Ctrl+Alt+Backspace; options saved by localectl replace the ones in this file, so they have to include it
+KILL_X_CONF = "/etc/X11/xorg.conf.d/00-a-killX.conf"
+KILL_X_OPTION = "terminate:ctrl_alt_bksp"
 
 
 def set_result(label, message, state="ok"):
@@ -535,8 +539,18 @@ def _follow_locale1_on_plasma():
     return True
 
 
+def x11_options(saved, two_layouts):
+    """Return the saved xkb options with the layout switch added for two layouts and removed for one."""
+    options = [opt for opt in saved.split(",") if opt and not opt.startswith("grp:")]
+    if two_layouts:
+        options.append(X11_SWITCH_OPTION)
+    if options and KILL_X_OPTION not in options and os.path.isfile(KILL_X_CONF):
+        options.insert(0, KILL_X_OPTION)
+    return ",".join(options)
+
+
 def on_apply_x11(self, _widget):
-    """Set the X11/Wayland keyboard layout, optionally with a second layout toggled by Alt+Shift."""
+    """Set the X11/Wayland keyboard layout, optionally with a second layout toggled by Alt+Caps Lock."""
     fn.log_subsection("Locale - Apply X11 Keyboard Layout")
     layout_obj = self.x11_layout_dropdown.get_selected_item()
     if layout_obj is None:
@@ -547,17 +561,19 @@ def on_apply_x11(self, _widget):
     second_obj = self.x11_second_dropdown.get_selected_item()
     second = second_obj.get_string() if second_obj else X11_NO_SECOND
     if second in (X11_NO_SECOND, layout):
-        layouts, variants, options = layout, variant, ""
+        layouts, variants = layout, variant
     else:
-        layouts, variants, options = f"{layout},{second}", f"{variant}," if variant else "", X11_SWITCH_OPTION
+        layouts, variants = f"{layout},{second}", f"{variant}," if variant else ""
     shown = f"{layouts} {variants.strip(',')}".strip()
-    fn.log_info(f"Setting X11 layout: {layouts} variant: {variants or '(none)'} options: {options or '(none)'}")
     set_result(self.lbl_x11_result, _("Applying…"), "pending")
 
     def _apply():
         try:
             # localectl takes LAYOUT MODEL VARIANT OPTIONS in that order, so the model must come before the variant
-            model = _parse_localectl().get("X11 Model", "") or "pc105"
+            saved = _parse_localectl()
+            model = saved.get("X11 Model", "") or "pc105"
+            options = x11_options(saved.get("X11 Options", ""), "," in layouts)
+            fn.log_info(f"Setting X11 layout: {layouts} variant: {variants or '(none)'} options: {options or '(none)'}")
             subprocess.run(["localectl", "set-x11-keymap", layouts, model, variants, options], check=True)
             fn.log_success(f"X11 layout set to {shown}")
             summary = _("X11 layout set to {layout}").format(layout=shown)

@@ -24,6 +24,7 @@ import aur_check  # noqa: E402
 import hybrid  # noqa: E402
 import journal_view  # noqa: E402
 import kernel  # noqa: E402
+import locale_settings  # noqa: E402
 import pkg_history  # noqa: E402
 import pkg_repair  # noqa: E402
 
@@ -327,6 +328,24 @@ class TestDefaultBootEntry(unittest.TestCase):
 
     def test_no_default(self):
         self.assertIsNone(kernel.parse_default_boot_entry(self.LIST.replace(" (default)", "")))
+
+
+class TestKeyboardOptions(unittest.TestCase):
+    """The layout switch is added for two layouts; other saved options and Kiro's Ctrl+Alt+Backspace stay."""
+
+    def _options(self, saved, two_layouts, kiro):
+        with mock.patch.object(locale_settings.os.path, "isfile", return_value=kiro):
+            return locale_settings.x11_options(saved, two_layouts)
+
+    def test_kiro(self):
+        self.assertEqual(self._options("", True, kiro=True), "terminate:ctrl_alt_bksp,grp:alt_caps_toggle")
+        self.assertEqual(self._options("terminate:ctrl_alt_bksp,grp:alt_shift_toggle", False, kiro=True),
+                         "terminate:ctrl_alt_bksp")
+        self.assertEqual(self._options("", False, kiro=True), "")
+
+    def test_other_distro(self):
+        self.assertEqual(self._options("compose:ralt", True, kiro=False), "compose:ralt,grp:alt_caps_toggle")
+        self.assertEqual(self._options("", True, kiro=False), "grp:alt_caps_toggle")
 
 
 class TestHybridPackages(unittest.TestCase):
