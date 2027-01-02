@@ -40,10 +40,35 @@ msgstr ""
 msgid "A GTK4 tool for Arch-based systems, by Erik Dubois."
 msgstr "Egy GTK4-es eszköz Arch-alapú rendszerekhez, Erik Dubois tollából."
 
-#. id b7c3ca0e
+#. id e0049a66
 #: index.html
-msgid "Copied!"
-msgstr "Másolva!"
+msgid "On"
+msgstr "Be"
+
+#. id e3de5ab0
+#: index.html
+msgid "Off"
+msgstr "Ki"
+
+#. id 8e3df45a
+#: index.html
+msgid "Copied"
+msgstr "Másolva"
+
+#. id 4a1e70ec
+#: index.html
+msgid "Select and copy it by hand"
+msgstr "Jelöld ki, majd másold ki kézzel"
+
+#. id fd1b8a68
+#: index.html
+msgid "Switch to the dark look"
+msgstr "Válts sötét témára"
+
+#. id 169f1869
+#: index.html
+msgid "Switch to the light look"
+msgstr "Válts világos témára"
 
 #. id 0a4470d6
 #: index.html
@@ -60,10 +85,10 @@ msgstr "ArchLinux Tweak Tool kezdőlap"
 msgid "ArchLinux Tweak Tool"
 msgstr "ArchLinux Tweak Tool"
 
-#. id a9a96ec0
+#. id 37646650
 #: index.html
-msgid "Primary"
-msgstr "Elsődleges"
+msgid "Main menu"
+msgstr "Főmenü"
 
 #. id fc338f87
 #: index.html
@@ -90,151 +115,110 @@ msgstr "Megnézem"
 msgid "Support"
 msgstr "Adományozás"
 
-#. id 08e8d270
+#. id d173c819
 #: index.html
-msgid "Support Erik Dubois"
-msgstr "Erik Dubois támogatása"
+msgid "Kiro"
+msgstr "Kiro"
 
-#. id f22fdf3f
+#. id b7029c5a
 #: index.html
-msgid "Sponsor on GitHub"
-msgstr "Szponzorálás a GitHubon"
+msgid "Install ATT"
+msgstr "ATT telepítése"
 
-#. id eeb0398b
+#. id 9e5ba0f0
 #: index.html
-msgid "Support on Ko-fi"
-msgstr "Támogatás Ko-fi-n"
+msgid "Light theme"
+msgstr "Világos téma"
 
-#. id fd0b743b
+#. id a17b3a7e
 #: index.html
-msgid "Sponsor"
-msgstr "Szponzorálás"
+msgid "Light or dark"
+msgstr "Világos vagy sötét"
 
-#. id 564bb00f
+#. id 057139d5
 #: index.html
-msgid "Join on Patreon"
-msgstr "Csatlakozás Patreonon"
+msgid "Choose accent color"
+msgstr "Akcentusszín kiválasztása"
 
-#. id 24e27f13
+#. id e49578ed
 #: index.html
-msgid "Donate with PayPal"
-msgstr "Adományozás: PayPal"
-
-#. id 67fef93d
-#: index.html
-msgid "Patreon"
-msgstr "Patreon"
-
-#. id 559ef554
-#: index.html
-msgid "PayPal"
-msgstr "PayPal"
-
-#. id a797e309
-#: index.html
-msgid "Theme"
-msgstr "Téma"
-
-#. id 7304d292
-#: index.html
-msgid "Page theme"
-msgstr "Oldal témája"
-
-#. id d10c4096
-#: index.html
-msgid "Nordic"
-msgstr "Nordic"
-
-#. id 26d7b218
-#: index.html
-msgid "Slate"
-msgstr "Slate"
-
-#. id 60975637
-#: index.html
-msgid "Carbon"
-msgstr "Carbon"
-
-#. id 20632bc3
-#: index.html
-msgid "Ember"
-msgstr "Ember"
-
-#. id 32bb0b3e
-#: index.html
-msgid "Sepia (light)"
-msgstr "Sepia (világos)"
-
-#. id c9455d38
-#: index.html
-msgid "Paper (light)"
-msgstr "Paper (világos)"
-
-#. id 8ba7c3fb
-#: index.html
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Akcentusszín"
-
-#. id b3d97fd6
-#: index.html
-msgid "Sky"
-msgstr "Égkék"
-
-#. id 0717c0b8
-#: index.html
-msgid "Sky accent"
-msgstr "Égkék akcentusszín"
-
-#. id c57604db
-#: index.html
-msgid "Gold"
-msgstr "Arany"
 
 #. id 7b8e578e
 #: index.html
 msgid "Gold accent"
 msgstr "Arany akcentusszín"
 
-#. id da32ecab
+#. id 5457a59c
 #: index.html
-msgid "Emerald"
-msgstr "Smaragdzöld"
-
-#. id adcbb5d6
-#: index.html
-msgid "Emerald accent"
-msgstr "Smaragdzöld akcentusszín"
-
-#. id ddcd2f2e
-#: index.html
-msgid "Violet"
-msgstr "Ibolya"
-
-#. id 54a17bde
-#: index.html
-msgid "Violet accent"
-msgstr "Ibolya akcentusszín"
-
-#. id 51ad0eae
-#: index.html
-msgid "Rose"
-msgstr "Rózsaszín"
+msgid "Orange accent"
+msgstr "Narancssárga akcentusszín"
 
 #. id 98ca471d
 #: index.html
 msgid "Rose accent"
 msgstr "Rózsaszín akcentusszín"
 
-#. id 662f267f
+#. id 6e282fb3
 #: index.html
-msgid ""
-"<span class=\"dot\" aria-hidden=\"true\"><span class=\"ping\"></span><span "
-"class=\"core\"></span></span> GTK4 &middot; 31 pages &middot; Arch-based "
-"systems"
-msgstr ""
-"<span class=\"dot\" aria-hidden=\"true\"><span class=\"ping\"></span><span "
-"class=\"core\"></span></span> GTK4 &middot; 31 oldal &middot; Arch-alapú "
-"rendszerek"
+msgid "Pink accent"
+msgstr "Pink akcentusszín"
+
+#. id 54a17bde
+#: index.html
+msgid "Violet accent"
+msgstr "Ibolya akcentusszín"
+
+#. id 6c4200df
+#: index.html
+msgid "Mauve accent"
+msgstr "Mályva akcentusszín"
+
+#. id 0717c0b8
+#: index.html
+msgid "Sky accent"
+msgstr "Égkék akcentusszín"
+
+#. id 3943f53c
+#: index.html
+msgid "Cyan accent"
+msgstr "Cián akcentusszín"
+
+#. id adcbb5d6
+#: index.html
+msgid "Emerald accent"
+msgstr "Smaragdzöld akcentusszín"
+
+#. id 5949c80d
+#: index.html
+msgid "Lime accent"
+msgstr "Limezöld akcentusszín"
+
+#. id 61f7abfe
+#: index.html
+msgid "Silver accent"
+msgstr "Ezüst akcentusszín"
+
+#. id 8b3bcdd4
+#: index.html
+msgid "Arc-Dawn accent"
+msgstr "Arc-Dawn akcentusszín"
+
+#. id 461b06ad
+#: index.html
+msgid "Toggle navigation menu"
+msgstr "Navigációs menü megnyitása vagy bezárása"
+
+#. id 97bba28e
+#: index.html
+msgid "Main menu, small screens"
+msgstr "Főmenü kis képernyőkön"
+
+#. id cb006fe6
+#: index.html
+msgid "GTK4 &middot; 31 pages &middot; Arch-based systems"
+msgstr "GTK4 &middot; 31 oldal &middot; Arch-alapú rendszerek"
 
 #. id 8362c13e
 #: index.html
@@ -259,11 +243,6 @@ msgstr ""
 "mielőtt megteszi. Semmi rejtett dolog, semmi varázslat, a parancsokat pedig "
 "te tanulhatod meg."
 
-#. id b7029c5a
-#: index.html
-msgid "Install ATT"
-msgstr "ATT telepítése"
-
 #. id c60f2f81
 #: index.html
 msgid "Source on GitHub"
@@ -277,11 +256,6 @@ msgid ""
 msgstr ""
 "Ingyenes és nyílt &middot; a <code class=\"chip\">nemesis_repo</code> "
 "tárolóból települ &middot; működik Arch és Arch-alapú rendszereken"
-
-#. id 016d87ba
-#: index.html
-msgid "Why ATT"
-msgstr "Miért az ATT"
 
 #. id 7e535def
 #: index.html
@@ -801,11 +775,6 @@ msgstr ""
 "alkalmazásmenüből. Rendszergazdai jogosultságot csak akkor kér, ha egy "
 "művelethez tényleg szükség van rá."
 
-#. id 5d60c7dd
-#: index.html
-msgid "Compatibility"
-msgstr "Kompatibilitás"
-
 #. id 09edb1e9
 #: index.html
 msgid "Built for Arch, at home on Arch-based systems"
@@ -870,245 +839,245 @@ msgstr ""
 "képernyőképet a teljes méretű megnyitáshoz, majd a nyílbillentyűkkel "
 "lapozgathatsz."
 
-#. id e494be98
-#: index.html
-msgid "Open the AI Tools screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: MI-eszközök"
-
 #. id b45d17af
 #: index.html
 msgid "ATT AI Tools page"
 msgstr "ATT oldal: MI-eszközök"
 
-#. id d8fa07ab
+#. id e494be98
 #: index.html
-msgid "Open the Autostart screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Automatikus indítás"
+msgid "Open the AI Tools screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: MI-eszközök"
 
 #. id 067cea2f
 #: index.html
 msgid "ATT Autostart page"
 msgstr "ATT oldal: Automatikus indítás"
 
-#. id 474c973a
+#. id d8fa07ab
 #: index.html
-msgid "Open the Desktop screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Asztali környezet"
+msgid "Open the Autostart screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Automatikus indítás"
 
 #. id b3a18264
 #: index.html
 msgid "ATT Desktop page"
 msgstr "ATT oldal: Asztali környezet"
 
-#. id 332ecbd3
+#. id 474c973a
 #: index.html
-msgid "Open the Fastfetch screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Fastfetch"
+msgid "Open the Desktop screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Asztali környezet"
 
 #. id 717338ec
 #: index.html
 msgid "ATT Fastfetch page"
 msgstr "ATT oldal: Fastfetch"
 
-#. id 791d8966
+#. id 332ecbd3
 #: index.html
-msgid "Open the Icons screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Ikonok"
+msgid "Open the Fastfetch screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Fastfetch"
 
 #. id 149960d9
 #: index.html
 msgid "ATT Icons page"
 msgstr "ATT oldal: Ikonok"
 
-#. id 4543b5b5
+#. id 791d8966
 #: index.html
-msgid "Open the Kernels screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Kernelek"
+msgid "Open the Icons screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Ikonok"
 
 #. id 1de46bb9
 #: index.html
 msgid "ATT Kernels page"
 msgstr "ATT oldal: Kernelek"
 
-#. id 7e80befc
+#. id 4543b5b5
 #: index.html
-msgid "Open the Locale screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Nyelvi beállítások"
+msgid "Open the Kernels screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Kernelek"
 
 #. id d10dfd61
 #: index.html
 msgid "ATT Locale page"
 msgstr "ATT oldal: Nyelvi beállítások"
 
-#. id db008684
+#. id 7e80befc
 #: index.html
-msgid "Open the Logging screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Naplózás"
+msgid "Open the Locale screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Nyelvi beállítások"
 
 #. id aabcebb9
 #: index.html
 msgid "ATT Logging page"
 msgstr "ATT oldal: Naplózás"
 
-#. id 7c20b689
+#. id db008684
 #: index.html
-msgid "Open the Maintenance screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Karbantartás"
+msgid "Open the Logging screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Naplózás"
 
 #. id 6624d6df
 #: index.html
 msgid "ATT Maintenance page"
 msgstr "ATT oldal: Karbantartás"
 
-#. id 56aeac42
+#. id 7c20b689
 #: index.html
-msgid "Open the Network screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Hálózat"
+msgid "Open the Maintenance screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Karbantartás"
 
 #. id 1d846a5b
 #: index.html
 msgid "ATT Network page"
 msgstr "ATT oldal: Hálózat"
 
-#. id 8d616249
+#. id 56aeac42
 #: index.html
-msgid "Open the Packages screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Csomagok"
+msgid "Open the Network screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Hálózat"
 
 #. id 68718269
 #: index.html
 msgid "ATT Packages page"
 msgstr "ATT oldal: Csomagok"
 
-#. id 74d3e160
+#. id 8d616249
 #: index.html
-msgid "Open the Pacman screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Pacman"
+msgid "Open the Packages screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Csomagok"
 
 #. id 5f177ce7
 #: index.html
 msgid "ATT Pacman page"
 msgstr "ATT oldal: Pacman"
 
-#. id c978bada
+#. id 74d3e160
 #: index.html
-msgid "Open the Plymouth screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Plymouth"
+msgid "Open the Pacman screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Pacman"
 
 #. id d9c0b11a
 #: index.html
 msgid "ATT Plymouth page"
 msgstr "ATT oldal: Plymouth"
 
-#. id 09778c16
+#. id c978bada
 #: index.html
-msgid "Open the Privacy screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Adatvédelem"
+msgid "Open the Plymouth screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Plymouth"
 
 #. id 9344c32f
 #: index.html
 msgid "ATT Privacy page"
 msgstr "ATT oldal: Adatvédelem"
 
-#. id 228f9d49
+#. id 09778c16
 #: index.html
-msgid "Open the Performance screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Teljesítmény"
+msgid "Open the Privacy screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Adatvédelem"
 
 #. id 9d906571
 #: index.html
 msgid "ATT Performance page"
 msgstr "ATT oldal: Teljesítmény"
 
-#. id fd76fa25
+#. id 228f9d49
 #: index.html
-msgid "Open the Sddm screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Sddm"
+msgid "Open the Performance screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Teljesítmény"
 
 #. id c73833c7
 #: index.html
 msgid "ATT Sddm page"
 msgstr "ATT oldal: Sddm"
 
-#. id 5ab88a8f
+#. id fd76fa25
 #: index.html
-msgid "Open the Services screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Szolgáltatások"
+msgid "Open the Sddm screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Sddm"
 
 #. id a0577e51
 #: index.html
 msgid "ATT Services page"
 msgstr "ATT oldal: Szolgáltatások"
 
-#. id 531f3a9e
+#. id 5ab88a8f
 #: index.html
-msgid "Open the Shells screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Parancsértelmezők"
+msgid "Open the Services screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Szolgáltatások"
 
 #. id 1a74e7a8
 #: index.html
 msgid "ATT Shells page"
 msgstr "ATT oldal: Parancsértelmezők"
 
-#. id e37ca86f
+#. id 531f3a9e
 #: index.html
-msgid "Open the Software screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Szoftver"
+msgid "Open the Shells screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Parancsértelmezők"
 
 #. id 04bff430
 #: index.html
 msgid "ATT Software page"
 msgstr "ATT oldal: Szoftver"
 
-#. id 2b1b081f
+#. id e37ca86f
 #: index.html
-msgid "Open the System screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Rendszer"
+msgid "Open the Software screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Szoftver"
 
 #. id 5985d010
 #: index.html
 msgid "ATT System page"
 msgstr "ATT oldal: Rendszer"
 
-#. id 2b3819fa
+#. id 2b1b081f
 #: index.html
-msgid "Open the Themer screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Themer"
+msgid "Open the System screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Rendszer"
 
 #. id dee76db2
 #: index.html
 msgid "ATT Themer page"
 msgstr "ATT oldal: Themer"
 
-#. id 129f8ff4
+#. id 2b3819fa
 #: index.html
-msgid "Open the Arc themes screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Arc témák"
+msgid "Open the Themer screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Themer"
 
 #. id fa1add35
 #: index.html
 msgid "ATT Arc themes page"
 msgstr "ATT oldal: Arc témák"
 
-#. id 4c22862c
+#. id 129f8ff4
 #: index.html
-msgid "Open the User screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Felhasználó"
+msgid "Open the Arc themes screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Arc témák"
 
 #. id a14f824e
 #: index.html
 msgid "ATT User page"
 msgstr "ATT oldal: Felhasználó"
 
-#. id 07ec4dc4
+#. id 4c22862c
 #: index.html
-msgid "Open the Wallpaper screenshot full size"
-msgstr "Képernyőkép megnyitása teljes méretben: Háttérkép"
+msgid "Open the User screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Felhasználó"
 
 #. id 76693871
 #: index.html
 msgid "ATT Wallpaper page"
 msgstr "ATT oldal: Háttérkép"
+
+#. id 07ec4dc4
+#: index.html
+msgid "Open the Wallpaper screenshot full size"
+msgstr "Képernyőkép megnyitása teljes méretben: Háttérkép"
 
 #. id 059268fb
 #: index.html
@@ -1176,10 +1145,20 @@ msgid ""
 msgstr ""
 "Borravalónál nincs platformjutalék: egyszeri kávé, amikor kedved tartja."
 
+#. id 559ef554
+#: index.html
+msgid "PayPal"
+msgstr "PayPal"
+
 #. id f9002832
 #: index.html
 msgid "A direct one-off donation, payment processing only."
 msgstr "Közvetlen egyszeri adomány, csak a fizetésfeldolgozás díjával."
+
+#. id 67fef93d
+#: index.html
+msgid "Patreon"
+msgstr "Patreon"
 
 #. id fe02d5ce
 #: index.html
@@ -1189,20 +1168,6 @@ msgid ""
 msgstr ""
 "Havi tagság: a teljes tanfolyamsorozat, szavazati jog arról, mi legyen a "
 "következő téma, és a tagi közösség."
-
-#. id 6ff7d720
-#: index.html
-msgid "YouTube membership"
-msgstr "YouTube-tagság"
-
-#. id 02cb5f39
-#: index.html
-msgid ""
-"The identical membership, if YouTube is where you already are. Same tiers, "
-"same perks."
-msgstr ""
-"Ugyanez a tagság, ha a YouTube-on érzed otthon magad. Ugyanazok a szintek, "
-"ugyanazok az előnyök."
 
 #. id bfa39502
 #: index.html
@@ -1227,47 +1192,77 @@ msgstr ""
 "Készítették: <b>Brad Heffernan</b>, <b>Erik Dubois</b> és <b>Cameron "
 "Percival</b>, mindazokkal együtt, akik valaha hibát jelentettek."
 
-#. id f8178ce2
+#. id 7e439c35
 #: index.html
-msgid "Screenshot viewer"
-msgstr "Képernyőkép-megjelenítő"
+msgid "On this page"
+msgstr "Ezen az oldalon"
 
-#. id 0cd6661b
+#. id 1464494f
 #: index.html
-msgid "Previous screenshot"
-msgstr "Előző képernyőkép"
+msgid "More from us"
+msgstr "Még több tőlünk"
 
-#. id ea23b3e8
+#. id 326c3cb0
 #: index.html
-msgid "Next screenshot"
-msgstr "Következő képernyőkép"
+msgid "KiroTux"
+msgstr "KiroTux"
 
-#. id b9fbfc7e
+#. id 1499a954
 #: index.html
-msgid "Close viewer"
-msgstr "Megjelenítő bezárása"
+msgid "Ohmychadwm"
+msgstr "Ohmychadwm"
 
-#. id d9c883a9
+#. id 5442e2b6
 #: index.html
-msgid "Back to top"
-msgstr "Vissza az oldal tetejére"
-
-#. id cae0435c
-#: index.html
-msgid "Top"
-msgstr "Fel"
-
-#. id 5210c901
-#: index.html
-msgid "&copy; 2026 ArchLinux Tweak Tool &middot; Built by Erik Dubois"
-msgstr "&copy; 2026 ArchLinux Tweak Tool &middot; Készítette: Erik Dubois"
+msgid "GitHub"
+msgstr "GitHub"
 
 #. id 558865a1
 #: index.html
 msgid "YouTube"
 msgstr "YouTube"
 
-#. id 0474a6c6
+#. id 1746bdbd
 #: index.html
-msgid "Discussions"
-msgstr "Beszélgetések"
+msgid "&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool"
+msgstr "&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool"
+
+#. id d9c883a9
+#: index.html
+msgid "Back to top"
+msgstr "Vissza az oldal tetejére"
+
+#. id 017cd563
+#: index.html
+msgid "Accessibility options"
+msgstr "Kisegítő lehetőségek beállításai"
+
+#. id 118f9b2b
+#: index.html
+msgid "Larger text"
+msgstr "Nagyobb szöveg"
+
+#. id 5add073d
+#: index.html
+msgid "High contrast"
+msgstr "Nagy kontraszt"
+
+#. id 6c5de6ef
+#: index.html
+msgid "Image preview"
+msgstr "Kép előnézete"
+
+#. id 46edf0f8
+#: index.html
+msgid "Previous image"
+msgstr "Előző kép"
+
+#. id eb89a789
+#: index.html
+msgid "Next image"
+msgstr "Következő kép"
+
+#. id bbfa773e
+#: index.html
+msgid "Close"
+msgstr "Bezárás"

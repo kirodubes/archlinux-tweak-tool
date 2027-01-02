@@ -1,5 +1,26 @@
 # Arch Linux Tweak Tool — Changelog
 
+## 2027.01.02
+
+### What Changed
+
+- **The ATT website has the look of the Kiro website,** in all 14 languages: the same menu and footer, a dark and a light look, twelve accent colours,
+  larger text and high contrast. A picture of ATT as it is today is at the top. The text, the sections and their links stay the same.
+- The card for the YouTube membership is gone; Patreon is the membership.
+
+### Technical Details
+
+- `docs/index.html` stays the one English source and every sentence kept its exact spelling, so the translations carried over. The 36 new labels came from
+  the translations of the Kiro website.
+- Tailwind is built by the new `website-css.sh` into `docs/dist/tailwind.css` and committed, because GitHub Pages has no build step.
+- `website-i18n.py`: the language menu in the new look, and the words that `site.js` shows (`data-t-...`) are translated too.
+- Tested in Chromium at 360, 1024 and 1280 pixels in five languages: nothing wider than the screen; copy buttons, picture viewer, language menu, light look.
+
+### Files Modified
+
+- `docs/` (`index.html`, all languages, `css/style.css`, `dist/tailwind.css`, `assets/js/site.js`, two pictures, `README.md`); `docs/css/att.css` removed
+- `website-css.sh`, `website-css/`, `website-i18n.py`, `website-i18n/*`
+
 ## 2027.01.01
 
 ### What Changed

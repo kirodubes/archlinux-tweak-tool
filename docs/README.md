@@ -3,8 +3,8 @@
 The one-page ArchLinux Tweak Tool site, served by GitHub Pages from this folder
 (`main` branch, `/docs` path) at **https://kirodubes.github.io/archlinux-tweak-tool/**.
 
-Static HTML and CSS, no framework. Open `index.html` and it works. The only build step is
-the translations (see below); GitHub Pages serves the committed files as they are.
+Static HTML and CSS, no framework. Open `index.html` and it works. The build steps are
+the stylesheet and the translations (see below); GitHub Pages serves the committed files as they are.
 
 ## Layout
 
@@ -12,19 +12,19 @@ the translations (see below); GitHub Pages serves the committed files as they ar
 index.html          the whole page (English, the single source)
 <lang>/index.html   generated translations: nl de es ru fr pt-br it hu tr pl ro ja zh
                     (never edit by hand)
-css/style.css       verbatim copy of Kiro-HQ/web-shared/style.css — do not edit here
-css/att.css         ATT-specific components (themes, lightbox, back-to-top, cards)
+css/style.css       colours, dark and light: copy of ~/KIRO-SPECIAL/nemesis-website-v2/css/style.css
+dist/tailwind.css   made by ../website-css.sh from ../website-css/ (never edit by hand)
+assets/js/site.js   all the buttons: copy of ~/KIRO-SPECIAL/kiro-website/assets/js/site.js
 assets/branding/    favicons + logo (shared Kiro branding)
 assets/screenshots/ att1..att24.webp, converted from this repo's images/
 ```
 
 ## Rules
 
-- **Never hand-edit `css/style.css`.** It is a copy of the canonical stylesheet in
-  `Kiro-HQ/web-shared/style.css`; edit there and re-propagate. Anything ATT-only goes in
-  `css/att.css`, which loads after it.
-- The footer between the `KIRO:FOOTER` markers is managed by
-  `Kiro-HQ/propagate-web-shared.sh` — do not edit it by hand.
+- **The look is the one of kiroproject.be.** `css/style.css` and `assets/js/site.js` are copies: change them
+  there and copy them again. Classes of this page only need `../website-css.sh` after a change.
+- Tags inside a sentence (`<b>`, `<code class="chip">`) are part of its translation key. Their look is in
+  `../website-css/tailwind.input.css`: a class added in the sentence makes 13 translations fuzzy.
 - No emoji in page copy. Inline SVG or nothing.
 - Every image needs real alt text, `loading="lazy"`, and explicit `width`/`height`.
 
@@ -50,16 +50,11 @@ the app call each page the same thing. Language rules and register: `Kiro-HQ/TRA
 The page needs both empty marker pairs, `<!-- i18n:alternates -->` in `<head>` and
 `<!-- i18n:switch -->` in the header; the script fills them.
 
-## Themes
+## Dark, light and colours
 
-Six: `nordic` (default), `slate`, `carbon`, `ember`, plus two light grounds, `sepia` and
-`paper`. The picker writes `data-theme` and `data-mode` on `<html>` before first paint and
-persists the choice in `localStorage`. Light themes share their component overrides via
-`[data-mode="light"]`, so a new light theme needs only a token block.
-
-The accent colour is switchable independently (five palettes). On light grounds the accent
-is darkened through `--accent-ink` — 55% raw accent, the highest share that keeps every
-accent above WCAG AA on both light themes.
+Dark is what everybody sees first; the sun/moon button switches. Twelve accent colours. The choices are kept in
+`localStorage` (`kiro-theme`, `kiro-accent`). Use only `slate-*`, `accent-*` and `text-white`: they turn round in
+the light look, so no element needs its own light version.
 
 ## Refreshing the screenshots
 

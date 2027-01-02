@@ -1,0 +1,13 @@
+/* Built into docs/dist/tailwind.css by website-css.sh. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tags inside a sentence are part of its translation key, so they carry no Tailwind classes: their look is here. */
+@layer base {
+  main :is(p, li) b { @apply font-semibold; color: rgb(var(--slate-50)); }
+  main :is(p, li, h3) > code { @apply rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.9em] text-accent-300; }
+  main li a:not([class]) { @apply font-semibold text-accent-300 underline underline-offset-4; }
+  main h1 .accent { @apply text-accent-300; }
+  html.light main :is(p, li, h3) > code, html.light main li a:not([class]), html.light main h1 .accent { color: var(--accent-ink); }
+}

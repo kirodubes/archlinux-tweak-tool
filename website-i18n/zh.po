@@ -39,10 +39,35 @@ msgstr ""
 msgid "A GTK4 tool for Arch-based systems, by Erik Dubois."
 msgstr "由 Erik Dubois 开发的面向 Arch 系统的 GTK4 工具。"
 
-#. id b7c3ca0e
+#. id e0049a66
 #: index.html
-msgid "Copied!"
-msgstr "已复制！"
+msgid "On"
+msgstr "开启"
+
+#. id e3de5ab0
+#: index.html
+msgid "Off"
+msgstr "关闭"
+
+#. id 8e3df45a
+#: index.html
+msgid "Copied"
+msgstr "已复制"
+
+#. id 4a1e70ec
+#: index.html
+msgid "Select and copy it by hand"
+msgstr "手动选中并复制"
+
+#. id fd1b8a68
+#: index.html
+msgid "Switch to the dark look"
+msgstr "切换为深色主题"
+
+#. id 169f1869
+#: index.html
+msgid "Switch to the light look"
+msgstr "切换为浅色主题"
 
 #. id 0a4470d6
 #: index.html
@@ -59,10 +84,10 @@ msgstr "ArchLinux Tweak Tool 首页"
 msgid "ArchLinux Tweak Tool"
 msgstr "ArchLinux Tweak Tool"
 
-#. id a9a96ec0
+#. id 37646650
 #: index.html
-msgid "Primary"
-msgstr "主导航"
+msgid "Main menu"
+msgstr "主菜单"
 
 #. id fc338f87
 #: index.html
@@ -89,150 +114,110 @@ msgstr "观看"
 msgid "Support"
 msgstr "捐赠"
 
-#. id 08e8d270
+#. id d173c819
 #: index.html
-msgid "Support Erik Dubois"
-msgstr "支持 Erik Dubois"
+msgid "Kiro"
+msgstr "Kiro"
 
-#. id f22fdf3f
+#. id b7029c5a
 #: index.html
-msgid "Sponsor on GitHub"
-msgstr "在 GitHub 上赞助"
+msgid "Install ATT"
+msgstr "安装 ATT"
 
-#. id eeb0398b
+#. id 9e5ba0f0
 #: index.html
-msgid "Support on Ko-fi"
-msgstr "通过 Ko-fi 捐赠"
+msgid "Light theme"
+msgstr "浅色主题"
 
-#. id fd0b743b
+#. id a17b3a7e
 #: index.html
-msgid "Sponsor"
-msgstr "赞助"
+msgid "Light or dark"
+msgstr "浅色或深色"
 
-#. id 564bb00f
+#. id 057139d5
 #: index.html
-msgid "Join on Patreon"
-msgstr "加入 Patreon 会员"
+msgid "Choose accent color"
+msgstr "选择强调色"
 
-#. id 24e27f13
+#. id e49578ed
 #: index.html
-msgid "Donate with PayPal"
-msgstr "通过 PayPal 捐赠"
-
-#. id 67fef93d
-#: index.html
-msgid "Patreon"
-msgstr "Patreon"
-
-#. id 559ef554
-#: index.html
-msgid "PayPal"
-msgstr "PayPal"
-
-#. id a797e309
-#: index.html
-msgid "Theme"
-msgstr "主题"
-
-#. id 7304d292
-#: index.html
-msgid "Page theme"
-msgstr "页面主题"
-
-#. id d10c4096
-#: index.html
-msgid "Nordic"
-msgstr "Nordic"
-
-#. id 26d7b218
-#: index.html
-msgid "Slate"
-msgstr "Slate"
-
-#. id 60975637
-#: index.html
-msgid "Carbon"
-msgstr "Carbon"
-
-#. id 20632bc3
-#: index.html
-msgid "Ember"
-msgstr "Ember"
-
-#. id 32bb0b3e
-#: index.html
-msgid "Sepia (light)"
-msgstr "Sepia（浅色）"
-
-#. id c9455d38
-#: index.html
-msgid "Paper (light)"
-msgstr "Paper（浅色）"
-
-#. id 8ba7c3fb
-#: index.html
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "强调色"
-
-#. id b3d97fd6
-#: index.html
-msgid "Sky"
-msgstr "天空蓝"
-
-#. id 0717c0b8
-#: index.html
-msgid "Sky accent"
-msgstr "天空蓝"
-
-#. id c57604db
-#: index.html
-msgid "Gold"
-msgstr "金色"
 
 #. id 7b8e578e
 #: index.html
 msgid "Gold accent"
 msgstr "金色"
 
-#. id da32ecab
+#. id 5457a59c
 #: index.html
-msgid "Emerald"
-msgstr "翡翠绿"
-
-#. id adcbb5d6
-#: index.html
-msgid "Emerald accent"
-msgstr "翡翠绿"
-
-#. id ddcd2f2e
-#: index.html
-msgid "Violet"
-msgstr "紫罗兰色"
-
-#. id 54a17bde
-#: index.html
-msgid "Violet accent"
-msgstr "紫罗兰色"
-
-#. id 51ad0eae
-#: index.html
-msgid "Rose"
-msgstr "玫瑰色"
+msgid "Orange accent"
+msgstr "橙色"
 
 #. id 98ca471d
 #: index.html
 msgid "Rose accent"
 msgstr "玫瑰色"
 
-#. id 662f267f
+#. id 6e282fb3
 #: index.html
-msgid ""
-"<span class=\"dot\" aria-hidden=\"true\"><span class=\"ping\"></span><span "
-"class=\"core\"></span></span> GTK4 &middot; 31 pages &middot; Arch-based "
-"systems"
-msgstr ""
-"<span class=\"dot\" aria-hidden=\"true\"><span class=\"ping\"></span><span "
-"class=\"core\"></span></span> GTK4 &middot; 31 个页面 &middot; Arch 系系统"
+msgid "Pink accent"
+msgstr "粉色"
+
+#. id 54a17bde
+#: index.html
+msgid "Violet accent"
+msgstr "紫罗兰色"
+
+#. id 6c4200df
+#: index.html
+msgid "Mauve accent"
+msgstr "藕紫色"
+
+#. id 0717c0b8
+#: index.html
+msgid "Sky accent"
+msgstr "天空蓝"
+
+#. id 3943f53c
+#: index.html
+msgid "Cyan accent"
+msgstr "青色"
+
+#. id adcbb5d6
+#: index.html
+msgid "Emerald accent"
+msgstr "翡翠绿"
+
+#. id 5949c80d
+#: index.html
+msgid "Lime accent"
+msgstr "青柠色"
+
+#. id 61f7abfe
+#: index.html
+msgid "Silver accent"
+msgstr "银色"
+
+#. id 8b3bcdd4
+#: index.html
+msgid "Arc-Dawn accent"
+msgstr "Arc-Dawn"
+
+#. id 461b06ad
+#: index.html
+msgid "Toggle navigation menu"
+msgstr "打开或关闭导航菜单"
+
+#. id 97bba28e
+#: index.html
+msgid "Main menu, small screens"
+msgstr "小屏幕上的主菜单"
+
+#. id cb006fe6
+#: index.html
+msgid "GTK4 &middot; 31 pages &middot; Arch-based systems"
+msgstr "GTK4 &middot; 31 个页面 &middot; Arch 系系统"
 
 #. id 8362c13e
 #: index.html
@@ -253,11 +238,6 @@ msgstr ""
 "整理好的服务。ATT 把这一切放进一个窗口，并且在动手之前，会准确告诉你它要做什"
 "么。没有隐藏，没有魔法，命令始终留给你去学习。"
 
-#. id b7029c5a
-#: index.html
-msgid "Install ATT"
-msgstr "安装 ATT"
-
 #. id c60f2f81
 #: index.html
 msgid "Source on GitHub"
@@ -271,11 +251,6 @@ msgid ""
 msgstr ""
 "免费开源 &middot; 从 <code class=\"chip\">nemesis_repo</code> 安装 &middot; "
 "适用于 Arch 及 Arch 系系统"
-
-#. id 016d87ba
-#: index.html
-msgid "Why ATT"
-msgstr "为什么选择 ATT"
 
 #. id 7e535def
 #: index.html
@@ -768,11 +743,6 @@ msgstr ""
 "然后从应用程序菜单启动 <b>ArchLinux Tweak Tool</b>。只有在某个操作确实需要"
 "时，它才会请求管理员权限。"
 
-#. id 5d60c7dd
-#: index.html
-msgid "Compatibility"
-msgstr "兼容性"
-
 #. id 09edb1e9
 #: index.html
 msgid "Built for Arch, at home on Arch-based systems"
@@ -834,245 +804,245 @@ msgstr ""
 "这二十四张都是正在运行的应用程序中的真实页面。选择任意截图即可查看原图，然后"
 "用方向键浏览。"
 
-#. id e494be98
-#: index.html
-msgid "Open the AI Tools screenshot full size"
-msgstr "打开“AI 工具”截图原图"
-
 #. id b45d17af
 #: index.html
 msgid "ATT AI Tools page"
 msgstr "ATT 的“AI 工具”页面"
 
-#. id d8fa07ab
+#. id e494be98
 #: index.html
-msgid "Open the Autostart screenshot full size"
-msgstr "打开“自启动”截图原图"
+msgid "Open the AI Tools screenshot full size"
+msgstr "打开“AI 工具”截图原图"
 
 #. id 067cea2f
 #: index.html
 msgid "ATT Autostart page"
 msgstr "ATT 的“自启动”页面"
 
-#. id 474c973a
+#. id d8fa07ab
 #: index.html
-msgid "Open the Desktop screenshot full size"
-msgstr "打开“桌面”截图原图"
+msgid "Open the Autostart screenshot full size"
+msgstr "打开“自启动”截图原图"
 
 #. id b3a18264
 #: index.html
 msgid "ATT Desktop page"
 msgstr "ATT 的“桌面”页面"
 
-#. id 332ecbd3
+#. id 474c973a
 #: index.html
-msgid "Open the Fastfetch screenshot full size"
-msgstr "打开“Fastfetch”截图原图"
+msgid "Open the Desktop screenshot full size"
+msgstr "打开“桌面”截图原图"
 
 #. id 717338ec
 #: index.html
 msgid "ATT Fastfetch page"
 msgstr "ATT 的“Fastfetch”页面"
 
-#. id 791d8966
+#. id 332ecbd3
 #: index.html
-msgid "Open the Icons screenshot full size"
-msgstr "打开“图标”截图原图"
+msgid "Open the Fastfetch screenshot full size"
+msgstr "打开“Fastfetch”截图原图"
 
 #. id 149960d9
 #: index.html
 msgid "ATT Icons page"
 msgstr "ATT 的“图标”页面"
 
-#. id 4543b5b5
+#. id 791d8966
 #: index.html
-msgid "Open the Kernels screenshot full size"
-msgstr "打开“内核”截图原图"
+msgid "Open the Icons screenshot full size"
+msgstr "打开“图标”截图原图"
 
 #. id 1de46bb9
 #: index.html
 msgid "ATT Kernels page"
 msgstr "ATT 的“内核”页面"
 
-#. id 7e80befc
+#. id 4543b5b5
 #: index.html
-msgid "Open the Locale screenshot full size"
-msgstr "打开“区域设置”截图原图"
+msgid "Open the Kernels screenshot full size"
+msgstr "打开“内核”截图原图"
 
 #. id d10dfd61
 #: index.html
 msgid "ATT Locale page"
 msgstr "ATT 的“区域设置”页面"
 
-#. id db008684
+#. id 7e80befc
 #: index.html
-msgid "Open the Logging screenshot full size"
-msgstr "打开“日志记录”截图原图"
+msgid "Open the Locale screenshot full size"
+msgstr "打开“区域设置”截图原图"
 
 #. id aabcebb9
 #: index.html
 msgid "ATT Logging page"
 msgstr "ATT 的“日志记录”页面"
 
-#. id 7c20b689
+#. id db008684
 #: index.html
-msgid "Open the Maintenance screenshot full size"
-msgstr "打开“维护”截图原图"
+msgid "Open the Logging screenshot full size"
+msgstr "打开“日志记录”截图原图"
 
 #. id 6624d6df
 #: index.html
 msgid "ATT Maintenance page"
 msgstr "ATT 的“维护”页面"
 
-#. id 56aeac42
+#. id 7c20b689
 #: index.html
-msgid "Open the Network screenshot full size"
-msgstr "打开“网络”截图原图"
+msgid "Open the Maintenance screenshot full size"
+msgstr "打开“维护”截图原图"
 
 #. id 1d846a5b
 #: index.html
 msgid "ATT Network page"
 msgstr "ATT 的“网络”页面"
 
-#. id 8d616249
+#. id 56aeac42
 #: index.html
-msgid "Open the Packages screenshot full size"
-msgstr "打开“软件包”截图原图"
+msgid "Open the Network screenshot full size"
+msgstr "打开“网络”截图原图"
 
 #. id 68718269
 #: index.html
 msgid "ATT Packages page"
 msgstr "ATT 的“软件包”页面"
 
-#. id 74d3e160
+#. id 8d616249
 #: index.html
-msgid "Open the Pacman screenshot full size"
-msgstr "打开“Pacman”截图原图"
+msgid "Open the Packages screenshot full size"
+msgstr "打开“软件包”截图原图"
 
 #. id 5f177ce7
 #: index.html
 msgid "ATT Pacman page"
 msgstr "ATT 的“Pacman”页面"
 
-#. id c978bada
+#. id 74d3e160
 #: index.html
-msgid "Open the Plymouth screenshot full size"
-msgstr "打开“Plymouth”截图原图"
+msgid "Open the Pacman screenshot full size"
+msgstr "打开“Pacman”截图原图"
 
 #. id d9c0b11a
 #: index.html
 msgid "ATT Plymouth page"
 msgstr "ATT 的“Plymouth”页面"
 
-#. id 09778c16
+#. id c978bada
 #: index.html
-msgid "Open the Privacy screenshot full size"
-msgstr "打开“隐私”截图原图"
+msgid "Open the Plymouth screenshot full size"
+msgstr "打开“Plymouth”截图原图"
 
 #. id 9344c32f
 #: index.html
 msgid "ATT Privacy page"
 msgstr "ATT 的“隐私”页面"
 
-#. id 228f9d49
+#. id 09778c16
 #: index.html
-msgid "Open the Performance screenshot full size"
-msgstr "打开“性能”截图原图"
+msgid "Open the Privacy screenshot full size"
+msgstr "打开“隐私”截图原图"
 
 #. id 9d906571
 #: index.html
 msgid "ATT Performance page"
 msgstr "ATT 的“性能”页面"
 
-#. id fd76fa25
+#. id 228f9d49
 #: index.html
-msgid "Open the Sddm screenshot full size"
-msgstr "打开“SDDM”截图原图"
+msgid "Open the Performance screenshot full size"
+msgstr "打开“性能”截图原图"
 
 #. id c73833c7
 #: index.html
 msgid "ATT Sddm page"
 msgstr "ATT 的“SDDM”页面"
 
-#. id 5ab88a8f
+#. id fd76fa25
 #: index.html
-msgid "Open the Services screenshot full size"
-msgstr "打开“服务”截图原图"
+msgid "Open the Sddm screenshot full size"
+msgstr "打开“SDDM”截图原图"
 
 #. id a0577e51
 #: index.html
 msgid "ATT Services page"
 msgstr "ATT 的“服务”页面"
 
-#. id 531f3a9e
+#. id 5ab88a8f
 #: index.html
-msgid "Open the Shells screenshot full size"
-msgstr "打开“Shell”截图原图"
+msgid "Open the Services screenshot full size"
+msgstr "打开“服务”截图原图"
 
 #. id 1a74e7a8
 #: index.html
 msgid "ATT Shells page"
 msgstr "ATT 的“Shell”页面"
 
-#. id e37ca86f
+#. id 531f3a9e
 #: index.html
-msgid "Open the Software screenshot full size"
-msgstr "打开“软件”截图原图"
+msgid "Open the Shells screenshot full size"
+msgstr "打开“Shell”截图原图"
 
 #. id 04bff430
 #: index.html
 msgid "ATT Software page"
 msgstr "ATT 的“软件”页面"
 
-#. id 2b1b081f
+#. id e37ca86f
 #: index.html
-msgid "Open the System screenshot full size"
-msgstr "打开“系统”截图原图"
+msgid "Open the Software screenshot full size"
+msgstr "打开“软件”截图原图"
 
 #. id 5985d010
 #: index.html
 msgid "ATT System page"
 msgstr "ATT 的“系统”页面"
 
-#. id 2b3819fa
+#. id 2b1b081f
 #: index.html
-msgid "Open the Themer screenshot full size"
-msgstr "打开“Themer”截图原图"
+msgid "Open the System screenshot full size"
+msgstr "打开“系统”截图原图"
 
 #. id dee76db2
 #: index.html
 msgid "ATT Themer page"
 msgstr "ATT 的“Themer”页面"
 
-#. id 129f8ff4
+#. id 2b3819fa
 #: index.html
-msgid "Open the Arc themes screenshot full size"
-msgstr "打开“Arc 主题”截图原图"
+msgid "Open the Themer screenshot full size"
+msgstr "打开“Themer”截图原图"
 
 #. id fa1add35
 #: index.html
 msgid "ATT Arc themes page"
 msgstr "ATT 的“Arc 主题”页面"
 
-#. id 4c22862c
+#. id 129f8ff4
 #: index.html
-msgid "Open the User screenshot full size"
-msgstr "打开“用户”截图原图"
+msgid "Open the Arc themes screenshot full size"
+msgstr "打开“Arc 主题”截图原图"
 
 #. id a14f824e
 #: index.html
 msgid "ATT User page"
 msgstr "ATT 的“用户”页面"
 
-#. id 07ec4dc4
+#. id 4c22862c
 #: index.html
-msgid "Open the Wallpaper screenshot full size"
-msgstr "打开“壁纸”截图原图"
+msgid "Open the User screenshot full size"
+msgstr "打开“用户”截图原图"
 
 #. id 76693871
 #: index.html
 msgid "ATT Wallpaper page"
 msgstr "ATT 的“壁纸”页面"
+
+#. id 07ec4dc4
+#: index.html
+msgid "Open the Wallpaper screenshot full size"
+msgstr "打开“壁纸”截图原图"
 
 #. id 059268fb
 #: index.html
@@ -1136,10 +1106,20 @@ msgid ""
 "No platform cut on tips &mdash; a one-off coffee, whenever you feel like it."
 msgstr "小额打赏不收平台抽成：想请喝杯咖啡的时候，随时一次就好。"
 
+#. id 559ef554
+#: index.html
+msgid "PayPal"
+msgstr "PayPal"
+
 #. id f9002832
 #: index.html
 msgid "A direct one-off donation, payment processing only."
 msgstr "一次性直接捐赠，只收取支付处理费用。"
+
+#. id 67fef93d
+#: index.html
+msgid "Patreon"
+msgstr "Patreon"
 
 #. id fe02d5ce
 #: index.html
@@ -1147,19 +1127,6 @@ msgid ""
 "Monthly membership: the full course series, a vote on what gets covered "
 "next, and the members community."
 msgstr "按月会员：完整的课程系列、对下一步讲什么的投票权，以及会员社区。"
-
-#. id 6ff7d720
-#: index.html
-msgid "YouTube membership"
-msgstr "YouTube 会员"
-
-#. id 02cb5f39
-#: index.html
-msgid ""
-"The identical membership, if YouTube is where you already are. Same tiers, "
-"same perks."
-msgstr ""
-"同样的会员，如果你本来就常用 YouTube，也可以在那里加入。等级相同，福利相同。"
 
 #. id bfa39502
 #: index.html
@@ -1183,47 +1150,77 @@ msgstr ""
 "由 <b>Brad Heffernan</b>、<b>Erik Dubois</b> 和 <b>Cameron Percival</b> 开"
 "发，并感谢每一位提交过错误报告的人。"
 
-#. id f8178ce2
+#. id 7e439c35
 #: index.html
-msgid "Screenshot viewer"
-msgstr "截图查看器"
+msgid "On this page"
+msgstr "本页内容"
 
-#. id 0cd6661b
+#. id 1464494f
 #: index.html
-msgid "Previous screenshot"
-msgstr "上一张截图"
+msgid "More from us"
+msgstr "更多内容"
 
-#. id ea23b3e8
+#. id 326c3cb0
 #: index.html
-msgid "Next screenshot"
-msgstr "下一张截图"
+msgid "KiroTux"
+msgstr "KiroTux"
 
-#. id b9fbfc7e
+#. id 1499a954
 #: index.html
-msgid "Close viewer"
-msgstr "关闭查看器"
+msgid "Ohmychadwm"
+msgstr "Ohmychadwm"
 
-#. id d9c883a9
+#. id 5442e2b6
 #: index.html
-msgid "Back to top"
-msgstr "返回顶部"
-
-#. id cae0435c
-#: index.html
-msgid "Top"
-msgstr "返回顶部"
-
-#. id 5210c901
-#: index.html
-msgid "&copy; 2026 ArchLinux Tweak Tool &middot; Built by Erik Dubois"
-msgstr "&copy; 2026 ArchLinux Tweak Tool &middot; 作者：Erik Dubois"
+msgid "GitHub"
+msgstr "GitHub"
 
 #. id 558865a1
 #: index.html
 msgid "YouTube"
 msgstr "YouTube"
 
-#. id 0474a6c6
+#. id 1746bdbd
 #: index.html
-msgid "Discussions"
-msgstr "讨论"
+msgid "&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool"
+msgstr "&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool"
+
+#. id d9c883a9
+#: index.html
+msgid "Back to top"
+msgstr "返回顶部"
+
+#. id 017cd563
+#: index.html
+msgid "Accessibility options"
+msgstr "无障碍选项"
+
+#. id 118f9b2b
+#: index.html
+msgid "Larger text"
+msgstr "放大文字"
+
+#. id 5add073d
+#: index.html
+msgid "High contrast"
+msgstr "高对比度"
+
+#. id 6c5de6ef
+#: index.html
+msgid "Image preview"
+msgstr "图片预览"
+
+#. id 46edf0f8
+#: index.html
+msgid "Previous image"
+msgstr "上一张图片"
+
+#. id eb89a789
+#: index.html
+msgid "Next image"
+msgstr "下一张图片"
+
+#. id bbfa773e
+#: index.html
+msgid "Close"
+msgstr "关闭"

@@ -40,10 +40,35 @@ msgstr ""
 msgid "A GTK4 tool for Arch-based systems, by Erik Dubois."
 msgstr "Narzędzie GTK4 dla systemów opartych na Arch, autorstwa Erika Dubois."
 
-#. id b7c3ca0e
+#. id e0049a66
 #: index.html
-msgid "Copied!"
-msgstr "Skopiowano!"
+msgid "On"
+msgstr "Włączone"
+
+#. id e3de5ab0
+#: index.html
+msgid "Off"
+msgstr "Wyłączone"
+
+#. id 8e3df45a
+#: index.html
+msgid "Copied"
+msgstr "Skopiowano"
+
+#. id 4a1e70ec
+#: index.html
+msgid "Select and copy it by hand"
+msgstr "Zaznacz i skopiuj ręcznie"
+
+#. id fd1b8a68
+#: index.html
+msgid "Switch to the dark look"
+msgstr "Przełącz na ciemny motyw"
+
+#. id 169f1869
+#: index.html
+msgid "Switch to the light look"
+msgstr "Przełącz na jasny motyw"
 
 #. id 0a4470d6
 #: index.html
@@ -60,10 +85,10 @@ msgstr "Strona główna ArchLinux Tweak Tool"
 msgid "ArchLinux Tweak Tool"
 msgstr "ArchLinux Tweak Tool"
 
-#. id a9a96ec0
+#. id 37646650
 #: index.html
-msgid "Primary"
-msgstr "Główna"
+msgid "Main menu"
+msgstr "Menu główne"
 
 #. id fc338f87
 #: index.html
@@ -90,151 +115,110 @@ msgstr "Obejrzyj"
 msgid "Support"
 msgstr "Wesprzyj"
 
-#. id 08e8d270
+#. id d173c819
 #: index.html
-msgid "Support Erik Dubois"
-msgstr "Wesprzyj Erika Dubois"
+msgid "Kiro"
+msgstr "Kiro"
 
-#. id f22fdf3f
+#. id b7029c5a
 #: index.html
-msgid "Sponsor on GitHub"
-msgstr "Sponsoruj na GitHubie"
+msgid "Install ATT"
+msgstr "Zainstaluj ATT"
 
-#. id eeb0398b
+#. id 9e5ba0f0
 #: index.html
-msgid "Support on Ko-fi"
-msgstr "Wesprzyj przez Ko-fi"
+msgid "Light theme"
+msgstr "Jasny motyw"
 
-#. id fd0b743b
+#. id a17b3a7e
 #: index.html
-msgid "Sponsor"
-msgstr "Sponsoruj"
+msgid "Light or dark"
+msgstr "Jasny czy ciemny"
 
-#. id 564bb00f
+#. id 057139d5
 #: index.html
-msgid "Join on Patreon"
-msgstr "Dołącz na Patreon"
+msgid "Choose accent color"
+msgstr "Wybierz kolor akcentu"
 
-#. id 24e27f13
+#. id e49578ed
 #: index.html
-msgid "Donate with PayPal"
-msgstr "Wesprzyj przez PayPal"
-
-#. id 67fef93d
-#: index.html
-msgid "Patreon"
-msgstr "Patreon"
-
-#. id 559ef554
-#: index.html
-msgid "PayPal"
-msgstr "PayPal"
-
-#. id a797e309
-#: index.html
-msgid "Theme"
-msgstr "Motyw"
-
-#. id 7304d292
-#: index.html
-msgid "Page theme"
-msgstr "Motyw strony"
-
-#. id d10c4096
-#: index.html
-msgid "Nordic"
-msgstr "Nordic"
-
-#. id 26d7b218
-#: index.html
-msgid "Slate"
-msgstr "Slate"
-
-#. id 60975637
-#: index.html
-msgid "Carbon"
-msgstr "Carbon"
-
-#. id 20632bc3
-#: index.html
-msgid "Ember"
-msgstr "Ember"
-
-#. id 32bb0b3e
-#: index.html
-msgid "Sepia (light)"
-msgstr "Sepia (jasny)"
-
-#. id c9455d38
-#: index.html
-msgid "Paper (light)"
-msgstr "Paper (jasny)"
-
-#. id 8ba7c3fb
-#: index.html
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Kolor akcentu"
-
-#. id b3d97fd6
-#: index.html
-msgid "Sky"
-msgstr "Błękitny"
-
-#. id 0717c0b8
-#: index.html
-msgid "Sky accent"
-msgstr "Błękitny akcent"
-
-#. id c57604db
-#: index.html
-msgid "Gold"
-msgstr "Złoty"
 
 #. id 7b8e578e
 #: index.html
 msgid "Gold accent"
 msgstr "Złoty akcent"
 
-#. id da32ecab
+#. id 5457a59c
 #: index.html
-msgid "Emerald"
-msgstr "Szmaragdowy"
-
-#. id adcbb5d6
-#: index.html
-msgid "Emerald accent"
-msgstr "Szmaragdowy akcent"
-
-#. id ddcd2f2e
-#: index.html
-msgid "Violet"
-msgstr "Fioletowy"
-
-#. id 54a17bde
-#: index.html
-msgid "Violet accent"
-msgstr "Fioletowy akcent"
-
-#. id 51ad0eae
-#: index.html
-msgid "Rose"
-msgstr "Różowy"
+msgid "Orange accent"
+msgstr "Pomarańczowy akcent"
 
 #. id 98ca471d
 #: index.html
 msgid "Rose accent"
 msgstr "Różowy akcent"
 
-#. id 662f267f
+#. id 6e282fb3
 #: index.html
-msgid ""
-"<span class=\"dot\" aria-hidden=\"true\"><span class=\"ping\"></span><span "
-"class=\"core\"></span></span> GTK4 &middot; 31 pages &middot; Arch-based "
-"systems"
-msgstr ""
-"<span class=\"dot\" aria-hidden=\"true\"><span class=\"ping\"></span><span "
-"class=\"core\"></span></span> GTK4 &middot; 31 stron &middot; systemy oparte "
-"na Arch"
+msgid "Pink accent"
+msgstr "Akcent w kolorze fuksji"
+
+#. id 54a17bde
+#: index.html
+msgid "Violet accent"
+msgstr "Fioletowy akcent"
+
+#. id 6c4200df
+#: index.html
+msgid "Mauve accent"
+msgstr "Akcent w kolorze malwy"
+
+#. id 0717c0b8
+#: index.html
+msgid "Sky accent"
+msgstr "Błękitny akcent"
+
+#. id 3943f53c
+#: index.html
+msgid "Cyan accent"
+msgstr "Cyjanowy akcent"
+
+#. id adcbb5d6
+#: index.html
+msgid "Emerald accent"
+msgstr "Szmaragdowy akcent"
+
+#. id 5949c80d
+#: index.html
+msgid "Lime accent"
+msgstr "Limonkowy akcent"
+
+#. id 61f7abfe
+#: index.html
+msgid "Silver accent"
+msgstr "Srebrny akcent"
+
+#. id 8b3bcdd4
+#: index.html
+msgid "Arc-Dawn accent"
+msgstr "Akcent Arc-Dawn"
+
+#. id 461b06ad
+#: index.html
+msgid "Toggle navigation menu"
+msgstr "Otwórz lub zamknij menu nawigacji"
+
+#. id 97bba28e
+#: index.html
+msgid "Main menu, small screens"
+msgstr "Menu główne na małych ekranach"
+
+#. id cb006fe6
+#: index.html
+msgid "GTK4 &middot; 31 pages &middot; Arch-based systems"
+msgstr "GTK4 &middot; 31 stron &middot; systemy oparte na Arch"
 
 #. id 8362c13e
 #: index.html
@@ -257,11 +241,6 @@ msgstr ""
 "i zawsze mówi dokładnie, co zamierza zrobić, zanim to zrobi. Nic ukrytego, "
 "żadnej magii, a polecenia zostają Twoje do nauki."
 
-#. id b7029c5a
-#: index.html
-msgid "Install ATT"
-msgstr "Zainstaluj ATT"
-
 #. id c60f2f81
 #: index.html
 msgid "Source on GitHub"
@@ -275,11 +254,6 @@ msgid ""
 msgstr ""
 "Darmowe i otwarte &middot; instalacja z <code class=\"chip\">nemesis_repo</"
 "code> &middot; działa na Arch i systemach opartych na Arch"
-
-#. id 016d87ba
-#: index.html
-msgid "Why ATT"
-msgstr "Dlaczego ATT"
 
 #. id 7e535def
 #: index.html
@@ -795,11 +769,6 @@ msgstr ""
 "Następnie uruchom <b>ArchLinux Tweak Tool</b> z menu aplikacji. Prosi o "
 "uprawnienia administratora tylko wtedy, gdy akcja naprawdę ich wymaga."
 
-#. id 5d60c7dd
-#: index.html
-msgid "Compatibility"
-msgstr "Zgodność"
-
 #. id 09edb1e9
 #: index.html
 msgid "Built for Arch, at home on Arch-based systems"
@@ -864,245 +833,245 @@ msgstr ""
 "Wybierz dowolny zrzut ekranu, by otworzyć go w pełnym rozmiarze, a potem "
 "przeglądaj klawiszami strzałek."
 
-#. id e494be98
-#: index.html
-msgid "Open the AI Tools screenshot full size"
-msgstr "Otwórz zrzut ekranu „Narzędzia AI” w pełnym rozmiarze"
-
 #. id b45d17af
 #: index.html
 msgid "ATT AI Tools page"
 msgstr "Strona „Narzędzia AI” w ATT"
 
-#. id d8fa07ab
+#. id e494be98
 #: index.html
-msgid "Open the Autostart screenshot full size"
-msgstr "Otwórz zrzut ekranu „Autostart” w pełnym rozmiarze"
+msgid "Open the AI Tools screenshot full size"
+msgstr "Otwórz zrzut ekranu „Narzędzia AI” w pełnym rozmiarze"
 
 #. id 067cea2f
 #: index.html
 msgid "ATT Autostart page"
 msgstr "Strona „Autostart” w ATT"
 
-#. id 474c973a
+#. id d8fa07ab
 #: index.html
-msgid "Open the Desktop screenshot full size"
-msgstr "Otwórz zrzut ekranu „Środowisko” w pełnym rozmiarze"
+msgid "Open the Autostart screenshot full size"
+msgstr "Otwórz zrzut ekranu „Autostart” w pełnym rozmiarze"
 
 #. id b3a18264
 #: index.html
 msgid "ATT Desktop page"
 msgstr "Strona „Środowisko” w ATT"
 
-#. id 332ecbd3
+#. id 474c973a
 #: index.html
-msgid "Open the Fastfetch screenshot full size"
-msgstr "Otwórz zrzut ekranu „Fastfetch” w pełnym rozmiarze"
+msgid "Open the Desktop screenshot full size"
+msgstr "Otwórz zrzut ekranu „Środowisko” w pełnym rozmiarze"
 
 #. id 717338ec
 #: index.html
 msgid "ATT Fastfetch page"
 msgstr "Strona „Fastfetch” w ATT"
 
-#. id 791d8966
+#. id 332ecbd3
 #: index.html
-msgid "Open the Icons screenshot full size"
-msgstr "Otwórz zrzut ekranu „Ikony” w pełnym rozmiarze"
+msgid "Open the Fastfetch screenshot full size"
+msgstr "Otwórz zrzut ekranu „Fastfetch” w pełnym rozmiarze"
 
 #. id 149960d9
 #: index.html
 msgid "ATT Icons page"
 msgstr "Strona „Ikony” w ATT"
 
-#. id 4543b5b5
+#. id 791d8966
 #: index.html
-msgid "Open the Kernels screenshot full size"
-msgstr "Otwórz zrzut ekranu „Jądra” w pełnym rozmiarze"
+msgid "Open the Icons screenshot full size"
+msgstr "Otwórz zrzut ekranu „Ikony” w pełnym rozmiarze"
 
 #. id 1de46bb9
 #: index.html
 msgid "ATT Kernels page"
 msgstr "Strona „Jądra” w ATT"
 
-#. id 7e80befc
+#. id 4543b5b5
 #: index.html
-msgid "Open the Locale screenshot full size"
-msgstr "Otwórz zrzut ekranu „Ustawienia regionalne” w pełnym rozmiarze"
+msgid "Open the Kernels screenshot full size"
+msgstr "Otwórz zrzut ekranu „Jądra” w pełnym rozmiarze"
 
 #. id d10dfd61
 #: index.html
 msgid "ATT Locale page"
 msgstr "Strona „Ustawienia regionalne” w ATT"
 
-#. id db008684
+#. id 7e80befc
 #: index.html
-msgid "Open the Logging screenshot full size"
-msgstr "Otwórz zrzut ekranu „Logowanie” w pełnym rozmiarze"
+msgid "Open the Locale screenshot full size"
+msgstr "Otwórz zrzut ekranu „Ustawienia regionalne” w pełnym rozmiarze"
 
 #. id aabcebb9
 #: index.html
 msgid "ATT Logging page"
 msgstr "Strona „Logowanie” w ATT"
 
-#. id 7c20b689
+#. id db008684
 #: index.html
-msgid "Open the Maintenance screenshot full size"
-msgstr "Otwórz zrzut ekranu „Konserwacja” w pełnym rozmiarze"
+msgid "Open the Logging screenshot full size"
+msgstr "Otwórz zrzut ekranu „Logowanie” w pełnym rozmiarze"
 
 #. id 6624d6df
 #: index.html
 msgid "ATT Maintenance page"
 msgstr "Strona „Konserwacja” w ATT"
 
-#. id 56aeac42
+#. id 7c20b689
 #: index.html
-msgid "Open the Network screenshot full size"
-msgstr "Otwórz zrzut ekranu „Sieć” w pełnym rozmiarze"
+msgid "Open the Maintenance screenshot full size"
+msgstr "Otwórz zrzut ekranu „Konserwacja” w pełnym rozmiarze"
 
 #. id 1d846a5b
 #: index.html
 msgid "ATT Network page"
 msgstr "Strona „Sieć” w ATT"
 
-#. id 8d616249
+#. id 56aeac42
 #: index.html
-msgid "Open the Packages screenshot full size"
-msgstr "Otwórz zrzut ekranu „Pakiety” w pełnym rozmiarze"
+msgid "Open the Network screenshot full size"
+msgstr "Otwórz zrzut ekranu „Sieć” w pełnym rozmiarze"
 
 #. id 68718269
 #: index.html
 msgid "ATT Packages page"
 msgstr "Strona „Pakiety” w ATT"
 
-#. id 74d3e160
+#. id 8d616249
 #: index.html
-msgid "Open the Pacman screenshot full size"
-msgstr "Otwórz zrzut ekranu „Pacman” w pełnym rozmiarze"
+msgid "Open the Packages screenshot full size"
+msgstr "Otwórz zrzut ekranu „Pakiety” w pełnym rozmiarze"
 
 #. id 5f177ce7
 #: index.html
 msgid "ATT Pacman page"
 msgstr "Strona „Pacman” w ATT"
 
-#. id c978bada
+#. id 74d3e160
 #: index.html
-msgid "Open the Plymouth screenshot full size"
-msgstr "Otwórz zrzut ekranu „Plymouth” w pełnym rozmiarze"
+msgid "Open the Pacman screenshot full size"
+msgstr "Otwórz zrzut ekranu „Pacman” w pełnym rozmiarze"
 
 #. id d9c0b11a
 #: index.html
 msgid "ATT Plymouth page"
 msgstr "Strona „Plymouth” w ATT"
 
-#. id 09778c16
+#. id c978bada
 #: index.html
-msgid "Open the Privacy screenshot full size"
-msgstr "Otwórz zrzut ekranu „Prywatność” w pełnym rozmiarze"
+msgid "Open the Plymouth screenshot full size"
+msgstr "Otwórz zrzut ekranu „Plymouth” w pełnym rozmiarze"
 
 #. id 9344c32f
 #: index.html
 msgid "ATT Privacy page"
 msgstr "Strona „Prywatność” w ATT"
 
-#. id 228f9d49
+#. id 09778c16
 #: index.html
-msgid "Open the Performance screenshot full size"
-msgstr "Otwórz zrzut ekranu „Wydajność” w pełnym rozmiarze"
+msgid "Open the Privacy screenshot full size"
+msgstr "Otwórz zrzut ekranu „Prywatność” w pełnym rozmiarze"
 
 #. id 9d906571
 #: index.html
 msgid "ATT Performance page"
 msgstr "Strona „Wydajność” w ATT"
 
-#. id fd76fa25
+#. id 228f9d49
 #: index.html
-msgid "Open the Sddm screenshot full size"
-msgstr "Otwórz zrzut ekranu „Sddm” w pełnym rozmiarze"
+msgid "Open the Performance screenshot full size"
+msgstr "Otwórz zrzut ekranu „Wydajność” w pełnym rozmiarze"
 
 #. id c73833c7
 #: index.html
 msgid "ATT Sddm page"
 msgstr "Strona „Sddm” w ATT"
 
-#. id 5ab88a8f
+#. id fd76fa25
 #: index.html
-msgid "Open the Services screenshot full size"
-msgstr "Otwórz zrzut ekranu „Usługi” w pełnym rozmiarze"
+msgid "Open the Sddm screenshot full size"
+msgstr "Otwórz zrzut ekranu „Sddm” w pełnym rozmiarze"
 
 #. id a0577e51
 #: index.html
 msgid "ATT Services page"
 msgstr "Strona „Usługi” w ATT"
 
-#. id 531f3a9e
+#. id 5ab88a8f
 #: index.html
-msgid "Open the Shells screenshot full size"
-msgstr "Otwórz zrzut ekranu „Powłoki” w pełnym rozmiarze"
+msgid "Open the Services screenshot full size"
+msgstr "Otwórz zrzut ekranu „Usługi” w pełnym rozmiarze"
 
 #. id 1a74e7a8
 #: index.html
 msgid "ATT Shells page"
 msgstr "Strona „Powłoki” w ATT"
 
-#. id e37ca86f
+#. id 531f3a9e
 #: index.html
-msgid "Open the Software screenshot full size"
-msgstr "Otwórz zrzut ekranu „Oprogramowanie” w pełnym rozmiarze"
+msgid "Open the Shells screenshot full size"
+msgstr "Otwórz zrzut ekranu „Powłoki” w pełnym rozmiarze"
 
 #. id 04bff430
 #: index.html
 msgid "ATT Software page"
 msgstr "Strona „Oprogramowanie” w ATT"
 
-#. id 2b1b081f
+#. id e37ca86f
 #: index.html
-msgid "Open the System screenshot full size"
-msgstr "Otwórz zrzut ekranu „System” w pełnym rozmiarze"
+msgid "Open the Software screenshot full size"
+msgstr "Otwórz zrzut ekranu „Oprogramowanie” w pełnym rozmiarze"
 
 #. id 5985d010
 #: index.html
 msgid "ATT System page"
 msgstr "Strona „System” w ATT"
 
-#. id 2b3819fa
+#. id 2b1b081f
 #: index.html
-msgid "Open the Themer screenshot full size"
-msgstr "Otwórz zrzut ekranu „Themer” w pełnym rozmiarze"
+msgid "Open the System screenshot full size"
+msgstr "Otwórz zrzut ekranu „System” w pełnym rozmiarze"
 
 #. id dee76db2
 #: index.html
 msgid "ATT Themer page"
 msgstr "Strona „Themer” w ATT"
 
-#. id 129f8ff4
+#. id 2b3819fa
 #: index.html
-msgid "Open the Arc themes screenshot full size"
-msgstr "Otwórz zrzut ekranu „Motywy Arc” w pełnym rozmiarze"
+msgid "Open the Themer screenshot full size"
+msgstr "Otwórz zrzut ekranu „Themer” w pełnym rozmiarze"
 
 #. id fa1add35
 #: index.html
 msgid "ATT Arc themes page"
 msgstr "Strona „Motywy Arc” w ATT"
 
-#. id 4c22862c
+#. id 129f8ff4
 #: index.html
-msgid "Open the User screenshot full size"
-msgstr "Otwórz zrzut ekranu „Użytkownik” w pełnym rozmiarze"
+msgid "Open the Arc themes screenshot full size"
+msgstr "Otwórz zrzut ekranu „Motywy Arc” w pełnym rozmiarze"
 
 #. id a14f824e
 #: index.html
 msgid "ATT User page"
 msgstr "Strona „Użytkownik” w ATT"
 
-#. id 07ec4dc4
+#. id 4c22862c
 #: index.html
-msgid "Open the Wallpaper screenshot full size"
-msgstr "Otwórz zrzut ekranu „Tapeta” w pełnym rozmiarze"
+msgid "Open the User screenshot full size"
+msgstr "Otwórz zrzut ekranu „Użytkownik” w pełnym rozmiarze"
 
 #. id 76693871
 #: index.html
 msgid "ATT Wallpaper page"
 msgstr "Strona „Tapeta” w ATT"
+
+#. id 07ec4dc4
+#: index.html
+msgid "Open the Wallpaper screenshot full size"
+msgstr "Otwórz zrzut ekranu „Tapeta” w pełnym rozmiarze"
 
 #. id 059268fb
 #: index.html
@@ -1172,11 +1141,21 @@ msgstr ""
 "Bez prowizji platformy od napiwków: jednorazowa kawa, kiedy tylko najdzie "
 "Cię ochota."
 
+#. id 559ef554
+#: index.html
+msgid "PayPal"
+msgstr "PayPal"
+
 #. id f9002832
 #: index.html
 msgid "A direct one-off donation, payment processing only."
 msgstr ""
 "Bezpośrednia jednorazowa darowizna, tylko z opłatą za obsługę płatności."
+
+#. id 67fef93d
+#: index.html
+msgid "Patreon"
+msgstr "Patreon"
 
 #. id fe02d5ce
 #: index.html
@@ -1186,20 +1165,6 @@ msgid ""
 msgstr ""
 "Miesięczne członkostwo: pełna seria kursów, głos w sprawie tego, co omówimy "
 "dalej, oraz społeczność członków."
-
-#. id 6ff7d720
-#: index.html
-msgid "YouTube membership"
-msgstr "Członkostwo na YouTube"
-
-#. id 02cb5f39
-#: index.html
-msgid ""
-"The identical membership, if YouTube is where you already are. Same tiers, "
-"same perks."
-msgstr ""
-"To samo członkostwo, jeśli i tak jesteś głównie na YouTube. Te same poziomy, "
-"te same korzyści."
 
 #. id bfa39502
 #: index.html
@@ -1224,47 +1189,77 @@ msgstr ""
 "Stworzone przez <b>Brada Heffernana</b>, <b>Erika Dubois</b> i <b>Camerona "
 "Percivala</b>, wraz ze wszystkimi, którzy kiedykolwiek zgłosili błąd."
 
-#. id f8178ce2
+#. id 7e439c35
 #: index.html
-msgid "Screenshot viewer"
-msgstr "Przeglądarka zrzutów ekranu"
+msgid "On this page"
+msgstr "Na tej stronie"
 
-#. id 0cd6661b
+#. id 1464494f
 #: index.html
-msgid "Previous screenshot"
-msgstr "Poprzedni zrzut ekranu"
+msgid "More from us"
+msgstr "Więcej od nas"
 
-#. id ea23b3e8
+#. id 326c3cb0
 #: index.html
-msgid "Next screenshot"
-msgstr "Następny zrzut ekranu"
+msgid "KiroTux"
+msgstr "KiroTux"
 
-#. id b9fbfc7e
+#. id 1499a954
 #: index.html
-msgid "Close viewer"
-msgstr "Zamknij przeglądarkę"
+msgid "Ohmychadwm"
+msgstr "Ohmychadwm"
 
-#. id d9c883a9
+#. id 5442e2b6
 #: index.html
-msgid "Back to top"
-msgstr "Wróć na górę"
-
-#. id cae0435c
-#: index.html
-msgid "Top"
-msgstr "Do góry"
-
-#. id 5210c901
-#: index.html
-msgid "&copy; 2026 ArchLinux Tweak Tool &middot; Built by Erik Dubois"
-msgstr "&copy; 2026 ArchLinux Tweak Tool &middot; Autor: Erik Dubois"
+msgid "GitHub"
+msgstr "GitHub"
 
 #. id 558865a1
 #: index.html
 msgid "YouTube"
 msgstr "YouTube"
 
-#. id 0474a6c6
+#. id 1746bdbd
 #: index.html
-msgid "Discussions"
-msgstr "Dyskusje"
+msgid "&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool"
+msgstr "&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool"
+
+#. id d9c883a9
+#: index.html
+msgid "Back to top"
+msgstr "Wróć na górę"
+
+#. id 017cd563
+#: index.html
+msgid "Accessibility options"
+msgstr "Opcje dostępności"
+
+#. id 118f9b2b
+#: index.html
+msgid "Larger text"
+msgstr "Większy tekst"
+
+#. id 5add073d
+#: index.html
+msgid "High contrast"
+msgstr "Wysoki kontrast"
+
+#. id 6c5de6ef
+#: index.html
+msgid "Image preview"
+msgstr "Podgląd obrazu"
+
+#. id 46edf0f8
+#: index.html
+msgid "Previous image"
+msgstr "Poprzedni obraz"
+
+#. id eb89a789
+#: index.html
+msgid "Next image"
+msgstr "Następny obraz"
+
+#. id bbfa773e
+#: index.html
+msgid "Close"
+msgstr "Zamknij"

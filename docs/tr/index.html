@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="tr">
+<!-- The English source. After a change: ../website-css.sh and ../website-i18n.py, see README.md -->
+<html lang="tr" class="scroll-smooth scroll-pt-20">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ArchLinux Tweak Tool | Arch sisteminizi terminalsiz ayarlayın</title>
     <meta name="description" content="ArchLinux Tweak Tool (ATT), Arch tabanlı sistemler için bir GTK4 uygulamasıdır: masaüstleri, çekirdekler, Plymouth, SDDM, temalar, paketler, hizmetler, performans ve bakımı kapsayan 31 sayfa. Ücretsiz, açık ve asla bir kara kutu değil." />
-    <meta name="theme-color" content="#242933" />
+    <meta name="theme-color" content="#0f172a" />
     <link rel="canonical" href="https://kirodubes.github.io/archlinux-tweak-tool/tr/" />
     <!-- i18n:alternates -->
     <link rel="alternate" hreflang="en" href="https://kirodubes.github.io/archlinux-tweak-tool/" />
@@ -41,589 +42,376 @@
     <meta name="twitter:title" content="ArchLinux Tweak Tool | Arch sisteminizi terminalsiz ayarlayın" />
     <meta name="twitter:description" content="Erik Dubois tarafından hazırlanan, Arch tabanlı sistemler için bir GTK4 aracı." />
     <meta name="twitter:image" content="https://kirodubes.github.io/archlinux-tweak-tool/assets/screenshots/att21.webp" />
-
-    <!-- ============================================================
-         Accent palette — visitor-switchable (mirrors kiro-website).
-         Boots before paint so the chosen colour never flashes.
-         The CSS tokens (--accent-200..500) live in css/style.css.
-         ============================================================ -->
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <!-- Before the first paint: colours, dark or light, and accessibility choices of this visitor. The rest is in assets/js/site.js -->
     <script>
-      const DEFAULT_ACCENT = 'sky';
+      const DEFAULT_ACCENT = 'gold';
 
-      // RGB triplets (space-separated) — required by rgb(... / <alpha>) usage.
       const PALETTES = {
-        sky:     { 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
-        gold:    { 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
-        emerald: { 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
-        violet:  { 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
-        rose:    { 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        sky:     { ink: '#075985', 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
+        gold:    { ink: '#92400e', 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
+        emerald: { ink: '#065f46', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
+        violet:  { ink: '#5b21b6', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
+        rose:    { ink: '#9f1239', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        orange:  { ink: '#9a3412', 200: '254 215 170', 300: '253 186 116', 400: '251 146 60',  500: '249 115 22' },
+        lime:    { ink: '#3f6212', 200: '217 249 157', 300: '190 242 100', 400: '163 230 53',  500: '132 204 22' },
+        cyan:    { ink: '#155e75', 200: '165 243 252', 300: '103 232 249', 400: '34 211 238',  500: '6 182 212'  },
+        pink:    { ink: '#9d174d', 200: '251 207 232', 300: '249 168 212', 400: '244 114 182', 500: '236 72 153' },
+        silver:  { ink: '#334155', 200: '241 245 249', 300: '226 232 240', 400: '203 213 225', 500: '148 163 184' },
+        dawn:    { ink: '#3f4a66', 200: '211 218 235', 300: '178 188 214', 400: '143 156 191', 500: '86 98 130'   }, // the colour of the Arc-Dawn theme
+        mauve:   { ink: '#574466', 200: '226 215 234', 300: '203 186 215', 400: '178 156 194', 500: '115 95 130'  },
       };
+
+      const DEEP = ['dawn', 'mauve']; // dark colours: white text on a filled button, see css/style.css
 
       function applyAccent(name) {
         const p = PALETTES[name];
         if (!p) return;
         for (const [k, v] of Object.entries(p)) {
-          document.documentElement.style.setProperty(`--accent-${k}`, v);
+          document.documentElement.style.setProperty(`--accent-${k}`, v); // --accent-ink = accent as text in the light look
         }
-        try { localStorage.setItem('att-accent', name); } catch (e) { /* private mode */ }
+        document.documentElement.classList.toggle('accent-deep', DEEP.includes(name));
+        try { localStorage.setItem('kiro-accent', name); } catch (e) { /* private mode */ }
         document.querySelectorAll('[data-accent]').forEach(btn => {
           btn.setAttribute('aria-pressed', btn.dataset.accent === name ? 'true' : 'false');
         });
       }
-
-      const saved = (() => { try { return localStorage.getItem('att-accent'); } catch (e) { return null; } })();
-      applyAccent(saved && PALETTES[saved] ? saved : DEFAULT_ACCENT);
-
-      // Base theme — the surface palette, independent of the accent above.
-      // 'slate' is the house look; the others are defined in css/att.css.
-      const THEMES = ['nordic', 'slate', 'carbon', 'ember', 'sepia', 'paper'];
-      // Light grounds share one set of component overrides in css/att.css,
-      // keyed off data-mode rather than each theme name.
-      const LIGHT_THEMES = ['paper', 'sepia'];
-      const DEFAULT_THEME = 'nordic';
-
-      function applyTheme(name) {
-        if (!THEMES.includes(name)) return;
-        document.documentElement.setAttribute('data-theme', name);
-        document.documentElement.setAttribute('data-mode', LIGHT_THEMES.includes(name) ? 'light' : 'dark');
-        try { localStorage.setItem('att-theme', name); } catch (e) { /* private mode */ }
-        const select = document.getElementById('theme-select');
-        if (select) select.value = name;
-      }
-
-      const savedTheme = (() => { try { return localStorage.getItem('att-theme'); } catch (e) { return null; } })();
-      applyTheme(THEMES.includes(savedTheme) ? savedTheme : DEFAULT_THEME);
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const select = document.getElementById('theme-select');
-        select.value = document.documentElement.getAttribute('data-theme');
-        select.addEventListener('change', e => applyTheme(e.target.value));
-      });
-
-      // Click delegation — accent swatches and copy buttons in one pass.
-      document.addEventListener('click', async e => {
-        const accentBtn = e.target.closest('[data-accent]');
-        if (accentBtn) { applyAccent(accentBtn.dataset.accent); return; }
-
-        const copyBtn = e.target.closest('[data-copy]');
-        if (copyBtn) {
-          try {
-            await navigator.clipboard.writeText(copyBtn.dataset.copy);
-            const original = copyBtn.textContent;
-            copyBtn.textContent = 'Kopyalandı!';
-            setTimeout(() => { copyBtn.textContent = original; }, 1500);
-          } catch (err) {
-            console.error('Clipboard write failed:', err);
-          }
-        }
-      });
+      (function () {
+        const root = document.documentElement;
+        const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        const saved = read('kiro-accent');
+        applyAccent(PALETTES[saved] ? saved : DEFAULT_ACCENT);
+        // Dark is the first look, as on kiroproject.be; light only when the visitor chose the sun.
+        if (read('kiro-theme') === 'light') root.classList.add('light');
+        if (read('kiro-a11y-large') === '1') root.classList.add('a11y-large');
+        if (read('kiro-a11y-contrast') === '1') root.classList.add('a11y-contrast');
+      })();
     </script>
-
     <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/att.css" />
   </head>
 
-  <body>
-    <a href="#main-content" class="skip-link">İçeriğe geçin</a>
-
-    <!-- ── Header ───────────────────────────────────────────────── -->
-    <header class="site-header" id="top">
-      <div class="container header-bar">
-        <a href="#top" class="brand" aria-label="ArchLinux Tweak Tool ana sayfası">
-          <img src="../assets/branding/logo.png" alt="" width="28" height="28" />
-          <span>ArchLinux Tweak Tool</span>
-        </a>
-        <div class="header-right">
-          <nav class="nav" aria-label="Birincil">
-            <a href="#features">Özellikler</a>
-            <a href="#install">Yükleyin</a>
-            <a href="#gallery">Galeri</a>
-            <a href="#watch">İzleyin</a>
-            <a href="#support">Destek olun</a>
+  <!-- data-t-...: the words that site.js shows; website-i18n.py translates them -->
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased"
+        data-t-on="Açık" data-t-off="Kapalı" data-t-copied="Kopyalandı" data-t-by-hand="Elle seçip kopyalayın"
+        data-t-to-dark="Koyu görünüme geçin" data-t-to-light="Açık görünüme geçin">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950">
+      İçeriğe geçin
+    </a>
+    <header id="top" class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="inline-flex shrink-0 items-center gap-2 text-xl font-semibold tracking-tight text-white" aria-label="ArchLinux Tweak Tool ana sayfası">
+            <img src="../assets/branding/logo-96.webp" alt="" class="h-8 w-8 object-contain" width="32" height="32" />
+            <span class="hidden sm:inline lg:hidden xl:inline">ArchLinux Tweak Tool</span>
+          </a>
+          <nav aria-label="Ana menü" class="hidden gap-6 whitespace-nowrap text-base text-slate-300 lg:flex">
+            <a href="#features" class="hover:text-white">Özellikler</a>
+            <a href="#install" class="hover:text-white">Yükleyin</a>
+            <a href="#gallery" class="hover:text-white">Galeri</a>
+            <a href="#watch" class="hover:text-white">İzleyin</a>
+            <a href="#support" class="hover:text-white">Destek olun</a>
+            <a href="https://kiroproject.be" class="hover:text-white">Kiro</a>
           </nav>
-
-          <div class="support" aria-label="Destek olun: Erik Dubois">
-            <a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-sponsor" aria-label="GitHub'da sponsor olun">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span class="label">Sponsor olun</span>
-            </a>
-            <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-kofi" aria-label="Ko-fi üzerinden destek olun">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M16 11h2a3 3 0 0 1 0 6h-2"/><path d="M8 4v2"/><path d="M11 3v3"/><path d="M14 4v2"/></svg>
-              <span class="label">Ko-fi</span>
-            </a>
-            <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer"
-               class="pill pill-patreon" aria-label="Patreon'da katılın">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.4 3.2c-3.9 0-7 3.1-7 7s3.1 7 7 7 7-3.2 7-7-3.1-7-7-7zM2 20.8h3.4V3.2H2v17.6z"/></svg>
-              <span class="label">Patreon</span>
-            </a>
-            <a href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-paypal" aria-label="PayPal ile bağış yapın">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.1 21.3H3.9c-.4 0-.7-.4-.6-.8L6.1 3.4c.1-.4.4-.6.8-.6h6.4c3.3 0 5.5 1.7 5 5-.5 3.6-3.2 5.4-6.8 5.4H9.2l-1.3 7.5c0 .3-.4.6-.8.6zm5.6-15.1H10L9.1 11h1.9c2 0 3.6-.8 3.9-2.6.2-1.6-.7-2.2-2.2-2.2z"/><path d="M18.9 8.5c.3 2.9-1.9 5.4-5.4 5.4h-1.7l-1.1 6.4c0 .3.2.6.5.6h2.6c.3 0 .6-.2.7-.6l.9-5.2h1.5c3 0 5.3-1.5 5.7-4.6.2-1.4-.4-2.4-1.4-3-.7-.4-1.5-.6-2.3-.6z" opacity=".55"/></svg>
-              <span class="label">PayPal</span>
-            </a>
-          </div>
-
+        </div>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="#install" class="mr-2 hidden rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-accent-400 sm:inline-flex">ATT'yi yükleyin</a>
           <!-- i18n:switch -->
-          <details class="lang-menu">
-            <summary aria-label="Language" title="Language">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span>TR</span>
+          <details class="relative" data-lang-menu>
+            <summary aria-label="Language" title="Language"
+                     class="inline-flex cursor-pointer list-none items-center gap-1 rounded-md px-2 py-1.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-white [&::-webkit-details-marker]:hidden">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span class="text-xs font-semibold">TR</span>
             </summary>
-            <div class="lang-list">
-              <a href="../index.html" lang="en" hreflang="en">English</a>
-              <a href="../nl/index.html" lang="nl" hreflang="nl">Nederlands</a>
-              <a href="../de/index.html" lang="de" hreflang="de">Deutsch</a>
-              <a href="../es/index.html" lang="es" hreflang="es">Español</a>
-              <a href="../ru/index.html" lang="ru" hreflang="ru">Русский</a>
-              <a href="../fr/index.html" lang="fr" hreflang="fr">Français</a>
-              <a href="../pt-br/index.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
-              <a href="../it/index.html" lang="it" hreflang="it">Italiano</a>
-              <a href="../hu/index.html" lang="hu" hreflang="hu">Magyar</a>
-              <a href="index.html" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
-              <a href="../pl/index.html" lang="pl" hreflang="pl">Polski</a>
-              <a href="../ro/index.html" lang="ro" hreflang="ro">Română</a>
-              <a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a>
-              <a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+            <div class="absolute right-0 z-50 mt-2 min-w-[9rem] rounded-lg border border-slate-800 bg-slate-900 p-2 text-sm text-slate-300 shadow-lg shadow-black/30">
+              <a href="../index.html" lang="en" hreflang="en" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">English</a>
+              <a href="../nl/index.html" lang="nl" hreflang="nl" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Nederlands</a>
+              <a href="../de/index.html" lang="de" hreflang="de" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Deutsch</a>
+              <a href="../es/index.html" lang="es" hreflang="es" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Español</a>
+              <a href="../ru/index.html" lang="ru" hreflang="ru" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Русский</a>
+              <a href="../fr/index.html" lang="fr" hreflang="fr" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Français</a>
+              <a href="../pt-br/index.html" lang="pt-BR" hreflang="pt-BR" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Português (Brasil)</a>
+              <a href="../it/index.html" lang="it" hreflang="it" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Italiano</a>
+              <a href="../hu/index.html" lang="hu" hreflang="hu" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Magyar</a>
+              <a href="index.html" lang="tr" hreflang="tr" aria-current="page" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white font-semibold text-accent-300">Türkçe</a>
+              <a href="../pl/index.html" lang="pl" hreflang="pl" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Polski</a>
+              <a href="../ro/index.html" lang="ro" hreflang="ro" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Română</a>
+              <a href="../ja/index.html" lang="ja" hreflang="ja" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">日本語</a>
+              <a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">简体中文</a>
             </div>
           </details>
           <!-- /i18n:switch -->
-
-          <label class="theme-picker">
-            <span class="visually-hidden">Tema</span>
-            <select id="theme-select" class="theme-select" aria-label="Sayfa teması">
-              <option value="nordic">Nordic</option>
-              <option value="slate">Slate</option>
-              <option value="carbon">Carbon</option>
-              <option value="ember">Ember</option>
-              <option value="sepia">Sepia (açık)</option>
-              <option value="paper">Paper (açık)</option>
-            </select>
-          </label>
-
-          <div class="swatches" role="group" aria-label="Vurgu rengi">
-            <button class="swatch" data-accent="sky" aria-pressed="true" title="Gök mavisi" aria-label="Gök mavisi vurgu" style="background:#38bdf8"></button>
-            <button class="swatch" data-accent="gold" aria-pressed="false" title="Altın rengi" aria-label="Altın rengi vurgu" style="background:#fbbf24"></button>
-            <button class="swatch" data-accent="emerald" aria-pressed="false" title="Zümrüt yeşili" aria-label="Zümrüt yeşili vurgu" style="background:#34d399"></button>
-            <button class="swatch" data-accent="violet" aria-pressed="false" title="Mor" aria-label="Mor vurgu" style="background:#a78bfa"></button>
-            <button class="swatch" data-accent="rose" aria-pressed="false" title="Gül kurusu" aria-label="Gül kurusu vurgu" style="background:#fb7185"></button>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Açık tema" title="Açık veya koyu"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+            <svg class="kiro-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="kiro-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <!-- Accent palette switcher (collapsed into a menu) -->
+          <div class="relative">
+            <button type="button" data-accent-menu aria-label="Vurgu rengini seçin" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+              </svg>
+            </button>
+            <div id="accent-menu" class="absolute right-0 z-50 mt-2 hidden rounded-lg border border-slate-800 bg-slate-900 p-2 shadow-lg shadow-black/30">
+              <div class="grid w-max grid-cols-6 gap-2" role="group" aria-label="Vurgu rengi">
+                <button type="button" data-accent="gold"    aria-label="Altın rengi vurgu"    style="background-color: #fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="orange"  aria-label="Turuncu vurgu"  style="background-color: #fb923c" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="rose"    aria-label="Gül kurusu vurgu"    style="background-color: #fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="pink"    aria-label="Pembe vurgu"    style="background-color: #f472b6" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="violet"  aria-label="Mor vurgu"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="mauve"   aria-label="Leylak rengi vurgu"   style="background-color: #735f82" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="sky"     aria-label="Gök mavisi vurgu"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="cyan"    aria-label="Camgöbeği vurgu"    style="background-color: #22d3ee" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="emerald" aria-label="Zümrüt yeşili vurgu" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="lime"    aria-label="Limon yeşili vurgu"    style="background-color: #a3e635" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="silver"  aria-label="Gümüş vurgu"  style="background-color: #cbd5e1" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="dawn"    aria-label="Arc-Dawn vurgusu" style="background-color: #566282" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+              </div>
+            </div>
           </div>
+          <button type="button" data-menu-toggle aria-label="Gezinme menüsünü açın veya kapatın" aria-expanded="false" aria-controls="mobile-menu"
+                  class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
         </div>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-slate-800 lg:hidden">
+        <nav aria-label="Küçük ekranlarda ana menü" class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-3 text-base text-slate-300">
+            <a href="#install" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white font-semibold text-accent-300">ATT'yi yükleyin</a>
+            <a href="#features" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Özellikler</a>
+            <a href="#install" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Yükleyin</a>
+            <a href="#gallery" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Galeri</a>
+            <a href="#watch" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">İzleyin</a>
+            <a href="#support" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Destek olun</a>
+            <a href="https://kiroproject.be" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Kiro</a>
+        </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- ── Hero ───────────────────────────────────────────────── -->
-      <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="container hero-inner">
-          <a class="badge" href="#features">
-            <span class="dot" aria-hidden="true"><span class="ping"></span><span class="core"></span></span> GTK4 &middot; 31 sayfa &middot; Arch tabanlı sistemler
-          </a>
-          <h1>Arch sisteminizi<br /><span class="accent">terminalsiz ayarlayın</span></h1>
-          <p class="lead">
-            Sisteminizden ne istediğinizi biliyorsunuz: farklı bir çekirdek, daha güzel bir giriş ekranı, uyumlu bir tema, düzenlenmiş hizmetler. ATT bunların hepsini tek bir pencerede toplar ve yapmadan önce tam olarak ne yapacağını size söyler. Gizli hiçbir şey, büyü yok; komutları öğrenmek de size kalır.
-          </p>
-          <div class="cta-row">
-            <a href="#install" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-              ATT'yi yükleyin
-            </a>
-            <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.570 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.05 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.92-2.34 4.79-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.05 10.05 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-              GitHub'daki kaynak kod
-            </a>
+      <section class="mx-auto max-w-7xl px-6 pb-12 pt-14 sm:pt-20">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div class="min-w-0">
+            <p class="font-semibold text-accent-300">GTK4 &middot; 31 sayfa &middot; Arch tabanlı sistemler</p>
+            <h1 class="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl xl:text-6xl">Arch sisteminizi<br /><span class="accent">terminalsiz ayarlayın</span></h1>
+            <p class="mt-6 text-lg text-slate-300">Sisteminizden ne istediğinizi biliyorsunuz: farklı bir çekirdek, daha güzel bir giriş ekranı, uyumlu bir tema, düzenlenmiş hizmetler. ATT bunların hepsini tek bir pencerede toplar ve yapmadan önce tam olarak ne yapacağını size söyler. Gizli hiçbir şey, büyü yok; komutları öğrenmek de size kalır.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="#install" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">ATT'yi yükleyin</a><a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold border border-slate-700 text-white hover:bg-slate-800">GitHub'daki kaynak kod</a></div>
+            <p class="mt-5 text-slate-400">Ücretsiz ve açık &middot; <code class="chip">nemesis_repo</code> deposundan yüklenir &middot; Arch'ta ve Arch tabanlı sistemlerde çalışır</p>
           </div>
-          <p class="hero-foot">Ücretsiz ve açık &middot; <code class="chip">nemesis_repo</code> deposundan yüklenir &middot; Arch'ta ve Arch tabanlı sistemlerde çalışır</p>
+          <img src="../assets/screenshots/att-hero.webp" alt="ArchLinux Tweak Tool" width="1100" height="920" fetchpriority="high" class="w-full rounded-2xl border border-slate-800 shadow-2xl shadow-black/30" />
         </div>
       </section>
-
-      <!-- ── Why ATT ────────────────────────────────────────────── -->
-      <section id="why" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Neden ATT</p>
-          <h2>Asla bir kara kutu değil</h2>
-          <p class="lead">
-            Bir sistem aracının en sinir bozucu yanı, makinenize ne yaptığını bilmemektir. ATT bunun tersine tasarlandı: her eylem kendini açıklar, konsol çıktısı da okumanız, ondan öğrenmeniz ve bir dahaki sefere kendiniz çalıştırmanız için orada durur.
-          </p>
-
-          <ul class="promise">
-            <li>
-              <b>Önce</b>
-              <span>Hiçbir şeye dokunulmadan önce, bir onay iletişim kutusu ya da düz bir etiketle, bir eylemin neyi değiştireceğini görürsünüz.</span>
-            </li>
-            <li>
-              <b>Sırasında</b>
-              <span>Olanları izlersiniz: çalışırken ilerleme, o anki adım ve canlı konsol çıktısı.</span>
-            </li>
-            <li>
-              <b>Sonra</b>
-              <span>Gerçekte neyin değiştiğine dair bir özet alırsınız: yazılan dosyalar, yüklenen paketler, dokunulan hizmetler.</span>
-            </li>
-          </ul>
-
-          <div class="stat-row">
-            <div class="stat"><span class="value">31</span><span class="label">ayar sayfası</span></div>
-            <div class="stat"><span class="value">1</span><span class="label">yüklemek için komut</span></div>
-            <div class="stat"><span class="value">GTK4</span><span class="label">yerel, Python 3</span></div>
-            <div class="stat"><span class="value">Ücretsiz</span><span class="label">ve açık kaynak</span></div>
-          </div>
+      <section id="why" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Asla bir kara kutu değil</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Bir sistem aracının en sinir bozucu yanı, makinenize ne yaptığını bilmemektir. ATT bunun tersine tasarlandı: her eylem kendini açıklar, konsol çıktısı da okumanız, ondan öğrenmeniz ve bir dahaki sefere kendiniz çalıştırmanız için orada durur.</p>
+        <ol class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <li class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-accent-300">Önce</h3><p class="mt-2 text-slate-300">Hiçbir şeye dokunulmadan önce, bir onay iletişim kutusu ya da düz bir etiketle, bir eylemin neyi değiştireceğini görürsünüz.</p></li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-accent-300">Sırasında</h3><p class="mt-2 text-slate-300">Olanları izlersiniz: çalışırken ilerleme, o anki adım ve canlı konsol çıktısı.</p></li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-accent-300">Sonra</h3><p class="mt-2 text-slate-300">Gerçekte neyin değiştiğine dair bir özet alırsınız: yazılan dosyalar, yüklenen paketler, dokunulan hizmetler.</p></li>
+        </ol>
+        <div class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">31</p><p class="text-slate-400">ayar sayfası</p></div>
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">1</p><p class="text-slate-400">yüklemek için komut</p></div>
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">GTK4</p><p class="text-slate-400">yerel, Python 3</p></div>
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">Ücretsiz</p><p class="text-slate-400">ve açık kaynak</p></div>
         </div>
       </section>
-
-      <!-- ── Features ───────────────────────────────────────────── -->
-      <section id="features" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Özellikler</p>
-          <h2>Her şey tek pencerede</h2>
-          <p class="lead">
-            Kenar çubuğunda otuz bir sayfa var; her biri, aksi halde yarım düzine yapılandırma dosyasında elle yapacağınız bir iş. İşte sizi bekleyenler.
-          </p>
-
-          <div class="pkg-grid">
-            <div class="pkg-card">
-              <h3>Masaüstleri ve pencere yöneticileri</h3>
-              <p>Masaüstü ortamlarını yükleyin ve değiştirin (KDE, GNOME, Xfce, Hyprland, dwm ve daha fazlası), hem X11 hem de Wayland oturumlarında.</p>
-              <div class="pages"><span>Masaüstü</span><span>Masaüstü - Wayland</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Çekirdekler ve initramfs</h3>
-              <p>Çekirdekleri tek tıkla ekleyin ya da kaldırın. mkinitcpio ve dracut ile çalışır, GRUB girdilerinizi de sizin için günceller.</p>
-              <div class="pages"><span>Çekirdekler</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Açılış ekranı</h3>
-              <p>Plymouth temalarını yükleyin ve değiştirin; systemd-boot, GRUB, limine ve rEFInd için önyükleyici bağlantısı ile bozuk initramfs kancaları için bir düzeltme de dahil.</p>
-              <div class="pages"><span>Plymouth</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Giriş yöneticisi</h3>
-              <p>SDDM temalarını önizleyin ve yükleyin; imleci, duvar kâğıdını, oturumu ve ekran seçeneklerini ayarlayın, ardından yapılandırmayı uygulayın ya da onarın.</p>
-              <div class="pages"><span>Sddm</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Temalar ve simgeler</h3>
-              <p>GTK ve Plasma temaları, Arc ailesinin tamamı ile Neo Candy, Surfn ve Horst simge setleri; ya da Themer ile uyumlu bir seti tek seferde uygulayın.</p>
-              <div class="pages"><span>Themer</span><span>Arc temaları</span><span>Simgeler</span><span>Celestial temaları</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Duvar kâğıtları</h3>
-              <p>Herhangi bir klasöre göz atın ve duvar kâğıdınızı desteklenen her masaüstü ve pencere yöneticisinde ayarlayın.</p>
-              <div class="pages"><span>Duvar kâğıdı</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Paketler ve pacman</h3>
-              <p>Yüklü paketlerinizi dışa aktarın, yeni bir makinede içe aktarın ve pacman'ın kendisini ayarlayın: depolar, paralel indirmeler ve <code class="chip">pacman.conf</code> dosyasının geri kalanı.</p>
-              <div class="pages"><span>Paketler</span><span>Pacman</span><span>Yazılım</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Hizmetler ve otomatik başlatma</h3>
-              <p>systemd hizmetlerini etkinleştirin ya da devre dışı bırakın ve oturum açtığınızda gerçekte neyin başlayacağına karar verin.</p>
-              <div class="pages"><span>Hizmetler</span><span>Otomatik başlatma</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Performans</h3>
-              <p>CPU yöneticisi, G/Ç zamanlayıcısı ve makinenizin hızlı mı yoksa yavaş mı hissettireceğini belirleyen ayar düğmeleri.</p>
-              <div class="pages"><span>Performans</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Bakım</h3>
-              <p>En hızlı yansıları sıralayın, sahipsiz paketleri temizleyin, pacman önbelleğini boşaltın ve eski bir kilit dosyasını kaldırın: man sayfalarına gerek kalmadan ev işleri.</p>
-              <div class="pages"><span>Bakım</span><span>Yedekleme</span><span>Btrfs</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Kabuklar ve terminal</h3>
-              <p>Varsayılan kabuğunuzu bash, zsh ve fish arasında değiştirin; onlarla gelen ortamı, temaları ve zsh eklentilerini yapılandırın.</p>
-              <div class="pages"><span>Kabuklar</span><span>Fastfetch</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Sistem ve ağ</h3>
-              <p>Donanım genel bakışı, çalışan hizmetler ve günlük tek bakışta; ayrıca ağ araçları ve Samba paylaşımları.</p>
-              <div class="pages"><span>Sistem</span><span>Ağ</span><span>Günlük kaydı</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Kullanıcılar, yerel ayar ve erişim</h3>
-              <p>Kullanıcı hesapları oluşturun ve yapılandırın, yerel ayarı, klavye düzenini ve saat dilimini belirleyin, erişilebilirlik seçeneklerini açın.</p>
-              <div class="pages"><span>Kullanıcı</span><span>Yerel ayar</span><span>Erişilebilirlik</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Gizlilik</h3>
-              <p>hBlock ile DNS düzeyinde reklam engelleme ve sisteminizi sizde tutan bir avuç ayar.</p>
-              <div class="pages"><span>Gizlilik</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Yapay zekâ araçları ve ekstralar</h3>
-              <p>Kendi sisteminizle ilgili yardım için Claude AI entegrasyonu, ofis yazılımı yükleyicileri ve kendi ISO'nuzu üretiyorsanız ISO araçları.</p>
-              <div class="pages"><span>Yapay Zekâ Araçları</span><span>Ofis</span><span>ISO</span></div>
-            </div>
-          </div>
+      <section id="features" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Her şey tek pencerede</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Kenar çubuğunda otuz bir sayfa var; her biri, aksi halde yarım düzine yapılandırma dosyasında elle yapacağınız bir iş. İşte sizi bekleyenler.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Masaüstleri ve pencere yöneticileri</h3><p class="mt-2 text-slate-300">Masaüstü ortamlarını yükleyin ve değiştirin (KDE, GNOME, Xfce, Hyprland, dwm ve daha fazlası), hem X11 hem de Wayland oturumlarında.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Masaüstü</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Masaüstü - Wayland</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Çekirdekler ve initramfs</h3><p class="mt-2 text-slate-300">Çekirdekleri tek tıkla ekleyin ya da kaldırın. mkinitcpio ve dracut ile çalışır, GRUB girdilerinizi de sizin için günceller.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Çekirdekler</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Açılış ekranı</h3><p class="mt-2 text-slate-300">Plymouth temalarını yükleyin ve değiştirin; systemd-boot, GRUB, limine ve rEFInd için önyükleyici bağlantısı ile bozuk initramfs kancaları için bir düzeltme de dahil.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Plymouth</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Giriş yöneticisi</h3><p class="mt-2 text-slate-300">SDDM temalarını önizleyin ve yükleyin; imleci, duvar kâğıdını, oturumu ve ekran seçeneklerini ayarlayın, ardından yapılandırmayı uygulayın ya da onarın.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Sddm</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Temalar ve simgeler</h3><p class="mt-2 text-slate-300">GTK ve Plasma temaları, Arc ailesinin tamamı ile Neo Candy, Surfn ve Horst simge setleri; ya da Themer ile uyumlu bir seti tek seferde uygulayın.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Themer</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Arc temaları</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Simgeler</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Celestial temaları</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Duvar kâğıtları</h3><p class="mt-2 text-slate-300">Herhangi bir klasöre göz atın ve duvar kâğıdınızı desteklenen her masaüstü ve pencere yöneticisinde ayarlayın.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Duvar kâğıdı</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Paketler ve pacman</h3><p class="mt-2 text-slate-300">Yüklü paketlerinizi dışa aktarın, yeni bir makinede içe aktarın ve pacman'ın kendisini ayarlayın: depolar, paralel indirmeler ve <code class="chip">pacman.conf</code> dosyasının geri kalanı.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Paketler</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Pacman</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Yazılım</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Hizmetler ve otomatik başlatma</h3><p class="mt-2 text-slate-300">systemd hizmetlerini etkinleştirin ya da devre dışı bırakın ve oturum açtığınızda gerçekte neyin başlayacağına karar verin.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Hizmetler</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Otomatik başlatma</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Performans</h3><p class="mt-2 text-slate-300">CPU yöneticisi, G/Ç zamanlayıcısı ve makinenizin hızlı mı yoksa yavaş mı hissettireceğini belirleyen ayar düğmeleri.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Performans</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Bakım</h3><p class="mt-2 text-slate-300">En hızlı yansıları sıralayın, sahipsiz paketleri temizleyin, pacman önbelleğini boşaltın ve eski bir kilit dosyasını kaldırın: man sayfalarına gerek kalmadan ev işleri.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Bakım</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Yedekleme</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Btrfs</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Kabuklar ve terminal</h3><p class="mt-2 text-slate-300">Varsayılan kabuğunuzu bash, zsh ve fish arasında değiştirin; onlarla gelen ortamı, temaları ve zsh eklentilerini yapılandırın.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Kabuklar</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Fastfetch</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Sistem ve ağ</h3><p class="mt-2 text-slate-300">Donanım genel bakışı, çalışan hizmetler ve günlük tek bakışta; ayrıca ağ araçları ve Samba paylaşımları.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Sistem</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Ağ</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Günlük kaydı</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Kullanıcılar, yerel ayar ve erişim</h3><p class="mt-2 text-slate-300">Kullanıcı hesapları oluşturun ve yapılandırın, yerel ayarı, klavye düzenini ve saat dilimini belirleyin, erişilebilirlik seçeneklerini açın.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Kullanıcı</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Yerel ayar</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Erişilebilirlik</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Gizlilik</h3><p class="mt-2 text-slate-300">hBlock ile DNS düzeyinde reklam engelleme ve sisteminizi sizde tutan bir avuç ayar.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Gizlilik</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Yapay zekâ araçları ve ekstralar</h3><p class="mt-2 text-slate-300">Kendi sisteminizle ilgili yardım için Claude AI entegrasyonu, ofis yazılımı yükleyicileri ve kendi ISO'nuzu üretiyorsanız ISO araçları.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Yapay Zekâ Araçları</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Ofis</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">ISO</span></div></div>
         </div>
       </section>
-
-      <!-- ── Install ────────────────────────────────────────────── -->
-      <section id="install" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Yükleyin</p>
-          <h2>İki adımda hazırsınız</h2>
-          <p class="lead">
-            ATT, imzalı bir pacman deposu olan <code class="chip">nemesis_repo</code> üzerinden dağıtılır. Depoyu bir kez ekleyin, ardından ATT'yi diğer paketler gibi yükleyin. Aşağıdaki her şey, çalıştırmadan önce okuyabileceğiniz sıradan bir komuttur.
-          </p>
-
-          <div class="step">
-            <div class="step-head">
-              <h3>1. adım: depoyu <code>/etc/pacman.conf</code> dosyasına ekleyin</h3>
-              <button class="copy-btn" data-copy="[nemesis_repo]
-Server = https://erikdubois.github.io/$repo/$arch">Kopyalayın</button>
-            </div>
-            <pre class="code-block"><span class="c-section">[nemesis_repo]</span>
-<span class="c-key">Server</span> <span class="c-op">=</span> <span class="c-val">https://erikdubois.github.io/$repo/$arch</span></pre>
-          </div>
-
-          <div class="step">
-            <div class="step-head">
-              <h3>Betik mi tercih edersiniz? Aynı işi yapar</h3>
-              <button class="copy-btn" data-copy="curl -sL bit.ly/nemesis-repo | sudo bash">Kopyalayın</button>
-            </div>
-            <pre class="code-block compact"><span class="c-prompt">$</span> curl -sL bit.ly/nemesis-repo | sudo bash</pre>
-          </div>
-
-          <div class="note">
-            <b>İmza hakkında.</b> <code>nemesis_repo</code>, Kiro anahtarıyla PGP imzalıdır, <code>kiro-keyring</code> aracılığıyla güvenilir sayılır ve genel <code>SigLevel</code> ayarınızı devralır. Depoyu bu anahtarlık yüklenmeden elle ekliyorsanız, anahtarlık yerine gelene kadar bu depo için <code>SigLevel = Optional</code> ayarlayın.
-          </div>
-
-          <div class="step">
-            <div class="step-head">
-              <h3>2. adım: güncelleyin ve yükleyin</h3>
-              <button class="copy-btn" data-copy="sudo pacman -Sy
-sudo pacman -S archlinux-tweak-tool">Kopyalayın</button>
-            </div>
-            <pre class="code-block"><span class="c-prompt">$</span> sudo pacman -Sy
-<span class="c-prompt">$</span> sudo pacman -S archlinux-tweak-tool</pre>
-          </div>
-
-          <p class="lead" style="margin-top:2rem;">
-            Ardından uygulama menünüzden <b>ArchLinux Tweak Tool</b> uygulamasını başlatın. Yönetici haklarını yalnızca bir eylem gerçekten gerektirdiğinde ister.
-          </p>
+      <section id="install" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">İki adımda hazırsınız</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT, imzalı bir pacman deposu olan <code class="chip">nemesis_repo</code> üzerinden dağıtılır. Depoyu bir kez ekleyin, ardından ATT'yi diğer paketler gibi yükleyin. Aşağıdaki her şey, çalıştırmadan önce okuyabileceğiniz sıradan bir komuttur.</p>
+        <ol class="mt-6 grid max-w-4xl grid-cols-1 gap-8">
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">1</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">1. adım: depoyu <code>/etc/pacman.conf</code> dosyasına ekleyin</h3><div data-code class="mt-4 flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4"><pre class="min-w-0 flex-1 overflow-x-auto"><code class="font-mono text-base text-accent-300">[nemesis_repo]
+Server = https://erikdubois.github.io/$repo/$arch</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Kopyalayın</button></div><h3 class="mt-6 font-semibold text-white">Betik mi tercih edersiniz? Aynı işi yapar</h3><div data-code class="mt-4 flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4"><pre class="min-w-0 flex-1 overflow-x-auto"><code class="font-mono text-base text-accent-300">curl -sL bit.ly/nemesis-repo | sudo bash</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Kopyalayın</button></div><p class="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-4 text-slate-300"><b>İmza hakkında.</b> <code>nemesis_repo</code>, Kiro anahtarıyla PGP imzalıdır, <code>kiro-keyring</code> aracılığıyla güvenilir sayılır ve genel <code>SigLevel</code> ayarınızı devralır. Depoyu bu anahtarlık yüklenmeden elle ekliyorsanız, anahtarlık yerine gelene kadar bu depo için <code>SigLevel = Optional</code> ayarlayın.</p></div></li>
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">2</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">2. adım: güncelleyin ve yükleyin</h3><div data-code class="mt-4 flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4"><pre class="min-w-0 flex-1 overflow-x-auto"><code class="font-mono text-base text-accent-300">sudo pacman -Sy
+sudo pacman -S archlinux-tweak-tool</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Kopyalayın</button></div></div></li>
+        </ol>
+        <p class="mt-8 max-w-3xl text-slate-300">Ardından uygulama menünüzden <b>ArchLinux Tweak Tool</b> uygulamasını başlatın. Yönetici haklarını yalnızca bir eylem gerçekten gerektirdiğinde ister.</p>
+      </section>
+      <section id="systems" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Arch için yapıldı, Arch tabanlı sistemlerde de evinde</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT, ArcoLinux üzerinde doğdu ve bugün saf Arch'ta ve insanların gerçekten kullandığı Arch tabanlı sistemlerde çalışır: Artix, Manjaro, CachyOS, Kiro ve daha niceleri. Bir dağıtım işleri kendi yöntemiyle yapıyorsa, ATT bunu algılar ve onunla uğraşmak yerine arayüzü uyarlar.</p>
+        <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-slate-300 marker:text-accent-400">
+          <li><b>Gerekenler:</b> bir Arch ya da Arch tabanlı sistem, Python 3.8 veya üzeri, GTK 4.6 veya üzeri ve pacman.</li>
+          <li><b>İsteğe bağlı, bazı sayfalar için:</b> paket işlemleri için alacritty, fastfetch ve tercih ettiğiniz kabuk.</li>
+          <li>Desteklenen dağıtımların yetkili ve her zaman güncel listesi kaynak kodda bulunur: <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer">GitHub deposuna</a> bakın.</li>
+        </ul>
+      </section>
+      <section id="gallery" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Yüklemeden önce görün</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Bu yirmi dördün hepsi çalışan uygulamadaki gerçek sayfalardır. Tam boyutta açmak için bir ekran görüntüsünü seçin, ardından gezinmek için ok tuşlarını kullanın.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <figure><button type="button" data-zoom="../assets/screenshots/att1.webp" data-gallery-alt="ATT sayfası: Yapay Zekâ Araçları" aria-label="Ekran görüntüsünü tam boyutta açın: Yapay Zekâ Araçları" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att1.webp" alt="ATT sayfası: Yapay Zekâ Araçları" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Yapay Zekâ Araçları</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att2.webp" data-gallery-alt="ATT sayfası: Otomatik başlatma" aria-label="Ekran görüntüsünü tam boyutta açın: Otomatik başlatma" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att2.webp" alt="ATT sayfası: Otomatik başlatma" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Otomatik başlatma</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att3.webp" data-gallery-alt="ATT sayfası: Masaüstü" aria-label="Ekran görüntüsünü tam boyutta açın: Masaüstü" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att3.webp" alt="ATT sayfası: Masaüstü" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Masaüstü</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att4.webp" data-gallery-alt="ATT sayfası: Fastfetch" aria-label="Ekran görüntüsünü tam boyutta açın: Fastfetch" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att4.webp" alt="ATT sayfası: Fastfetch" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Fastfetch</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att5.webp" data-gallery-alt="ATT sayfası: Simgeler" aria-label="Ekran görüntüsünü tam boyutta açın: Simgeler" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att5.webp" alt="ATT sayfası: Simgeler" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Simgeler</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att6.webp" data-gallery-alt="ATT sayfası: Çekirdekler" aria-label="Ekran görüntüsünü tam boyutta açın: Çekirdekler" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att6.webp" alt="ATT sayfası: Çekirdekler" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Çekirdekler</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att7.webp" data-gallery-alt="ATT sayfası: Yerel ayar" aria-label="Ekran görüntüsünü tam boyutta açın: Yerel ayar" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att7.webp" alt="ATT sayfası: Yerel ayar" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Yerel ayar</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att8.webp" data-gallery-alt="ATT sayfası: Günlük kaydı" aria-label="Ekran görüntüsünü tam boyutta açın: Günlük kaydı" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att8.webp" alt="ATT sayfası: Günlük kaydı" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Günlük kaydı</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att9.webp" data-gallery-alt="ATT sayfası: Bakım" aria-label="Ekran görüntüsünü tam boyutta açın: Bakım" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att9.webp" alt="ATT sayfası: Bakım" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Bakım</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att10.webp" data-gallery-alt="ATT sayfası: Ağ" aria-label="Ekran görüntüsünü tam boyutta açın: Ağ" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att10.webp" alt="ATT sayfası: Ağ" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Ağ</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att11.webp" data-gallery-alt="ATT sayfası: Paketler" aria-label="Ekran görüntüsünü tam boyutta açın: Paketler" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att11.webp" alt="ATT sayfası: Paketler" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Paketler</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att12.webp" data-gallery-alt="ATT sayfası: Pacman" aria-label="Ekran görüntüsünü tam boyutta açın: Pacman" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att12.webp" alt="ATT sayfası: Pacman" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Pacman</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att13.webp" data-gallery-alt="ATT sayfası: Plymouth" aria-label="Ekran görüntüsünü tam boyutta açın: Plymouth" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att13.webp" alt="ATT sayfası: Plymouth" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Plymouth</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att14.webp" data-gallery-alt="ATT sayfası: Gizlilik" aria-label="Ekran görüntüsünü tam boyutta açın: Gizlilik" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att14.webp" alt="ATT sayfası: Gizlilik" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Gizlilik</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att15.webp" data-gallery-alt="ATT sayfası: Performans" aria-label="Ekran görüntüsünü tam boyutta açın: Performans" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att15.webp" alt="ATT sayfası: Performans" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Performans</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att16.webp" data-gallery-alt="ATT sayfası: Sddm" aria-label="Ekran görüntüsünü tam boyutta açın: Sddm" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att16.webp" alt="ATT sayfası: Sddm" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Sddm</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att17.webp" data-gallery-alt="ATT sayfası: Hizmetler" aria-label="Ekran görüntüsünü tam boyutta açın: Hizmetler" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att17.webp" alt="ATT sayfası: Hizmetler" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Hizmetler</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att18.webp" data-gallery-alt="ATT sayfası: Kabuklar" aria-label="Ekran görüntüsünü tam boyutta açın: Kabuklar" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att18.webp" alt="ATT sayfası: Kabuklar" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Kabuklar</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att19.webp" data-gallery-alt="ATT sayfası: Yazılım" aria-label="Ekran görüntüsünü tam boyutta açın: Yazılım" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att19.webp" alt="ATT sayfası: Yazılım" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Yazılım</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att20.webp" data-gallery-alt="ATT sayfası: Sistem" aria-label="Ekran görüntüsünü tam boyutta açın: Sistem" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att20.webp" alt="ATT sayfası: Sistem" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Sistem</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att21.webp" data-gallery-alt="ATT sayfası: Themer" aria-label="Ekran görüntüsünü tam boyutta açın: Themer" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att21.webp" alt="ATT sayfası: Themer" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Themer</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att22.webp" data-gallery-alt="ATT sayfası: Arc temaları" aria-label="Ekran görüntüsünü tam boyutta açın: Arc temaları" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att22.webp" alt="ATT sayfası: Arc temaları" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Arc temaları</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att23.webp" data-gallery-alt="ATT sayfası: Kullanıcı" aria-label="Ekran görüntüsünü tam boyutta açın: Kullanıcı" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att23.webp" alt="ATT sayfası: Kullanıcı" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Kullanıcı</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att24.webp" data-gallery-alt="ATT sayfası: Duvar kâğıdı" aria-label="Ekran görüntüsünü tam boyutta açın: Duvar kâğıdı" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att24.webp" alt="ATT sayfası: Duvar kâğıdı" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Duvar kâğıdı</figcaption></figure>
         </div>
       </section>
-
-      <!-- ── Supported systems ──────────────────────────────────── -->
-      <section id="systems" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Uyumluluk</p>
-          <h2>Arch için yapıldı, Arch tabanlı sistemlerde de evinde</h2>
-          <p class="lead">
-            ATT, ArcoLinux üzerinde doğdu ve bugün saf Arch'ta ve insanların gerçekten kullandığı Arch tabanlı sistemlerde çalışır: Artix, Manjaro, CachyOS, Kiro ve daha niceleri. Bir dağıtım işleri kendi yöntemiyle yapıyorsa, ATT bunu algılar ve onunla uğraşmak yerine arayüzü uyarlar.
-          </p>
-          <ul class="prose-list">
-            <li><b>Gerekenler:</b> bir Arch ya da Arch tabanlı sistem, Python 3.8 veya üzeri, GTK 4.6 veya üzeri ve pacman.</li>
-            <li><b>İsteğe bağlı, bazı sayfalar için:</b> paket işlemleri için alacritty, fastfetch ve tercih ettiğiniz kabuk.</li>
-            <li>Desteklenen dağıtımların yetkili ve her zaman güncel listesi kaynak kodda bulunur: <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer">GitHub deposuna</a> bakın.</li>
-          </ul>
+      <section id="watch" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Birinin kullanışını görmeyi mi tercih edersiniz?</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT'yi sayfa sayfa gezen tam bir oynatma listesi var: her sayfanın ne yaptığı, neden öyle yaptığı ve altındaki komutlar. İzleyerek daha iyi öğreniyorsanız oradan başlayın.</p>
+        <div class="mt-6 flex max-w-4xl flex-col items-start justify-between gap-5 rounded-2xl border border-slate-800 bg-slate-900 p-5 md:flex-row md:items-center">
+          <p class="text-slate-300"><b>ArchLinux Tweak Tool oynatma listesi</b>: Erik Dubois YouTube kanalındaki eğitimler, izlemesi ücretsiz, hesap gerekmez.</p>
+          <div class="shrink-0"><a href="https://www.youtube.com/playlist?list=PLlloYVGq5pS5nvFc_LYRE82Gh3XWA6rVH" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">Oynatma listesini açın</a></div>
         </div>
       </section>
-
-      <!-- ── Gallery ────────────────────────────────────────────── -->
-      <section id="gallery" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Galeri</p>
-          <h2>Yüklemeden önce görün</h2>
-          <p class="lead">
-            Bu yirmi dördün hepsi çalışan uygulamadaki gerçek sayfalardır. Tam boyutta açmak için bir ekran görüntüsünü seçin, ardından gezinmek için ok tuşlarını kullanın.
-          </p>
-
-          <div class="shot-grid" id="shot-grid">
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="0" aria-label="Ekran görüntüsünü tam boyutta açın: Yapay Zekâ Araçları"><img src="../assets/screenshots/att1.webp" alt="ATT sayfası: Yapay Zekâ Araçları" width="1280" height="686" loading="lazy" /></button><figcaption>Yapay Zekâ Araçları</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="1" aria-label="Ekran görüntüsünü tam boyutta açın: Otomatik başlatma"><img src="../assets/screenshots/att2.webp" alt="ATT sayfası: Otomatik başlatma" width="1280" height="686" loading="lazy" /></button><figcaption>Otomatik başlatma</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="2" aria-label="Ekran görüntüsünü tam boyutta açın: Masaüstü"><img src="../assets/screenshots/att3.webp" alt="ATT sayfası: Masaüstü" width="1280" height="686" loading="lazy" /></button><figcaption>Masaüstü</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="3" aria-label="Ekran görüntüsünü tam boyutta açın: Fastfetch"><img src="../assets/screenshots/att4.webp" alt="ATT sayfası: Fastfetch" width="1280" height="686" loading="lazy" /></button><figcaption>Fastfetch</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="4" aria-label="Ekran görüntüsünü tam boyutta açın: Simgeler"><img src="../assets/screenshots/att5.webp" alt="ATT sayfası: Simgeler" width="1280" height="686" loading="lazy" /></button><figcaption>Simgeler</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="5" aria-label="Ekran görüntüsünü tam boyutta açın: Çekirdekler"><img src="../assets/screenshots/att6.webp" alt="ATT sayfası: Çekirdekler" width="1280" height="686" loading="lazy" /></button><figcaption>Çekirdekler</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="6" aria-label="Ekran görüntüsünü tam boyutta açın: Yerel ayar"><img src="../assets/screenshots/att7.webp" alt="ATT sayfası: Yerel ayar" width="1280" height="686" loading="lazy" /></button><figcaption>Yerel ayar</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="7" aria-label="Ekran görüntüsünü tam boyutta açın: Günlük kaydı"><img src="../assets/screenshots/att8.webp" alt="ATT sayfası: Günlük kaydı" width="1280" height="686" loading="lazy" /></button><figcaption>Günlük kaydı</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="8" aria-label="Ekran görüntüsünü tam boyutta açın: Bakım"><img src="../assets/screenshots/att9.webp" alt="ATT sayfası: Bakım" width="1280" height="686" loading="lazy" /></button><figcaption>Bakım</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="9" aria-label="Ekran görüntüsünü tam boyutta açın: Ağ"><img src="../assets/screenshots/att10.webp" alt="ATT sayfası: Ağ" width="1280" height="686" loading="lazy" /></button><figcaption>Ağ</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="10" aria-label="Ekran görüntüsünü tam boyutta açın: Paketler"><img src="../assets/screenshots/att11.webp" alt="ATT sayfası: Paketler" width="1280" height="686" loading="lazy" /></button><figcaption>Paketler</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="11" aria-label="Ekran görüntüsünü tam boyutta açın: Pacman"><img src="../assets/screenshots/att12.webp" alt="ATT sayfası: Pacman" width="1280" height="686" loading="lazy" /></button><figcaption>Pacman</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="12" aria-label="Ekran görüntüsünü tam boyutta açın: Plymouth"><img src="../assets/screenshots/att13.webp" alt="ATT sayfası: Plymouth" width="1280" height="686" loading="lazy" /></button><figcaption>Plymouth</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="13" aria-label="Ekran görüntüsünü tam boyutta açın: Gizlilik"><img src="../assets/screenshots/att14.webp" alt="ATT sayfası: Gizlilik" width="1280" height="686" loading="lazy" /></button><figcaption>Gizlilik</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="14" aria-label="Ekran görüntüsünü tam boyutta açın: Performans"><img src="../assets/screenshots/att15.webp" alt="ATT sayfası: Performans" width="1280" height="686" loading="lazy" /></button><figcaption>Performans</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="15" aria-label="Ekran görüntüsünü tam boyutta açın: Sddm"><img src="../assets/screenshots/att16.webp" alt="ATT sayfası: Sddm" width="1280" height="686" loading="lazy" /></button><figcaption>Sddm</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="16" aria-label="Ekran görüntüsünü tam boyutta açın: Hizmetler"><img src="../assets/screenshots/att17.webp" alt="ATT sayfası: Hizmetler" width="1280" height="686" loading="lazy" /></button><figcaption>Hizmetler</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="17" aria-label="Ekran görüntüsünü tam boyutta açın: Kabuklar"><img src="../assets/screenshots/att18.webp" alt="ATT sayfası: Kabuklar" width="1280" height="686" loading="lazy" /></button><figcaption>Kabuklar</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="18" aria-label="Ekran görüntüsünü tam boyutta açın: Yazılım"><img src="../assets/screenshots/att19.webp" alt="ATT sayfası: Yazılım" width="1280" height="686" loading="lazy" /></button><figcaption>Yazılım</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="19" aria-label="Ekran görüntüsünü tam boyutta açın: Sistem"><img src="../assets/screenshots/att20.webp" alt="ATT sayfası: Sistem" width="1280" height="686" loading="lazy" /></button><figcaption>Sistem</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="20" aria-label="Ekran görüntüsünü tam boyutta açın: Themer"><img src="../assets/screenshots/att21.webp" alt="ATT sayfası: Themer" width="1280" height="686" loading="lazy" /></button><figcaption>Themer</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="21" aria-label="Ekran görüntüsünü tam boyutta açın: Arc temaları"><img src="../assets/screenshots/att22.webp" alt="ATT sayfası: Arc temaları" width="1280" height="686" loading="lazy" /></button><figcaption>Arc temaları</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="22" aria-label="Ekran görüntüsünü tam boyutta açın: Kullanıcı"><img src="../assets/screenshots/att23.webp" alt="ATT sayfası: Kullanıcı" width="1280" height="686" loading="lazy" /></button><figcaption>Kullanıcı</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="23" aria-label="Ekran görüntüsünü tam boyutta açın: Duvar kâğıdı"><img src="../assets/screenshots/att24.webp" alt="ATT sayfası: Duvar kâğıdı" width="1280" height="686" loading="lazy" /></button><figcaption>Duvar kâğıdı</figcaption></figure>
-          </div>
+      <section id="support" class="mx-auto max-w-7xl scroll-mt-20 px-6 pb-20 pt-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">ATT'yi kullandığınız için teşekkürler</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT ücretsizdir ve ücretsiz kalacak; bu değişmeyecek. Size zaman kazandırdıysa ya da bir şey öğrettiyse ve katkıda bulunmak isterseniz, işte yolları. Hiçbir şekilde baskı yok: ücretsiz kısım sizin, siz de bunlar olmadan aynı ölçüde hoş geldiniz.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">GitHub Sponsors</h3><p class="mt-2 text-slate-300">İşlem ücretleri karşılanıyor, bu yüzden neredeyse tamamı geliştirmeye gidiyor.</p></a>
+          <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">Ko-fi</h3><p class="mt-2 text-slate-300">Bahşişlerden platform payı alınmaz: canınız istediğinde tek seferlik bir kahve.</p></a>
+          <a href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">PayPal</h3><p class="mt-2 text-slate-300">Doğrudan tek seferlik bir bağış, yalnızca ödeme işleme ücreti kesilir.</p></a>
+          <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">Patreon</h3><p class="mt-2 text-slate-300">Aylık üyelik: tam kurs serisi, sıradaki konuya oy hakkı ve üye topluluğu.</p></a>
+          <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">Ya da bunun yerine katkıda bulunun</h3><p class="mt-2 text-slate-300">Hata raporları, desteklememiz gereken bir dağıtım, bir çekme isteği: hepsi aynı derecede değerlidir.</p></a>
         </div>
-      </section>
-
-      <!-- ── Watch ──────────────────────────────────────────────── -->
-      <section id="watch" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">İzleyin</p>
-          <h2>Birinin kullanışını görmeyi mi tercih edersiniz?</h2>
-          <p class="lead">
-            ATT'yi sayfa sayfa gezen tam bir oynatma listesi var: her sayfanın ne yaptığı, neden öyle yaptığı ve altındaki komutlar. İzleyerek daha iyi öğreniyorsanız oradan başlayın.
-          </p>
-          <div class="watch-card">
-            <p><b>ArchLinux Tweak Tool oynatma listesi</b>: Erik Dubois YouTube kanalındaki eğitimler, izlemesi ücretsiz, hesap gerekmez.</p>
-            <a href="https://www.youtube.com/playlist?list=PLlloYVGq5pS5nvFc_LYRE82Gh3XWA6rVH" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>
-              Oynatma listesini açın
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── Support ────────────────────────────────────────────── -->
-      <section id="support" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Destek olun</p>
-          <h2>ATT'yi kullandığınız için teşekkürler</h2>
-          <p class="lead">
-            ATT ücretsizdir ve ücretsiz kalacak; bu değişmeyecek. Size zaman kazandırdıysa ya da bir şey öğrettiyse ve katkıda bulunmak isterseniz, işte yolları. Hiçbir şekilde baskı yok: ücretsiz kısım sizin, siz de bunlar olmadan aynı ölçüde hoş geldiniz.
-          </p>
-
-          <div class="fund-grid">
-            <a class="fund-card" href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer">
-              <b>GitHub Sponsors</b>
-              <span>İşlem ücretleri karşılanıyor, bu yüzden neredeyse tamamı geliştirmeye gidiyor.</span>
-            </a>
-            <a class="fund-card" href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">
-              <b>Ko-fi</b>
-              <span>Bahşişlerden platform payı alınmaz: canınız istediğinde tek seferlik bir kahve.</span>
-            </a>
-            <a class="fund-card" href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer">
-              <b>PayPal</b>
-              <span>Doğrudan tek seferlik bir bağış, yalnızca ödeme işleme ücreti kesilir.</span>
-            </a>
-            <a class="fund-card" href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">
-              <b>Patreon</b>
-              <span>Aylık üyelik: tam kurs serisi, sıradaki konuya oy hakkı ve üye topluluğu.</span>
-            </a>
-            <a class="fund-card" href="https://www.youtube.com/@ErikDubois/join" target="_blank" rel="noopener noreferrer">
-              <b>YouTube kanal üyeliği</b>
-              <span>Aynı üyelik, zaten YouTube'daysanız. Aynı kademeler, aynı avantajlar.</span>
-            </a>
-            <a class="fund-card" href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer">
-              <b>Ya da bunun yerine katkıda bulunun</b>
-              <span>Hata raporları, desteklememiz gereken bir dağıtım, bir çekme isteği: hepsi aynı derecede değerlidir.</span>
-            </a>
-          </div>
-
-          <p class="lead" style="margin-top:2rem;">
-            <b>Brad Heffernan</b>, <b>Erik Dubois</b> ve <b>Cameron Percival</b> tarafından, şimdiye kadar hata bildiren herkesle birlikte geliştirildi.
-          </p>
-        </div>
+        <p class="mt-8 max-w-3xl text-slate-300"><b>Brad Heffernan</b>, <b>Erik Dubois</b> ve <b>Cameron Percival</b> tarafından, şimdiye kadar hata bildiren herkesle birlikte geliştirildi.</p>
       </section>
     </main>
 
-    <!-- ── Lightbox ─────────────────────────────────────────────── -->
-    <dialog class="lightbox" id="lightbox" aria-label="Ekran görüntüsü görüntüleyici">
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-bar">
-        <div>
-          <span class="lightbox-caption" id="lightbox-caption"></span>
-          <span class="lightbox-count" id="lightbox-count"></span>
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-7xl px-6 py-12">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <a href="index.html" class="inline-flex items-center gap-2" aria-label="ArchLinux Tweak Tool ana sayfası">
+              <img src="../assets/branding/logo-96.webp" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
+              <span class="text-lg font-semibold tracking-tight text-white">ArchLinux Tweak Tool</span>
+            </a>
+            <p class="mt-3 text-sm text-slate-400">Erik Dubois tarafından hazırlanan, Arch tabanlı sistemler için bir GTK4 aracı.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Bu sayfada</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="#features" class="hover:text-white">Özellikler</a></li>
+            <li><a href="#install" class="hover:text-white">Yükleyin</a></li>
+            <li><a href="#gallery" class="hover:text-white">Galeri</a></li>
+            <li><a href="#watch" class="hover:text-white">İzleyin</a></li>
+            <li><a href="#support" class="hover:text-white">Destek olun</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Bizden daha fazlası</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">Kiro</a></li>
+              <li><a href="https://kiroproject.be/kirotux.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">KiroTux</a></li>
+              <li><a href="https://kirodubes.github.io/ohmychadwm/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ohmychadwm</a></li>
+              <li><a href="https://www.erikdubois.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">erikdubois.be</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Destek olun</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a></li>
+              <li><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">YouTube</a></li>
+              <li><a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ko-fi</a></li>
+              <li><a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="hover:text-white">Patreon</a></li>
+              <li><a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Sponsors</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="lightbox-nav">
-          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Önceki ekran görüntüsü">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Sonraki ekran görüntüsü">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-          <button type="button" class="icon-btn" id="lightbox-close" aria-label="Görüntüleyiciyi kapat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-      </div>
-    </dialog>
-
-    <script>
-      // Gallery lightbox — no dependencies. Reads the thumbnails already in the
-      // DOM so the markup stays the single source of truth for order/captions.
-      (() => {
-        const dialog = document.getElementById('lightbox');
-        const img = document.getElementById('lightbox-img');
-        const caption = document.getElementById('lightbox-caption');
-        const count = document.getElementById('lightbox-count');
-        const buttons = [...document.querySelectorAll('.shot-btn')];
-        const shots = buttons.map(btn => {
-          const thumb = btn.firstElementChild;
-          return { src: thumb.getAttribute('src'), alt: thumb.alt, caption: btn.closest('.shot').querySelector('figcaption').textContent };
-        });
-
-        let index = 0;
-        let opener = null;
-
-        function show(i) {
-          index = (i + shots.length) % shots.length;
-          const shot = shots[index];
-          img.src = shot.src;
-          img.alt = shot.alt;
-          caption.textContent = shot.caption;
-          count.textContent = ` ${index + 1} / ${shots.length}`;
-        }
-
-        buttons.forEach((btn, i) => btn.addEventListener('click', () => {
-          opener = btn;
-          show(i);
-          dialog.showModal();
-        }));
-
-        document.getElementById('lightbox-prev').addEventListener('click', () => show(index - 1));
-        document.getElementById('lightbox-next').addEventListener('click', () => show(index + 1));
-        document.getElementById('lightbox-close').addEventListener('click', () => dialog.close());
-
-        dialog.addEventListener('keydown', e => {
-          if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
-          if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
-        });
-
-        // Clicking the backdrop closes: the dialog element itself is the backdrop
-        // area, its children are the content.
-        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-
-        dialog.addEventListener('close', () => { if (opener) opener.focus(); });
-      })();
-    </script>
-
-    <a href="#top" class="to-top" id="to-top" hidden aria-label="Başa dön">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-      <span>Yukarı</span>
-    </a>
-
-    <script>
-      // Back-to-top — a plain #top anchor, so the jump works without JS and
-      // uses the page's own smooth scrolling. JS only reveals it once the
-      // reader is past the hero.
-      (() => {
-        const link = document.getElementById('to-top');
-        const toggle = () => { link.hidden = window.scrollY < 600; };
-        toggle();
-        window.addEventListener('scroll', toggle, { passive: true });
-      })();
-    </script>
-
-    <!-- ── Footer ───────────────────────────────────────────────── -->
-    <!-- KIRO:FOOTER START — managed by Kiro-HQ/propagate-web-shared.sh; do not edit by hand -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>&copy; 2026 ArchLinux Tweak Tool &middot; Erik Dubois tarafından geliştirildi</span>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer">kiroproject.be</a>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://github.com/kirodubes/kiro-discussions/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+        <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool</div>
       </div>
     </footer>
-    <!-- KIRO:FOOTER END -->
+
+    <!-- Back to top -->
+    <button type="button" data-back-to-top aria-label="Başa dön" style="display:none"
+            class="fixed bottom-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+
+    <!-- Accessibility controls (floating) -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button type="button" data-a11y-menu aria-label="Erişilebilirlik seçenekleri" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/>
+        </svg>
+      </button>
+      <div id="a11y-menu" class="absolute bottom-14 right-0 hidden w-56 rounded-xl border border-slate-800 bg-slate-900 p-3 shadow-xl shadow-black/40">
+        <p class="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-accent-400">Erişilebilirlik</p>
+        <button type="button" data-a11y-toggle="large" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Daha büyük metin</span><span data-a11y-state class="text-xs font-medium text-slate-400">Kapalı</span>
+        </button>
+        <button type="button" data-a11y-toggle="contrast" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Yüksek karşıtlık</span><span data-a11y-state class="text-xs font-medium text-slate-400">Kapalı</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Picture viewer -->
+    <div id="zoom-overlay"
+         role="dialog" aria-modal="true" aria-label="Görsel önizlemesi"
+         class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm">
+      <!-- Close on backdrop click -->
+      <div class="absolute inset-0 cursor-zoom-out" id="zoom-backdrop"></div>
+      <!-- Image -->
+      <img id="zoom-image" src="" alt=""
+           class="relative m-auto block max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl shadow-black/50 select-none pointer-events-none" />
+      <!-- Prev -->
+      <button type="button" id="zoom-prev" aria-label="Önceki görsel"
+              class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <!-- Next -->
+      <button type="button" id="zoom-next" aria-label="Sonraki görsel"
+              class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+      <!-- Close -->
+      <button type="button" id="zoom-close" aria-label="Kapat"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-400 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <!-- Counter -->
+      <p id="zoom-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-slate-400"></p>
+    </div>
+    <script src="../assets/js/site.js" defer></script>
   </body>
 </html>

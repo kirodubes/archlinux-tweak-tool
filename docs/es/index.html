@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="es">
+<!-- The English source. After a change: ../website-css.sh and ../website-i18n.py, see README.md -->
+<html lang="es" class="scroll-smooth scroll-pt-20">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ArchLinux Tweak Tool | ajusta tu sistema Arch sin usar la terminal</title>
     <meta name="description" content="ArchLinux Tweak Tool (ATT) es una aplicación GTK4 para sistemas basados en Arch: 31 páginas que cubren escritorios, kernels, Plymouth, SDDM, temas, paquetes, servicios, rendimiento y mantenimiento. Gratuita, abierta y nunca una caja negra." />
-    <meta name="theme-color" content="#242933" />
+    <meta name="theme-color" content="#0f172a" />
     <link rel="canonical" href="https://kirodubes.github.io/archlinux-tweak-tool/es/" />
     <!-- i18n:alternates -->
     <link rel="alternate" hreflang="en" href="https://kirodubes.github.io/archlinux-tweak-tool/" />
@@ -41,589 +42,376 @@
     <meta name="twitter:title" content="ArchLinux Tweak Tool | ajusta tu sistema Arch sin usar la terminal" />
     <meta name="twitter:description" content="Una herramienta GTK4 para sistemas basados en Arch, de Erik Dubois." />
     <meta name="twitter:image" content="https://kirodubes.github.io/archlinux-tweak-tool/assets/screenshots/att21.webp" />
-
-    <!-- ============================================================
-         Accent palette — visitor-switchable (mirrors kiro-website).
-         Boots before paint so the chosen colour never flashes.
-         The CSS tokens (--accent-200..500) live in css/style.css.
-         ============================================================ -->
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <!-- Before the first paint: colours, dark or light, and accessibility choices of this visitor. The rest is in assets/js/site.js -->
     <script>
-      const DEFAULT_ACCENT = 'sky';
+      const DEFAULT_ACCENT = 'gold';
 
-      // RGB triplets (space-separated) — required by rgb(... / <alpha>) usage.
       const PALETTES = {
-        sky:     { 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
-        gold:    { 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
-        emerald: { 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
-        violet:  { 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
-        rose:    { 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        sky:     { ink: '#075985', 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
+        gold:    { ink: '#92400e', 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
+        emerald: { ink: '#065f46', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
+        violet:  { ink: '#5b21b6', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
+        rose:    { ink: '#9f1239', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        orange:  { ink: '#9a3412', 200: '254 215 170', 300: '253 186 116', 400: '251 146 60',  500: '249 115 22' },
+        lime:    { ink: '#3f6212', 200: '217 249 157', 300: '190 242 100', 400: '163 230 53',  500: '132 204 22' },
+        cyan:    { ink: '#155e75', 200: '165 243 252', 300: '103 232 249', 400: '34 211 238',  500: '6 182 212'  },
+        pink:    { ink: '#9d174d', 200: '251 207 232', 300: '249 168 212', 400: '244 114 182', 500: '236 72 153' },
+        silver:  { ink: '#334155', 200: '241 245 249', 300: '226 232 240', 400: '203 213 225', 500: '148 163 184' },
+        dawn:    { ink: '#3f4a66', 200: '211 218 235', 300: '178 188 214', 400: '143 156 191', 500: '86 98 130'   }, // the colour of the Arc-Dawn theme
+        mauve:   { ink: '#574466', 200: '226 215 234', 300: '203 186 215', 400: '178 156 194', 500: '115 95 130'  },
       };
+
+      const DEEP = ['dawn', 'mauve']; // dark colours: white text on a filled button, see css/style.css
 
       function applyAccent(name) {
         const p = PALETTES[name];
         if (!p) return;
         for (const [k, v] of Object.entries(p)) {
-          document.documentElement.style.setProperty(`--accent-${k}`, v);
+          document.documentElement.style.setProperty(`--accent-${k}`, v); // --accent-ink = accent as text in the light look
         }
-        try { localStorage.setItem('att-accent', name); } catch (e) { /* private mode */ }
+        document.documentElement.classList.toggle('accent-deep', DEEP.includes(name));
+        try { localStorage.setItem('kiro-accent', name); } catch (e) { /* private mode */ }
         document.querySelectorAll('[data-accent]').forEach(btn => {
           btn.setAttribute('aria-pressed', btn.dataset.accent === name ? 'true' : 'false');
         });
       }
-
-      const saved = (() => { try { return localStorage.getItem('att-accent'); } catch (e) { return null; } })();
-      applyAccent(saved && PALETTES[saved] ? saved : DEFAULT_ACCENT);
-
-      // Base theme — the surface palette, independent of the accent above.
-      // 'slate' is the house look; the others are defined in css/att.css.
-      const THEMES = ['nordic', 'slate', 'carbon', 'ember', 'sepia', 'paper'];
-      // Light grounds share one set of component overrides in css/att.css,
-      // keyed off data-mode rather than each theme name.
-      const LIGHT_THEMES = ['paper', 'sepia'];
-      const DEFAULT_THEME = 'nordic';
-
-      function applyTheme(name) {
-        if (!THEMES.includes(name)) return;
-        document.documentElement.setAttribute('data-theme', name);
-        document.documentElement.setAttribute('data-mode', LIGHT_THEMES.includes(name) ? 'light' : 'dark');
-        try { localStorage.setItem('att-theme', name); } catch (e) { /* private mode */ }
-        const select = document.getElementById('theme-select');
-        if (select) select.value = name;
-      }
-
-      const savedTheme = (() => { try { return localStorage.getItem('att-theme'); } catch (e) { return null; } })();
-      applyTheme(THEMES.includes(savedTheme) ? savedTheme : DEFAULT_THEME);
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const select = document.getElementById('theme-select');
-        select.value = document.documentElement.getAttribute('data-theme');
-        select.addEventListener('change', e => applyTheme(e.target.value));
-      });
-
-      // Click delegation — accent swatches and copy buttons in one pass.
-      document.addEventListener('click', async e => {
-        const accentBtn = e.target.closest('[data-accent]');
-        if (accentBtn) { applyAccent(accentBtn.dataset.accent); return; }
-
-        const copyBtn = e.target.closest('[data-copy]');
-        if (copyBtn) {
-          try {
-            await navigator.clipboard.writeText(copyBtn.dataset.copy);
-            const original = copyBtn.textContent;
-            copyBtn.textContent = '¡Copiado!';
-            setTimeout(() => { copyBtn.textContent = original; }, 1500);
-          } catch (err) {
-            console.error('Clipboard write failed:', err);
-          }
-        }
-      });
+      (function () {
+        const root = document.documentElement;
+        const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        const saved = read('kiro-accent');
+        applyAccent(PALETTES[saved] ? saved : DEFAULT_ACCENT);
+        // Dark is the first look, as on kiroproject.be; light only when the visitor chose the sun.
+        if (read('kiro-theme') === 'light') root.classList.add('light');
+        if (read('kiro-a11y-large') === '1') root.classList.add('a11y-large');
+        if (read('kiro-a11y-contrast') === '1') root.classList.add('a11y-contrast');
+      })();
     </script>
-
     <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/att.css" />
   </head>
 
-  <body>
-    <a href="#main-content" class="skip-link">Ir al contenido</a>
-
-    <!-- ── Header ───────────────────────────────────────────────── -->
-    <header class="site-header" id="top">
-      <div class="container header-bar">
-        <a href="#top" class="brand" aria-label="Inicio de ArchLinux Tweak Tool">
-          <img src="../assets/branding/logo.png" alt="" width="28" height="28" />
-          <span>ArchLinux Tweak Tool</span>
-        </a>
-        <div class="header-right">
-          <nav class="nav" aria-label="Principal">
-            <a href="#features">Funciones</a>
-            <a href="#install">Instalación</a>
-            <a href="#gallery">Galería</a>
-            <a href="#watch">Ver</a>
-            <a href="#support">Apoyar</a>
+  <!-- data-t-...: the words that site.js shows; website-i18n.py translates them -->
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased"
+        data-t-on="Activado" data-t-off="Desactivado" data-t-copied="Copiado" data-t-by-hand="Selecciónalo y cópialo manualmente"
+        data-t-to-dark="Cambia al tema oscuro" data-t-to-light="Cambia al tema claro">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950">
+      Ir al contenido
+    </a>
+    <header id="top" class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="inline-flex shrink-0 items-center gap-2 text-xl font-semibold tracking-tight text-white" aria-label="Inicio de ArchLinux Tweak Tool">
+            <img src="../assets/branding/logo-96.webp" alt="" class="h-8 w-8 object-contain" width="32" height="32" />
+            <span class="hidden sm:inline lg:hidden xl:inline">ArchLinux Tweak Tool</span>
+          </a>
+          <nav aria-label="Menú principal" class="hidden gap-6 whitespace-nowrap text-base text-slate-300 lg:flex">
+            <a href="#features" class="hover:text-white">Funciones</a>
+            <a href="#install" class="hover:text-white">Instalación</a>
+            <a href="#gallery" class="hover:text-white">Galería</a>
+            <a href="#watch" class="hover:text-white">Ver</a>
+            <a href="#support" class="hover:text-white">Apoyar</a>
+            <a href="https://kiroproject.be" class="hover:text-white">Kiro</a>
           </nav>
-
-          <div class="support" aria-label="Apoyar a Erik Dubois">
-            <a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-sponsor" aria-label="Patrocinar en GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span class="label">Patrocinar</span>
-            </a>
-            <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-kofi" aria-label="Apoyar en Ko-fi">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M16 11h2a3 3 0 0 1 0 6h-2"/><path d="M8 4v2"/><path d="M11 3v3"/><path d="M14 4v2"/></svg>
-              <span class="label">Ko-fi</span>
-            </a>
-            <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer"
-               class="pill pill-patreon" aria-label="Únete en Patreon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.4 3.2c-3.9 0-7 3.1-7 7s3.1 7 7 7 7-3.2 7-7-3.1-7-7-7zM2 20.8h3.4V3.2H2v17.6z"/></svg>
-              <span class="label">Patreon</span>
-            </a>
-            <a href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-paypal" aria-label="Donar con PayPal">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.1 21.3H3.9c-.4 0-.7-.4-.6-.8L6.1 3.4c.1-.4.4-.6.8-.6h6.4c3.3 0 5.5 1.7 5 5-.5 3.6-3.2 5.4-6.8 5.4H9.2l-1.3 7.5c0 .3-.4.6-.8.6zm5.6-15.1H10L9.1 11h1.9c2 0 3.6-.8 3.9-2.6.2-1.6-.7-2.2-2.2-2.2z"/><path d="M18.9 8.5c.3 2.9-1.9 5.4-5.4 5.4h-1.7l-1.1 6.4c0 .3.2.6.5.6h2.6c.3 0 .6-.2.7-.6l.9-5.2h1.5c3 0 5.3-1.5 5.7-4.6.2-1.4-.4-2.4-1.4-3-.7-.4-1.5-.6-2.3-.6z" opacity=".55"/></svg>
-              <span class="label">PayPal</span>
-            </a>
-          </div>
-
+        </div>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="#install" class="mr-2 hidden rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-accent-400 sm:inline-flex">Instalar ATT</a>
           <!-- i18n:switch -->
-          <details class="lang-menu">
-            <summary aria-label="Language" title="Language">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span>ES</span>
+          <details class="relative" data-lang-menu>
+            <summary aria-label="Language" title="Language"
+                     class="inline-flex cursor-pointer list-none items-center gap-1 rounded-md px-2 py-1.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-white [&::-webkit-details-marker]:hidden">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span class="text-xs font-semibold">ES</span>
             </summary>
-            <div class="lang-list">
-              <a href="../index.html" lang="en" hreflang="en">English</a>
-              <a href="../nl/index.html" lang="nl" hreflang="nl">Nederlands</a>
-              <a href="../de/index.html" lang="de" hreflang="de">Deutsch</a>
-              <a href="index.html" lang="es" hreflang="es" aria-current="page">Español</a>
-              <a href="../ru/index.html" lang="ru" hreflang="ru">Русский</a>
-              <a href="../fr/index.html" lang="fr" hreflang="fr">Français</a>
-              <a href="../pt-br/index.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
-              <a href="../it/index.html" lang="it" hreflang="it">Italiano</a>
-              <a href="../hu/index.html" lang="hu" hreflang="hu">Magyar</a>
-              <a href="../tr/index.html" lang="tr" hreflang="tr">Türkçe</a>
-              <a href="../pl/index.html" lang="pl" hreflang="pl">Polski</a>
-              <a href="../ro/index.html" lang="ro" hreflang="ro">Română</a>
-              <a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a>
-              <a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+            <div class="absolute right-0 z-50 mt-2 min-w-[9rem] rounded-lg border border-slate-800 bg-slate-900 p-2 text-sm text-slate-300 shadow-lg shadow-black/30">
+              <a href="../index.html" lang="en" hreflang="en" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">English</a>
+              <a href="../nl/index.html" lang="nl" hreflang="nl" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Nederlands</a>
+              <a href="../de/index.html" lang="de" hreflang="de" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Deutsch</a>
+              <a href="index.html" lang="es" hreflang="es" aria-current="page" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white font-semibold text-accent-300">Español</a>
+              <a href="../ru/index.html" lang="ru" hreflang="ru" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Русский</a>
+              <a href="../fr/index.html" lang="fr" hreflang="fr" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Français</a>
+              <a href="../pt-br/index.html" lang="pt-BR" hreflang="pt-BR" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Português (Brasil)</a>
+              <a href="../it/index.html" lang="it" hreflang="it" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Italiano</a>
+              <a href="../hu/index.html" lang="hu" hreflang="hu" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Magyar</a>
+              <a href="../tr/index.html" lang="tr" hreflang="tr" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Türkçe</a>
+              <a href="../pl/index.html" lang="pl" hreflang="pl" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Polski</a>
+              <a href="../ro/index.html" lang="ro" hreflang="ro" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">Română</a>
+              <a href="../ja/index.html" lang="ja" hreflang="ja" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">日本語</a>
+              <a href="../zh/index.html" lang="zh-Hans" hreflang="zh-Hans" class="block whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">简体中文</a>
             </div>
           </details>
           <!-- /i18n:switch -->
-
-          <label class="theme-picker">
-            <span class="visually-hidden">Tema</span>
-            <select id="theme-select" class="theme-select" aria-label="Tema de la página">
-              <option value="nordic">Nordic</option>
-              <option value="slate">Slate</option>
-              <option value="carbon">Carbon</option>
-              <option value="ember">Ember</option>
-              <option value="sepia">Sepia (claro)</option>
-              <option value="paper">Paper (claro)</option>
-            </select>
-          </label>
-
-          <div class="swatches" role="group" aria-label="Color de acento">
-            <button class="swatch" data-accent="sky" aria-pressed="true" title="Azul cielo" aria-label="Acento azul cielo" style="background:#38bdf8"></button>
-            <button class="swatch" data-accent="gold" aria-pressed="false" title="Dorado" aria-label="Acento dorado" style="background:#fbbf24"></button>
-            <button class="swatch" data-accent="emerald" aria-pressed="false" title="Esmeralda" aria-label="Acento esmeralda" style="background:#34d399"></button>
-            <button class="swatch" data-accent="violet" aria-pressed="false" title="Violeta" aria-label="Acento violeta" style="background:#a78bfa"></button>
-            <button class="swatch" data-accent="rose" aria-pressed="false" title="Rosa" aria-label="Acento rosa" style="background:#fb7185"></button>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Tema claro" title="Tema claro u oscuro"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+            <svg class="kiro-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="kiro-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <!-- Accent palette switcher (collapsed into a menu) -->
+          <div class="relative">
+            <button type="button" data-accent-menu aria-label="Elegir color de acento" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+              </svg>
+            </button>
+            <div id="accent-menu" class="absolute right-0 z-50 mt-2 hidden rounded-lg border border-slate-800 bg-slate-900 p-2 shadow-lg shadow-black/30">
+              <div class="grid w-max grid-cols-6 gap-2" role="group" aria-label="Color de acento">
+                <button type="button" data-accent="gold"    aria-label="Acento dorado"    style="background-color: #fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="orange"  aria-label="Acento naranja"  style="background-color: #fb923c" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="rose"    aria-label="Acento rosa"    style="background-color: #fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="pink"    aria-label="Acento fucsia"    style="background-color: #f472b6" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="violet"  aria-label="Acento violeta"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="mauve"   aria-label="Acento malva"   style="background-color: #735f82" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="sky"     aria-label="Acento azul cielo"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="cyan"    aria-label="Acento cian"    style="background-color: #22d3ee" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="emerald" aria-label="Acento esmeralda" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="lime"    aria-label="Acento lima"    style="background-color: #a3e635" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="silver"  aria-label="Acento plateado"  style="background-color: #cbd5e1" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="dawn"    aria-label="Acento Arc-Dawn" style="background-color: #566282" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+              </div>
+            </div>
           </div>
+          <button type="button" data-menu-toggle aria-label="Abrir o cerrar el menú de navegación" aria-expanded="false" aria-controls="mobile-menu"
+                  class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
         </div>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-slate-800 lg:hidden">
+        <nav aria-label="Menú principal, pantallas pequeñas" class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-3 text-base text-slate-300">
+            <a href="#install" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white font-semibold text-accent-300">Instalar ATT</a>
+            <a href="#features" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Funciones</a>
+            <a href="#install" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Instalación</a>
+            <a href="#gallery" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Galería</a>
+            <a href="#watch" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Ver</a>
+            <a href="#support" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Apoyar</a>
+            <a href="https://kiroproject.be" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Kiro</a>
+        </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- ── Hero ───────────────────────────────────────────────── -->
-      <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="container hero-inner">
-          <a class="badge" href="#features">
-            <span class="dot" aria-hidden="true"><span class="ping"></span><span class="core"></span></span> GTK4 &middot; 31 páginas &middot; Sistemas basados en Arch
-          </a>
-          <h1>Ajusta tu sistema Arch<br /><span class="accent">sin usar la terminal</span></h1>
-          <p class="lead">
-            Sabes lo que quieres que haga tu sistema: otro kernel, una pantalla de inicio de sesión más bonita, un tema que combine, servicios ordenados. ATT lo reúne todo en una sola ventana y te dice exactamente qué va a hacer antes de hacerlo. Nada oculto, nada de magia, y los comandos siguen siendo tuyos para aprender.
-          </p>
-          <div class="cta-row">
-            <a href="#install" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-              Instalar ATT
-            </a>
-            <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.570 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.05 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.92-2.34 4.79-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.05 10.05 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-              Código fuente en GitHub
-            </a>
+      <section class="mx-auto max-w-7xl px-6 pb-12 pt-14 sm:pt-20">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div class="min-w-0">
+            <p class="font-semibold text-accent-300">GTK4 &middot; 31 páginas &middot; Sistemas basados en Arch</p>
+            <h1 class="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl xl:text-6xl">Ajusta tu sistema Arch<br /><span class="accent">sin usar la terminal</span></h1>
+            <p class="mt-6 text-lg text-slate-300">Sabes lo que quieres que haga tu sistema: otro kernel, una pantalla de inicio de sesión más bonita, un tema que combine, servicios ordenados. ATT lo reúne todo en una sola ventana y te dice exactamente qué va a hacer antes de hacerlo. Nada oculto, nada de magia, y los comandos siguen siendo tuyos para aprender.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="#install" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">Instalar ATT</a><a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold border border-slate-700 text-white hover:bg-slate-800">Código fuente en GitHub</a></div>
+            <p class="mt-5 text-slate-400">Gratuito y abierto &middot; se instala desde <code class="chip">nemesis_repo</code> &middot; funciona en Arch y en sistemas basados en Arch</p>
           </div>
-          <p class="hero-foot">Gratuito y abierto &middot; se instala desde <code class="chip">nemesis_repo</code> &middot; funciona en Arch y en sistemas basados en Arch</p>
+          <img src="../assets/screenshots/att-hero.webp" alt="ArchLinux Tweak Tool" width="1100" height="920" fetchpriority="high" class="w-full rounded-2xl border border-slate-800 shadow-2xl shadow-black/30" />
         </div>
       </section>
-
-      <!-- ── Why ATT ────────────────────────────────────────────── -->
-      <section id="why" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Por qué ATT</p>
-          <h2>Nunca una caja negra</h2>
-          <p class="lead">
-            Lo más frustrante de una herramienta del sistema es no saber qué le hizo a tu equipo. ATT está construido al revés: cada acción se explica a sí misma, y la salida de la consola está ahí para que la leas, aprendas de ella y la ejecutes tú mismo la próxima vez.
-          </p>
-
-          <ul class="promise">
-            <li>
-              <b>Antes</b>
-              <span>Ves qué va a cambiar una acción, en un diálogo de confirmación o en una etiqueta clara, antes de que se toque nada.</span>
-            </li>
-            <li>
-              <b>Durante</b>
-              <span>Lo ves ocurrir: el progreso, el paso actual y la salida de la consola en directo mientras se ejecuta.</span>
-            </li>
-            <li>
-              <b>Después</b>
-              <span>Recibes un resumen de lo que realmente cambió: archivos escritos, paquetes instalados, servicios modificados.</span>
-            </li>
-          </ul>
-
-          <div class="stat-row">
-            <div class="stat"><span class="value">31</span><span class="label">páginas de ajustes</span></div>
-            <div class="stat"><span class="value">1</span><span class="label">comando para instalar</span></div>
-            <div class="stat"><span class="value">GTK4</span><span class="label">nativa, Python 3</span></div>
-            <div class="stat"><span class="value">Gratis</span><span class="label">y de código abierto</span></div>
-          </div>
+      <section id="why" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Nunca una caja negra</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Lo más frustrante de una herramienta del sistema es no saber qué le hizo a tu equipo. ATT está construido al revés: cada acción se explica a sí misma, y la salida de la consola está ahí para que la leas, aprendas de ella y la ejecutes tú mismo la próxima vez.</p>
+        <ol class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <li class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-accent-300">Antes</h3><p class="mt-2 text-slate-300">Ves qué va a cambiar una acción, en un diálogo de confirmación o en una etiqueta clara, antes de que se toque nada.</p></li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-accent-300">Durante</h3><p class="mt-2 text-slate-300">Lo ves ocurrir: el progreso, el paso actual y la salida de la consola en directo mientras se ejecuta.</p></li>
+          <li class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-accent-300">Después</h3><p class="mt-2 text-slate-300">Recibes un resumen de lo que realmente cambió: archivos escritos, paquetes instalados, servicios modificados.</p></li>
+        </ol>
+        <div class="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">31</p><p class="text-slate-400">páginas de ajustes</p></div>
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">1</p><p class="text-slate-400">comando para instalar</p></div>
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">GTK4</p><p class="text-slate-400">nativa, Python 3</p></div>
+          <div class="border-l-4 border-accent-500 pl-4"><p class="text-2xl font-bold text-white sm:text-3xl">Gratis</p><p class="text-slate-400">y de código abierto</p></div>
         </div>
       </section>
-
-      <!-- ── Features ───────────────────────────────────────────── -->
-      <section id="features" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Funciones</p>
-          <h2>Todo en una sola ventana</h2>
-          <p class="lead">
-            Treinta y una páginas en la barra lateral, cada una un trabajo que de otro modo harías a mano entre media docena de archivos de configuración. Esto es lo que obtienes.
-          </p>
-
-          <div class="pkg-grid">
-            <div class="pkg-card">
-              <h3>Escritorios y gestores de ventanas</h3>
-              <p>Instala y cambia entre entornos de escritorio (KDE, GNOME, Xfce, Hyprland, dwm y más), tanto en sesiones X11 como Wayland.</p>
-              <div class="pages"><span>Escritorio</span><span>Escritorio - Wayland</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Kernels e initramfs</h3>
-              <p>Añade o elimina kernels con un clic. Funciona con mkinitcpio y dracut, y actualiza tus entradas de GRUB por ti.</p>
-              <div class="pages"><span>Kernels</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Pantalla de arranque</h3>
-              <p>Instala y cambia temas de Plymouth, con integración en el gestor de arranque para systemd-boot, GRUB, limine y rEFInd, y una solución para hooks de initramfs rotos.</p>
-              <div class="pages"><span>Plymouth</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Gestor de inicio de sesión</h3>
-              <p>Previsualiza e instala temas de SDDM; define el cursor, el fondo de pantalla, la sesión y las opciones de pantalla, y luego aplica o repara la configuración.</p>
-              <div class="pages"><span>SDDM</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Temas e iconos</h3>
-              <p>Temas de GTK y Plasma, la familia Arc completa y los conjuntos de iconos Neo Candy, Surfn y Horst, o aplica un conjunto coordinado de una vez con Themer.</p>
-              <div class="pages"><span>Themer</span><span>Temas Arc</span><span>Iconos</span><span>Temas Celestial</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Fondos de pantalla</h3>
-              <p>Explora cualquier carpeta y establece tu fondo de pantalla en cada escritorio y gestor de ventanas compatible.</p>
-              <div class="pages"><span>Fondo de pantalla</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Paquetes y pacman</h3>
-              <p>Exporta tus paquetes instalados, impórtalos en un equipo nuevo y ajusta el propio pacman: repositorios, descargas en paralelo y el resto de <code class="chip">pacman.conf</code>.</p>
-              <div class="pages"><span>Paquetes</span><span>Pacman</span><span>Software</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Servicios y autoinicio</h3>
-              <p>Activa o desactiva servicios de systemd y decide qué se ejecuta realmente al iniciar sesión.</p>
-              <div class="pages"><span>Servicios</span><span>Autoinicio</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Rendimiento</h3>
-              <p>Gobernador de CPU, planificador de E/S y los ajustes que deciden si tu equipo se siente rápido o lento.</p>
-              <div class="pages"><span>Rendimiento</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Mantenimiento</h3>
-              <p>Ordena los mirrors más rápidos, elimina paquetes huérfanos, vacía la caché de pacman y quita un archivo de bloqueo obsoleto: las tareas de limpieza, sin las páginas man.</p>
-              <div class="pages"><span>Mantenimiento</span><span>Copia de seguridad</span><span>Btrfs</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Shells y terminal</h3>
-              <p>Cambia tu shell predeterminada entre bash, zsh y fish, y configura el entorno, los temas y los plugins de zsh que la acompañan.</p>
-              <div class="pages"><span>Shells</span><span>Fastfetch</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Sistema y red</h3>
-              <p>Resumen del hardware, servicios en ejecución y diario de un vistazo, además de herramientas de red y recursos compartidos de Samba.</p>
-              <div class="pages"><span>Sistema</span><span>Red</span><span>Registros</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Usuarios, idioma y acceso</h3>
-              <p>Crea y configura cuentas de usuario, establece el idioma, la distribución del teclado y la zona horaria, y activa las opciones de accesibilidad.</p>
-              <div class="pages"><span>Usuario</span><span>Idioma y región</span><span>Accesibilidad</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Privacidad</h3>
-              <p>Bloqueo de anuncios a nivel de DNS con hBlock y un puñado de ajustes que mantienen tu sistema para ti.</p>
-              <div class="pages"><span>Privacidad</span></div>
-            </div>
-            <div class="pkg-card">
-              <h3>Herramientas de IA y extras</h3>
-              <p>Integración de Claude AI para ayudarte con tu propio sistema, instaladores de software de oficina y las herramientas de ISO si creas la tuya.</p>
-              <div class="pages"><span>Herramientas de IA</span><span>Ofimática</span><span>ISO</span></div>
-            </div>
-          </div>
+      <section id="features" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Todo en una sola ventana</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Treinta y una páginas en la barra lateral, cada una un trabajo que de otro modo harías a mano entre media docena de archivos de configuración. Esto es lo que obtienes.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Escritorios y gestores de ventanas</h3><p class="mt-2 text-slate-300">Instala y cambia entre entornos de escritorio (KDE, GNOME, Xfce, Hyprland, dwm y más), tanto en sesiones X11 como Wayland.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Escritorio</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Escritorio - Wayland</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Kernels e initramfs</h3><p class="mt-2 text-slate-300">Añade o elimina kernels con un clic. Funciona con mkinitcpio y dracut, y actualiza tus entradas de GRUB por ti.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Kernels</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Pantalla de arranque</h3><p class="mt-2 text-slate-300">Instala y cambia temas de Plymouth, con integración en el gestor de arranque para systemd-boot, GRUB, limine y rEFInd, y una solución para hooks de initramfs rotos.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Plymouth</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Gestor de inicio de sesión</h3><p class="mt-2 text-slate-300">Previsualiza e instala temas de SDDM; define el cursor, el fondo de pantalla, la sesión y las opciones de pantalla, y luego aplica o repara la configuración.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">SDDM</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Temas e iconos</h3><p class="mt-2 text-slate-300">Temas de GTK y Plasma, la familia Arc completa y los conjuntos de iconos Neo Candy, Surfn y Horst, o aplica un conjunto coordinado de una vez con Themer.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Themer</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Temas Arc</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Iconos</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Temas Celestial</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Fondos de pantalla</h3><p class="mt-2 text-slate-300">Explora cualquier carpeta y establece tu fondo de pantalla en cada escritorio y gestor de ventanas compatible.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Fondo de pantalla</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Paquetes y pacman</h3><p class="mt-2 text-slate-300">Exporta tus paquetes instalados, impórtalos en un equipo nuevo y ajusta el propio pacman: repositorios, descargas en paralelo y el resto de <code class="chip">pacman.conf</code>.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Paquetes</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Pacman</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Software</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Servicios y autoinicio</h3><p class="mt-2 text-slate-300">Activa o desactiva servicios de systemd y decide qué se ejecuta realmente al iniciar sesión.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Servicios</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Autoinicio</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Rendimiento</h3><p class="mt-2 text-slate-300">Gobernador de CPU, planificador de E/S y los ajustes que deciden si tu equipo se siente rápido o lento.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Rendimiento</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Mantenimiento</h3><p class="mt-2 text-slate-300">Ordena los mirrors más rápidos, elimina paquetes huérfanos, vacía la caché de pacman y quita un archivo de bloqueo obsoleto: las tareas de limpieza, sin las páginas man.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Mantenimiento</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Copia de seguridad</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Btrfs</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Shells y terminal</h3><p class="mt-2 text-slate-300">Cambia tu shell predeterminada entre bash, zsh y fish, y configura el entorno, los temas y los plugins de zsh que la acompañan.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Shells</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Fastfetch</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Sistema y red</h3><p class="mt-2 text-slate-300">Resumen del hardware, servicios en ejecución y diario de un vistazo, además de herramientas de red y recursos compartidos de Samba.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Sistema</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Red</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Registros</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Usuarios, idioma y acceso</h3><p class="mt-2 text-slate-300">Crea y configura cuentas de usuario, establece el idioma, la distribución del teclado y la zona horaria, y activa las opciones de accesibilidad.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Usuario</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Idioma y región</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Accesibilidad</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Privacidad</h3><p class="mt-2 text-slate-300">Bloqueo de anuncios a nivel de DNS con hBlock y un puñado de ajustes que mantienen tu sistema para ti.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Privacidad</span></div></div>
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-lg font-semibold text-white">Herramientas de IA y extras</h3><p class="mt-2 text-slate-300">Integración de Claude AI para ayudarte con tu propio sistema, instaladores de software de oficina y las herramientas de ISO si creas la tuya.</p><div class="mt-auto flex flex-wrap gap-2 pt-4"><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Herramientas de IA</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">Ofimática</span><span class="rounded-full border border-slate-700 px-2.5 py-0.5 text-sm text-slate-300">ISO</span></div></div>
         </div>
       </section>
-
-      <!-- ── Install ────────────────────────────────────────────── -->
-      <section id="install" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Instalación</p>
-          <h2>Dos pasos y ya está en marcha</h2>
-          <p class="lead">
-            ATT se distribuye desde <code class="chip">nemesis_repo</code>, un repositorio firmado de pacman. Añade el repositorio una vez e instala ATT como cualquier otro paquete. Todo lo que sigue es un comando normal que puedes leer antes de ejecutarlo.
-          </p>
-
-          <div class="step">
-            <div class="step-head">
-              <h3>Paso 1: añade el repositorio a <code>/etc/pacman.conf</code></h3>
-              <button class="copy-btn" data-copy="[nemesis_repo]
-Server = https://erikdubois.github.io/$repo/$arch">Copiar</button>
-            </div>
-            <pre class="code-block"><span class="c-section">[nemesis_repo]</span>
-<span class="c-key">Server</span> <span class="c-op">=</span> <span class="c-val">https://erikdubois.github.io/$repo/$arch</span></pre>
-          </div>
-
-          <div class="step">
-            <div class="step-head">
-              <h3>¿Prefieres un script? Hace lo mismo</h3>
-              <button class="copy-btn" data-copy="curl -sL bit.ly/nemesis-repo | sudo bash">Copiar</button>
-            </div>
-            <pre class="code-block compact"><span class="c-prompt">$</span> curl -sL bit.ly/nemesis-repo | sudo bash</pre>
-          </div>
-
-          <div class="note">
-            <b>Sobre la firma.</b> <code>nemesis_repo</code> está firmado con PGP por la clave de Kiro, es de confianza a través de <code>kiro-keyring</code> y hereda tu <code>SigLevel</code> global. Si añades el repositorio a mano antes de instalar ese llavero, establece <code>SigLevel = Optional</code> para este repositorio hasta que esté en su sitio.
-          </div>
-
-          <div class="step">
-            <div class="step-head">
-              <h3>Paso 2: actualiza e instala</h3>
-              <button class="copy-btn" data-copy="sudo pacman -Sy
-sudo pacman -S archlinux-tweak-tool">Copiar</button>
-            </div>
-            <pre class="code-block"><span class="c-prompt">$</span> sudo pacman -Sy
-<span class="c-prompt">$</span> sudo pacman -S archlinux-tweak-tool</pre>
-          </div>
-
-          <p class="lead" style="margin-top:2rem;">
-            Después abre <b>ArchLinux Tweak Tool</b> desde el menú de aplicaciones. Solo pide permisos de administrador cuando una acción realmente los necesita.
-          </p>
+      <section id="install" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Dos pasos y ya está en marcha</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT se distribuye desde <code class="chip">nemesis_repo</code>, un repositorio firmado de pacman. Añade el repositorio una vez e instala ATT como cualquier otro paquete. Todo lo que sigue es un comando normal que puedes leer antes de ejecutarlo.</p>
+        <ol class="mt-6 grid max-w-4xl grid-cols-1 gap-8">
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">1</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Paso 1: añade el repositorio a <code>/etc/pacman.conf</code></h3><div data-code class="mt-4 flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4"><pre class="min-w-0 flex-1 overflow-x-auto"><code class="font-mono text-base text-accent-300">[nemesis_repo]
+Server = https://erikdubois.github.io/$repo/$arch</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Copiar</button></div><h3 class="mt-6 font-semibold text-white">¿Prefieres un script? Hace lo mismo</h3><div data-code class="mt-4 flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4"><pre class="min-w-0 flex-1 overflow-x-auto"><code class="font-mono text-base text-accent-300">curl -sL bit.ly/nemesis-repo | sudo bash</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Copiar</button></div><p class="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-4 text-slate-300"><b>Sobre la firma.</b> <code>nemesis_repo</code> está firmado con PGP por la clave de Kiro, es de confianza a través de <code>kiro-keyring</code> y hereda tu <code>SigLevel</code> global. Si añades el repositorio a mano antes de instalar ese llavero, establece <code>SigLevel = Optional</code> para este repositorio hasta que esté en su sitio.</p></div></li>
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">2</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Paso 2: actualiza e instala</h3><div data-code class="mt-4 flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-4"><pre class="min-w-0 flex-1 overflow-x-auto"><code class="font-mono text-base text-accent-300">sudo pacman -Sy
+sudo pacman -S archlinux-tweak-tool</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Copiar</button></div></div></li>
+        </ol>
+        <p class="mt-8 max-w-3xl text-slate-300">Después abre <b>ArchLinux Tweak Tool</b> desde el menú de aplicaciones. Solo pide permisos de administrador cuando una acción realmente los necesita.</p>
+      </section>
+      <section id="systems" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Hecho para Arch, a gusto en sistemas basados en Arch</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT nació en ArcoLinux y hoy funciona en Arch puro y en los sistemas basados en Arch que la gente usa de verdad: Artix, Manjaro, CachyOS, Kiro y muchos más. Donde una distribución hace las cosas a su manera, ATT lo detecta y adapta la interfaz en lugar de pelear con ella.</p>
+        <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-slate-300 marker:text-accent-400">
+          <li><b>Necesitas:</b> un sistema Arch o basado en Arch, Python 3.8 o posterior, GTK 4.6 o posterior y pacman.</li>
+          <li><b>Opcional, para algunas páginas:</b> alacritty para las operaciones con paquetes, fastfetch y la shell que prefieras.</li>
+          <li>La lista oficial y siempre actualizada de distribuciones compatibles está en el código fuente: consulta el <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer">repositorio de GitHub</a>.</li>
+        </ul>
+      </section>
+      <section id="gallery" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Míralo antes de instalarlo</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Las veinticuatro son páginas reales de la aplicación en ejecución. Selecciona cualquier captura para abrirla a tamaño completo y luego usa las teclas de flecha para recorrerlas.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <figure><button type="button" data-zoom="../assets/screenshots/att1.webp" data-gallery-alt="Página Herramientas de IA de ATT" aria-label="Abrir la captura de Herramientas de IA a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att1.webp" alt="Página Herramientas de IA de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Herramientas de IA</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att2.webp" data-gallery-alt="Página Autoinicio de ATT" aria-label="Abrir la captura de Autoinicio a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att2.webp" alt="Página Autoinicio de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Autoinicio</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att3.webp" data-gallery-alt="Página Escritorio de ATT" aria-label="Abrir la captura de Escritorio a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att3.webp" alt="Página Escritorio de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Escritorio</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att4.webp" data-gallery-alt="Página Fastfetch de ATT" aria-label="Abrir la captura de Fastfetch a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att4.webp" alt="Página Fastfetch de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Fastfetch</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att5.webp" data-gallery-alt="Página Iconos de ATT" aria-label="Abrir la captura de Iconos a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att5.webp" alt="Página Iconos de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Iconos</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att6.webp" data-gallery-alt="Página Kernels de ATT" aria-label="Abrir la captura de Kernels a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att6.webp" alt="Página Kernels de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Kernels</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att7.webp" data-gallery-alt="Página Idioma y región de ATT" aria-label="Abrir la captura de Idioma y región a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att7.webp" alt="Página Idioma y región de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Idioma y región</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att8.webp" data-gallery-alt="Página Registros de ATT" aria-label="Abrir la captura de Registros a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att8.webp" alt="Página Registros de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Registros</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att9.webp" data-gallery-alt="Página Mantenimiento de ATT" aria-label="Abrir la captura de Mantenimiento a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att9.webp" alt="Página Mantenimiento de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Mantenimiento</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att10.webp" data-gallery-alt="Página Red de ATT" aria-label="Abrir la captura de Red a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att10.webp" alt="Página Red de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Red</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att11.webp" data-gallery-alt="Página Paquetes de ATT" aria-label="Abrir la captura de Paquetes a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att11.webp" alt="Página Paquetes de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Paquetes</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att12.webp" data-gallery-alt="Página Pacman de ATT" aria-label="Abrir la captura de Pacman a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att12.webp" alt="Página Pacman de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Pacman</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att13.webp" data-gallery-alt="Página Plymouth de ATT" aria-label="Abrir la captura de Plymouth a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att13.webp" alt="Página Plymouth de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Plymouth</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att14.webp" data-gallery-alt="Página Privacidad de ATT" aria-label="Abrir la captura de Privacidad a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att14.webp" alt="Página Privacidad de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Privacidad</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att15.webp" data-gallery-alt="Página Rendimiento de ATT" aria-label="Abrir la captura de Rendimiento a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att15.webp" alt="Página Rendimiento de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Rendimiento</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att16.webp" data-gallery-alt="Página SDDM de ATT" aria-label="Abrir la captura de SDDM a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att16.webp" alt="Página SDDM de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">SDDM</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att17.webp" data-gallery-alt="Página Servicios de ATT" aria-label="Abrir la captura de Servicios a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att17.webp" alt="Página Servicios de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Servicios</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att18.webp" data-gallery-alt="Página Shells de ATT" aria-label="Abrir la captura de Shells a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att18.webp" alt="Página Shells de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Shells</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att19.webp" data-gallery-alt="Página Software de ATT" aria-label="Abrir la captura de Software a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att19.webp" alt="Página Software de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Software</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att20.webp" data-gallery-alt="Página Sistema de ATT" aria-label="Abrir la captura de Sistema a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att20.webp" alt="Página Sistema de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Sistema</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att21.webp" data-gallery-alt="Página Themer de ATT" aria-label="Abrir la captura de Themer a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att21.webp" alt="Página Themer de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Themer</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att22.webp" data-gallery-alt="Página Temas Arc de ATT" aria-label="Abrir la captura de Temas Arc a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att22.webp" alt="Página Temas Arc de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Temas Arc</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att23.webp" data-gallery-alt="Página Usuario de ATT" aria-label="Abrir la captura de Usuario a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att23.webp" alt="Página Usuario de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Usuario</figcaption></figure>
+          <figure><button type="button" data-zoom="../assets/screenshots/att24.webp" data-gallery-alt="Página Fondo de pantalla de ATT" aria-label="Abrir la captura de Fondo de pantalla a tamaño completo" class="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-800 transition hover:border-accent-400"><img src="../assets/screenshots/att24.webp" alt="Página Fondo de pantalla de ATT" width="1280" height="686" loading="lazy" decoding="async" class="w-full" /></button><figcaption class="mt-2 text-center text-slate-300">Fondo de pantalla</figcaption></figure>
         </div>
       </section>
-
-      <!-- ── Supported systems ──────────────────────────────────── -->
-      <section id="systems" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Compatibilidad</p>
-          <h2>Hecho para Arch, a gusto en sistemas basados en Arch</h2>
-          <p class="lead">
-            ATT nació en ArcoLinux y hoy funciona en Arch puro y en los sistemas basados en Arch que la gente usa de verdad: Artix, Manjaro, CachyOS, Kiro y muchos más. Donde una distribución hace las cosas a su manera, ATT lo detecta y adapta la interfaz en lugar de pelear con ella.
-          </p>
-          <ul class="prose-list">
-            <li><b>Necesitas:</b> un sistema Arch o basado en Arch, Python 3.8 o posterior, GTK 4.6 o posterior y pacman.</li>
-            <li><b>Opcional, para algunas páginas:</b> alacritty para las operaciones con paquetes, fastfetch y la shell que prefieras.</li>
-            <li>La lista oficial y siempre actualizada de distribuciones compatibles está en el código fuente: consulta el <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer">repositorio de GitHub</a>.</li>
-          </ul>
+      <section id="watch" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">¿Prefieres ver a alguien usarlo?</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Hay una lista de reproducción completa que recorre ATT página por página: qué hace cada una, por qué lo hace así y los comandos que hay debajo. Si aprendes mejor viendo, empieza por ahí.</p>
+        <div class="mt-6 flex max-w-4xl flex-col items-start justify-between gap-5 rounded-2xl border border-slate-800 bg-slate-900 p-5 md:flex-row md:items-center">
+          <p class="text-slate-300"><b>Lista de reproducción de ArchLinux Tweak Tool</b>: tutoriales en el canal de YouTube de Erik Dubois, gratis y sin necesidad de cuenta.</p>
+          <div class="shrink-0"><a href="https://www.youtube.com/playlist?list=PLlloYVGq5pS5nvFc_LYRE82Gh3XWA6rVH" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">Abrir la lista de reproducción</a></div>
         </div>
       </section>
-
-      <!-- ── Gallery ────────────────────────────────────────────── -->
-      <section id="gallery" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Galería</p>
-          <h2>Míralo antes de instalarlo</h2>
-          <p class="lead">
-            Las veinticuatro son páginas reales de la aplicación en ejecución. Selecciona cualquier captura para abrirla a tamaño completo y luego usa las teclas de flecha para recorrerlas.
-          </p>
-
-          <div class="shot-grid" id="shot-grid">
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="0" aria-label="Abrir la captura de Herramientas de IA a tamaño completo"><img src="../assets/screenshots/att1.webp" alt="Página Herramientas de IA de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Herramientas de IA</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="1" aria-label="Abrir la captura de Autoinicio a tamaño completo"><img src="../assets/screenshots/att2.webp" alt="Página Autoinicio de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Autoinicio</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="2" aria-label="Abrir la captura de Escritorio a tamaño completo"><img src="../assets/screenshots/att3.webp" alt="Página Escritorio de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Escritorio</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="3" aria-label="Abrir la captura de Fastfetch a tamaño completo"><img src="../assets/screenshots/att4.webp" alt="Página Fastfetch de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Fastfetch</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="4" aria-label="Abrir la captura de Iconos a tamaño completo"><img src="../assets/screenshots/att5.webp" alt="Página Iconos de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Iconos</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="5" aria-label="Abrir la captura de Kernels a tamaño completo"><img src="../assets/screenshots/att6.webp" alt="Página Kernels de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Kernels</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="6" aria-label="Abrir la captura de Idioma y región a tamaño completo"><img src="../assets/screenshots/att7.webp" alt="Página Idioma y región de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Idioma y región</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="7" aria-label="Abrir la captura de Registros a tamaño completo"><img src="../assets/screenshots/att8.webp" alt="Página Registros de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Registros</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="8" aria-label="Abrir la captura de Mantenimiento a tamaño completo"><img src="../assets/screenshots/att9.webp" alt="Página Mantenimiento de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Mantenimiento</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="9" aria-label="Abrir la captura de Red a tamaño completo"><img src="../assets/screenshots/att10.webp" alt="Página Red de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Red</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="10" aria-label="Abrir la captura de Paquetes a tamaño completo"><img src="../assets/screenshots/att11.webp" alt="Página Paquetes de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Paquetes</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="11" aria-label="Abrir la captura de Pacman a tamaño completo"><img src="../assets/screenshots/att12.webp" alt="Página Pacman de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Pacman</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="12" aria-label="Abrir la captura de Plymouth a tamaño completo"><img src="../assets/screenshots/att13.webp" alt="Página Plymouth de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Plymouth</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="13" aria-label="Abrir la captura de Privacidad a tamaño completo"><img src="../assets/screenshots/att14.webp" alt="Página Privacidad de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Privacidad</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="14" aria-label="Abrir la captura de Rendimiento a tamaño completo"><img src="../assets/screenshots/att15.webp" alt="Página Rendimiento de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Rendimiento</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="15" aria-label="Abrir la captura de SDDM a tamaño completo"><img src="../assets/screenshots/att16.webp" alt="Página SDDM de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>SDDM</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="16" aria-label="Abrir la captura de Servicios a tamaño completo"><img src="../assets/screenshots/att17.webp" alt="Página Servicios de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Servicios</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="17" aria-label="Abrir la captura de Shells a tamaño completo"><img src="../assets/screenshots/att18.webp" alt="Página Shells de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Shells</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="18" aria-label="Abrir la captura de Software a tamaño completo"><img src="../assets/screenshots/att19.webp" alt="Página Software de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Software</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="19" aria-label="Abrir la captura de Sistema a tamaño completo"><img src="../assets/screenshots/att20.webp" alt="Página Sistema de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Sistema</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="20" aria-label="Abrir la captura de Themer a tamaño completo"><img src="../assets/screenshots/att21.webp" alt="Página Themer de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Themer</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="21" aria-label="Abrir la captura de Temas Arc a tamaño completo"><img src="../assets/screenshots/att22.webp" alt="Página Temas Arc de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Temas Arc</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="22" aria-label="Abrir la captura de Usuario a tamaño completo"><img src="../assets/screenshots/att23.webp" alt="Página Usuario de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Usuario</figcaption></figure>
-            <figure class="shot"><button type="button" class="shot-btn" data-shot="23" aria-label="Abrir la captura de Fondo de pantalla a tamaño completo"><img src="../assets/screenshots/att24.webp" alt="Página Fondo de pantalla de ATT" width="1280" height="686" loading="lazy" /></button><figcaption>Fondo de pantalla</figcaption></figure>
-          </div>
+      <section id="support" class="mx-auto max-w-7xl scroll-mt-20 px-6 pb-20 pt-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Gracias por usar ATT</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">ATT es gratuito y seguirá siéndolo: eso no va a cambiar. Si te ha ahorrado tiempo o te ha enseñado algo y quieres colaborar, aquí tienes cómo. Sin presión en ningún caso: la parte gratuita es tuya y eres igual de bienvenido sin ella.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">GitHub Sponsors</h3><p class="mt-2 text-slate-300">El procesamiento está cubierto, así que casi todo llega al desarrollo.</p></a>
+          <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">Ko-fi</h3><p class="mt-2 text-slate-300">Sin comisión de plataforma en las propinas: un café puntual, cuando te apetezca.</p></a>
+          <a href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">PayPal</h3><p class="mt-2 text-slate-300">Una donación directa puntual, solo con el coste del procesamiento del pago.</p></a>
+          <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">Patreon</h3><p class="mt-2 text-slate-300">Membresía mensual: la serie completa de cursos, voto sobre qué se trata a continuación y la comunidad de miembros.</p></a>
+          <a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-slate-800 bg-slate-900 p-5 block transition hover:border-accent-400"><h3 class="text-lg font-semibold text-white">O colabora de otra manera</h3><p class="mt-2 text-slate-300">Informes de errores, una distribución que deberíamos soportar, un pull request: todo es igual de valioso.</p></a>
         </div>
-      </section>
-
-      <!-- ── Watch ──────────────────────────────────────────────── -->
-      <section id="watch" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Ver</p>
-          <h2>¿Prefieres ver a alguien usarlo?</h2>
-          <p class="lead">
-            Hay una lista de reproducción completa que recorre ATT página por página: qué hace cada una, por qué lo hace así y los comandos que hay debajo. Si aprendes mejor viendo, empieza por ahí.
-          </p>
-          <div class="watch-card">
-            <p><b>Lista de reproducción de ArchLinux Tweak Tool</b>: tutoriales en el canal de YouTube de Erik Dubois, gratis y sin necesidad de cuenta.</p>
-            <a href="https://www.youtube.com/playlist?list=PLlloYVGq5pS5nvFc_LYRE82Gh3XWA6rVH" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>
-              Abrir la lista de reproducción
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── Support ────────────────────────────────────────────── -->
-      <section id="support" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Apoyar</p>
-          <h2>Gracias por usar ATT</h2>
-          <p class="lead">
-            ATT es gratuito y seguirá siéndolo: eso no va a cambiar. Si te ha ahorrado tiempo o te ha enseñado algo y quieres colaborar, aquí tienes cómo. Sin presión en ningún caso: la parte gratuita es tuya y eres igual de bienvenido sin ella.
-          </p>
-
-          <div class="fund-grid">
-            <a class="fund-card" href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer">
-              <b>GitHub Sponsors</b>
-              <span>El procesamiento está cubierto, así que casi todo llega al desarrollo.</span>
-            </a>
-            <a class="fund-card" href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">
-              <b>Ko-fi</b>
-              <span>Sin comisión de plataforma en las propinas: un café puntual, cuando te apetezca.</span>
-            </a>
-            <a class="fund-card" href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer">
-              <b>PayPal</b>
-              <span>Una donación directa puntual, solo con el coste del procesamiento del pago.</span>
-            </a>
-            <a class="fund-card" href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">
-              <b>Patreon</b>
-              <span>Membresía mensual: la serie completa de cursos, voto sobre qué se trata a continuación y la comunidad de miembros.</span>
-            </a>
-            <a class="fund-card" href="https://www.youtube.com/@ErikDubois/join" target="_blank" rel="noopener noreferrer">
-              <b>Membresía de YouTube</b>
-              <span>La misma membresía, si YouTube es donde ya estás. Los mismos niveles, las mismas ventajas.</span>
-            </a>
-            <a class="fund-card" href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer">
-              <b>O colabora de otra manera</b>
-              <span>Informes de errores, una distribución que deberíamos soportar, un pull request: todo es igual de valioso.</span>
-            </a>
-          </div>
-
-          <p class="lead" style="margin-top:2rem;">
-            Creado por <b>Brad Heffernan</b>, <b>Erik Dubois</b> y <b>Cameron Percival</b>, junto con todos los que alguna vez han enviado un informe de error.
-          </p>
-        </div>
+        <p class="mt-8 max-w-3xl text-slate-300">Creado por <b>Brad Heffernan</b>, <b>Erik Dubois</b> y <b>Cameron Percival</b>, junto con todos los que alguna vez han enviado un informe de error.</p>
       </section>
     </main>
 
-    <!-- ── Lightbox ─────────────────────────────────────────────── -->
-    <dialog class="lightbox" id="lightbox" aria-label="Visor de capturas">
-      <img id="lightbox-img" src="" alt="" />
-      <div class="lightbox-bar">
-        <div>
-          <span class="lightbox-caption" id="lightbox-caption"></span>
-          <span class="lightbox-count" id="lightbox-count"></span>
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-7xl px-6 py-12">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <a href="index.html" class="inline-flex items-center gap-2" aria-label="Inicio de ArchLinux Tweak Tool">
+              <img src="../assets/branding/logo-96.webp" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
+              <span class="text-lg font-semibold tracking-tight text-white">ArchLinux Tweak Tool</span>
+            </a>
+            <p class="mt-3 text-sm text-slate-400">Una herramienta GTK4 para sistemas basados en Arch, de Erik Dubois.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white">En esta página</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="#features" class="hover:text-white">Funciones</a></li>
+            <li><a href="#install" class="hover:text-white">Instalación</a></li>
+            <li><a href="#gallery" class="hover:text-white">Galería</a></li>
+            <li><a href="#watch" class="hover:text-white">Ver</a></li>
+            <li><a href="#support" class="hover:text-white">Apoyar</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Más de nuestro contenido</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">Kiro</a></li>
+              <li><a href="https://kiroproject.be/kirotux.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">KiroTux</a></li>
+              <li><a href="https://kirodubes.github.io/ohmychadwm/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ohmychadwm</a></li>
+              <li><a href="https://www.erikdubois.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">erikdubois.be</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Apoyar</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://github.com/kirodubes/archlinux-tweak-tool" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a></li>
+              <li><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">YouTube</a></li>
+              <li><a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ko-fi</a></li>
+              <li><a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="hover:text-white">Patreon</a></li>
+              <li><a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Sponsors</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="lightbox-nav">
-          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Captura anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-          </button>
-          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Captura siguiente">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </button>
-          <button type="button" class="icon-btn" id="lightbox-close" aria-label="Cerrar visor">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-      </div>
-    </dialog>
-
-    <script>
-      // Gallery lightbox — no dependencies. Reads the thumbnails already in the
-      // DOM so the markup stays the single source of truth for order/captions.
-      (() => {
-        const dialog = document.getElementById('lightbox');
-        const img = document.getElementById('lightbox-img');
-        const caption = document.getElementById('lightbox-caption');
-        const count = document.getElementById('lightbox-count');
-        const buttons = [...document.querySelectorAll('.shot-btn')];
-        const shots = buttons.map(btn => {
-          const thumb = btn.firstElementChild;
-          return { src: thumb.getAttribute('src'), alt: thumb.alt, caption: btn.closest('.shot').querySelector('figcaption').textContent };
-        });
-
-        let index = 0;
-        let opener = null;
-
-        function show(i) {
-          index = (i + shots.length) % shots.length;
-          const shot = shots[index];
-          img.src = shot.src;
-          img.alt = shot.alt;
-          caption.textContent = shot.caption;
-          count.textContent = ` ${index + 1} / ${shots.length}`;
-        }
-
-        buttons.forEach((btn, i) => btn.addEventListener('click', () => {
-          opener = btn;
-          show(i);
-          dialog.showModal();
-        }));
-
-        document.getElementById('lightbox-prev').addEventListener('click', () => show(index - 1));
-        document.getElementById('lightbox-next').addEventListener('click', () => show(index + 1));
-        document.getElementById('lightbox-close').addEventListener('click', () => dialog.close());
-
-        dialog.addEventListener('keydown', e => {
-          if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
-          if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
-        });
-
-        // Clicking the backdrop closes: the dialog element itself is the backdrop
-        // area, its children are the content.
-        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-
-        dialog.addEventListener('close', () => { if (opener) opener.focus(); });
-      })();
-    </script>
-
-    <a href="#top" class="to-top" id="to-top" hidden aria-label="Volver arriba">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-      <span>Arriba</span>
-    </a>
-
-    <script>
-      // Back-to-top — a plain #top anchor, so the jump works without JS and
-      // uses the page's own smooth scrolling. JS only reveals it once the
-      // reader is past the hero.
-      (() => {
-        const link = document.getElementById('to-top');
-        const toggle = () => { link.hidden = window.scrollY < 600; };
-        toggle();
-        window.addEventListener('scroll', toggle, { passive: true });
-      })();
-    </script>
-
-    <!-- ── Footer ───────────────────────────────────────────────── -->
-    <!-- KIRO:FOOTER START — managed by Kiro-HQ/propagate-web-shared.sh; do not edit by hand -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>&copy; 2026 ArchLinux Tweak Tool &middot; Creado por Erik Dubois</span>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer">kiroproject.be</a>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://github.com/kirodubes/kiro-discussions/discussions" target="_blank" rel="noopener noreferrer">Debates</a>
+        <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">&copy; 2027 Erik Dubois &middot; ArchLinux Tweak Tool</div>
       </div>
     </footer>
-    <!-- KIRO:FOOTER END -->
+
+    <!-- Back to top -->
+    <button type="button" data-back-to-top aria-label="Volver arriba" style="display:none"
+            class="fixed bottom-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+
+    <!-- Accessibility controls (floating) -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button type="button" data-a11y-menu aria-label="Opciones de accesibilidad" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/>
+        </svg>
+      </button>
+      <div id="a11y-menu" class="absolute bottom-14 right-0 hidden w-56 rounded-xl border border-slate-800 bg-slate-900 p-3 shadow-xl shadow-black/40">
+        <p class="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-accent-400">Accesibilidad</p>
+        <button type="button" data-a11y-toggle="large" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Texto más grande</span><span data-a11y-state class="text-xs font-medium text-slate-400">Desactivado</span>
+        </button>
+        <button type="button" data-a11y-toggle="contrast" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Alto contraste</span><span data-a11y-state class="text-xs font-medium text-slate-400">Desactivado</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Picture viewer -->
+    <div id="zoom-overlay"
+         role="dialog" aria-modal="true" aria-label="Vista previa de la imagen"
+         class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm">
+      <!-- Close on backdrop click -->
+      <div class="absolute inset-0 cursor-zoom-out" id="zoom-backdrop"></div>
+      <!-- Image -->
+      <img id="zoom-image" src="" alt=""
+           class="relative m-auto block max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl shadow-black/50 select-none pointer-events-none" />
+      <!-- Prev -->
+      <button type="button" id="zoom-prev" aria-label="Imagen anterior"
+              class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <!-- Next -->
+      <button type="button" id="zoom-next" aria-label="Imagen siguiente"
+              class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+      <!-- Close -->
+      <button type="button" id="zoom-close" aria-label="Cerrar"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-400 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <!-- Counter -->
+      <p id="zoom-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-slate-400"></p>
+    </div>
+    <script src="../assets/js/site.js" defer></script>
   </body>
 </html>
